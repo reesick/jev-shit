@@ -69,7 +69,7 @@ export npm_config_cache=D:/tmp/npm-cache          # for web builds
 | Laya | 0.6.0, English checkpoint, about 808 MB in `D:\tmp\hf` |
 | Node | 24 (`C:\nvm4w\nodejs`) |
 | Edge (headless screenshots, extension end-to-end test) | `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` |
-| Ollama | **not installed**; anything that writes answers with an LLM returns 503, which is expected |
+| LLM | Groq via `GROQ_API_KEY` in `.env` (default `openai/gpt-oss-120b`); Ollama **not installed** |
 
 ## 5. Run, test, verify
 
@@ -82,6 +82,7 @@ export npm_config_cache=D:/tmp/npm-cache          # for web builds
 | Extension JS tests | `node --test extension/test/*.test.js` (a bare directory fails on Node 24) |
 | Build the web UI | `cd web && npm ci && npm run build` (output in `web/dist`, served by the API) |
 | Whole-system API check | `python scripts/verify_system.py --laya` (exit code = number of failed checks) |
+| Regression loop (everything, N rounds) | `uv run --extra dev python scripts/regression_loop.py --rounds 3` (server must be running) |
 | Benchmark | `uv run --extra laya python scripts/laya_vs_jev.py` |
 | Install the extension | `chrome://extensions` → Developer mode → Load unpacked → `extension/`; the server must be on port 8000 |
 
@@ -119,6 +120,14 @@ Newest first. Each entry gives what was decided and why.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-11 | All LLM calls go through `lab/llm.py`: `auto` = Groq when `GROQ_API_KEY` is set, else Ollama; the key lives only in the git-ignored `.env` | One place to switch providers; Ollama is not installed here. The user pasted the key in chat, so it should be rotated |
+| 2026-12-11 | Default Groq model is `openai/gpt-oss-120b` (`JEV_GROQ_MODEL`), **not Llama 70B** | The user asked for Llama 70B, but Groq's `/openai/v1/models` for this key lists no Llama chat model (only prompt-guard); `llama-3.3-70b-versatile` returned 404. gpt-oss-120b is the largest general model offered |
+| 2026-12-11 | Reasoning models (gpt-oss) get `reasoning_effort: low`, `include_reasoning: false` and +256 tokens | Hidden reasoning counts against `max_tokens`: the 6-token gate call came back empty. With low effort a gate call is about 35 tokens and 0.4 s |
+| 2026-12-11 | gpt-oss citations `【1†L1】` are rewritten to `[1]` | Matches the app's citation convention and the reference scorer |
+| 2026-12-11 | Decision Lab refuses Groq models (422) | It scores options with Ollama token log-probabilities, which Groq does not return |
+| 2026-12-11 | Every `/api` response carries `X-Response-Time-Ms`, `X-Request-Received-At`, `X-Responded-At` and `Server-Timing` (app, model_load, gate, router, llm); `GET /api/models/status` reports load time, calls and average latency | User asked for timing in/out and model loading; headers are generic, so no endpoint changes were needed. Per-request timings use a context variable |
+| 2026-12-11 | The console errors the user pasted are **not ours and not CORS**: `chrome-extension://kbfnbcaeplbcioakkpcpgfkobkghlhen` is Grammarly failing to load its own stylesheet | Nothing to fix in JEV; the regression loop checks our own origin for console errors |
+| 2026-12-11 | `scripts/regression_loop.py` runs pytest, extension JS, build, API, all pages (console errors from our origin) and a live LLM call for N rounds | User asked for a regression loop; reports stable/flaky/fail. Its console detector was validated with planted errors before trusting it |
 | 2026-12-11 | `.gitattributes` forces LF for `data/**/*.csv` and `data/**/*.txt`, and the CSV determinism tests compare with line endings normalised | A clean checkout on Windows (`core.autocrlf=true`) rewrote the CSVs with CRLF and failed `test_committed_csvs_match_generator`; caught by main's clean-worktree check |
 | 2026-12-11 | A refused department (`scope_note` starting "Ignored") is shown as an amber banner in the Use Cases result, not a subtitle | A CSE professor asking about ECE got CSE numbers with only a small note: no data leaked, but the answer read as if it were about ECE |
 | 2026-12-11 | Use-case routes are generic: `/api/usecases/{id}/overview|questions|evaluation|ask`; the UI reads roles, groups and sample users from `GET /api/usecases`. Per-use-case metadata lives in the overview payload (`meta`, `groups`, `sample_users`, `chart`), not in `base.py` | Marketing and healthcare plug in without touching `base.py`, `api.py` or `web/`; the public interface of `base.py` stayed unchanged |
@@ -162,6 +171,11 @@ Newest first. Each entry gives what was decided and why.
 
 | Date | Check | Result |
 |---|---|---|
+| 2026-12-11 | Live Groq (gpt-oss-120b), Ask JEV on the urea question | JEV gate: RETRIEVE, RETRIEVE, COMPUTE, STOP; 2 LLM calls; deciding 7 ms; total 1.8 s; calculator 120 / 0.46 = 260.87; answer correct, reference score 1.0. LLM gate: 5 LLM calls, deciding 1,402 ms, total 2.7 s |
+| 2026-12-11 | `tests/llm/` (provider routing, Groq request shape, error mapping, key never leaked, reasoning params, citation cleanup, timing headers, models status) | 22 passed (network mocked; no real key used) |
+| 2026-12-11 | Key scan of staged content before commit | Only the fake test key `gsk_test_not_a_real_key`; `.env` is git-ignored |
+| 2026-12-11 | `regression_loop.py --rounds 1 --skip-build` | pytest 680 passed; node pass; api 22/22; 14 pages render with no console errors from our code; live LLM call with `llm;dur=` in Server-Timing |
+| 2026-12-11 | Console-error detector validation | Planted `console.error` and an uncaught exception were both caught; a clean page with a warning passed. (A first version silently missed errors; it was fixed before the page check was trusted) |
 | 2026-12-11 | **Main, independent cross-check of decisions against the raw CSVs** (live API on port 8000) | Institution attendance: API 309 warn + 150 escalate, CSV 309 + 150 ✅. Marketing pause (active, spend ≥ 2,000, ROAS < 1.5): API 21 + 21, CSV 42 ✅. Healthcare occupancy: API 1 / 2 / 2 wards, computed from inpatients ÷ beds 1 / 2 / 2 ✅ (Emergency 106%) |
 | 2026-12-11 | Main, access control probed through the live API | Professor CSE asking about ECE: only CSE rows (63 / 22 = CSE counts, not ECE 61 / 20), scope note returned ✅; student asking fee defaulters: refused ✅; unknown role: 422 ✅; student without id: 422 ✅ |
 | 2026-12-11 | Main, clean checkout of pushed commit `d359da7` in a separate worktree | 451 passed, **1 failed** (CRLF checkout broke the CSV byte comparison) → fixed with `.gitattributes` and normalised digests |
