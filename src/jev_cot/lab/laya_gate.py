@@ -24,6 +24,7 @@ import time
 from typing import Any
 
 from jev_cot.lab.domains import DOMAINS
+from jev_cot.lab.models import REGISTRY, add_timing
 
 log = logging.getLogger(__name__)
 
@@ -50,7 +51,10 @@ def _load_router() -> Any:
     kwargs: dict[str, Any] = {"default": os.environ.get("JEV_LAYA_MODEL", "english")}
     if device := os.environ.get("JEV_LAYA_DEVICE"):
         kwargs["device"] = device
-    return Router(**kwargs)
+    t0 = time.perf_counter()
+    router = Router(**kwargs)
+    REGISTRY.record_load("laya", (time.perf_counter() - t0) * 1000, kind="router", label="Laya " + kwargs["default"])
+    return router
 
 
 def _describe(feats: dict[str, float]) -> str:
@@ -120,6 +124,8 @@ class LayaGate:
         t0 = time.perf_counter()
         res = self._predict(router, _describe(feats), questions)
         ms = (time.perf_counter() - t0) * 1000.0
+        REGISTRY.record_call("laya", ms, kind="router")
+        add_timing("gate", ms)
         choice, conf = _answer(res, "action")
         if choice not in self.actions:
             # An unusable answer must not loop the controller: stopping is the safe action.
@@ -137,7 +143,12 @@ class LayaGate:
                 "criteria": {k: d["label"] for k, d in DOMAINS.items()},
             }
         }
-        res = self._predict(self.router, question, questions)
+        router = self.router  # may load the model; that time is recorded as model_load
+        t0 = time.perf_counter()
+        res = self._predict(router, question, questions)
+        ms = (time.perf_counter() - t0) * 1000.0
+        REGISTRY.record_call("laya", ms, kind="router")
+        add_timing("router", ms)
         choice, conf = _answer(res, "domain")
         scores = {k: 0.0 for k in DOMAINS}
         if choice not in DOMAINS:

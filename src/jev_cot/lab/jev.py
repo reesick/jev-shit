@@ -15,6 +15,7 @@ from typing import Any
 import numpy as np
 
 from jev_cot.lab.env import ACTIONS, FEATURES
+from jev_cot.lab.models import REGISTRY, add_timing
 
 SIZE_PARAMS: dict[str, dict[str, Any]] = {
     "S": {"n_estimators": 25, "max_depth": 2, "learning_rate": 0.3},
@@ -158,6 +159,8 @@ class LabJEV:
         t0 = time.perf_counter()
         proba = self.predict_proba_matrix(self._matrix([feats]))[0]
         ms = (time.perf_counter() - t0) * 1000.0
+        REGISTRY.record_call("jev", ms, kind="gate", label="JEV (XGBoost)")
+        add_timing("gate", ms)
         idx = int(np.argmax(proba))
         probs = {c: round(float(p), 5) for c, p in zip(self.classes, proba, strict=True)}
         return self.classes[idx], float(proba[idx]), probs, ms

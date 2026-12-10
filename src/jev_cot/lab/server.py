@@ -41,9 +41,10 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from jev_cot.lab import pipeline
+from jev_cot.lab import llm, pipeline
 from jev_cot.lab.env import FEATURES, Episode
 from jev_cot.lab.jev import LabJEV
+from jev_cot.lab.models import REGISTRY
 from jev_cot.lab.ops import Metrics, RateLimiter, Settings, configure_logging, make_middleware
 from jev_cot.lab.policies import (
     JEVPolicy,
@@ -85,8 +86,12 @@ def load_artifacts() -> None:
         if real.exists():  # optional: written by `jev-lab-real`
             S.results["real_llm"] = json.loads(real.read_text(encoding="utf-8"))
     if (ARTIFACTS / "jev_model" / "meta.json").exists():
+        t0 = time.perf_counter()
         S.model = LabJEV.load(ARTIFACTS / "jev_model")
         S.model.decide({f: 0.0 for f in S.model.features})  # warm up: first call is slow
+        REGISTRY.record_load("jev", (time.perf_counter() - t0) * 1000, kind="gate", label="JEV (XGBoost)")
+    if llm.groq_key():
+        REGISTRY.declare("llm:groq", "llm", f"{llm.groq_model()} (groq)")
 
 
 configure_logging(SETTINGS)
@@ -131,7 +136,8 @@ def health() -> dict[str, Any]:
         "results_ready": S.results is not None,
         "model_ready": S.model is not None,
         "generated_at": S.results["meta"]["generated_at"] if S.results else None,
-        "ollama": ollama_status(),
+        "ollama": (oll := ollama_status()),
+        "llm": llm.status(oll),
         "experiment_running": S.running,
         "version": VERSION,
     }
@@ -221,8 +227,9 @@ def race(req: RaceRequest) -> dict[str, Any]:
     if req.llm == "sim":
         llm_gate: Any = SelfGateSim()
     else:
-        if not ollama_status()["up"]:
-            raise HTTPException(503, "Ollama is not running. Start it with `ollama serve`.")
+        provider, _ = llm.resolve(req.llm)
+        if provider == "ollama" and not ollama_status()["up"]:
+            raise HTTPException(503, "No LLM is available: start Ollama or set GROQ_API_KEY.")
         llm_gate = OllamaSelfGate(model=req.llm, host=OLLAMA_HOST)
     t0 = time.perf_counter()
     try:
@@ -233,8 +240,10 @@ def race(req: RaceRequest) -> dict[str, Any]:
             JEVPolicy(S.model, tau=req.tau, fallback=llm_gate, explain=True),
             trace=True,
         )
-    except requests.RequestException as exc:
-        raise HTTPException(502, f"Ollama call failed: {exc}") from exc
+    except llm.LLMUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except (llm.LLMError, requests.RequestException) as exc:
+        raise HTTPException(502, f"LLM call failed: {exc}") from exc
     oracle_ep = run_episode(task, req.seed, OraclePolicy())
     return {
         "task": task.public(),
@@ -285,6 +294,12 @@ def decide(req: DecideRequest) -> dict[str, Any]:
     from jev_cot.errors import JevCotError
     from jev_cot.models.llm.client import LLMClient
 
+    if llm.resolve(req.model)[0] == "groq":
+        raise HTTPException(
+            422,
+            "The Decision Lab scores answer options with token log-probabilities from a local "
+            "Ollama model, which Groq does not provide. Pick an Ollama model here.",
+        )
     t0 = time.perf_counter()
     try:
         jev = LocalJev(model=req.model, host=OLLAMA_HOST, n_permutations=req.n_permutations)
@@ -321,7 +336,7 @@ class AskRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=500)
     domain: str = "auto"
     gate: str = Field("jev", pattern="^(jev|llm|laya)$")
-    model: str = "llama3.2:3b"
+    model: str = "auto"  # "auto" = Groq 70B when GROQ_API_KEY is set, else Ollama
     tau: float = Field(0.0, ge=0.0, le=1.0)
 
 
@@ -345,14 +360,32 @@ def ask_endpoint(req: AskRequest) -> dict[str, Any]:
         )
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    except llm.LLMUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except llm.LLMError as exc:
+        raise HTTPException(502, str(exc)) from exc
     except requests.ConnectionError as exc:
-        raise HTTPException(503, "Ollama is not running. Start it with `ollama serve`.") from exc
+        raise HTTPException(503, "No LLM is available: start Ollama or set GROQ_API_KEY.") from exc
     except requests.RequestException as exc:
-        raise HTTPException(502, f"Ollama call failed: {exc}") from exc
+        raise HTTPException(502, f"LLM call failed: {exc}") from exc
 
 
 class LayaCompareRequest(BaseModel):
     question: str = Field(..., min_length=2, max_length=500)
+
+
+@app.get("/api/models/status")
+def models_status() -> dict[str, Any]:
+    """Load time, call count and average latency of every model the server has used."""
+    provider, name = llm.resolve("auto")
+    return {
+        "models": REGISTRY.snapshot(),
+        "llm": {
+            "provider": provider if (provider == "groq" or ollama_status()["up"]) else None,
+            "model": name,
+            "configured": bool(llm.groq_key()) or ollama_status()["up"],
+        },
+    }
 
 
 @app.get("/api/laya/status")

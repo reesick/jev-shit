@@ -10,9 +10,9 @@ import requests
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+import jev_cot.lab.usecases  # noqa: F401  (registers every use case module)
 from jev_cot.lab import pipeline
 from jev_cot.lab.laya_gate import LayaUnavailable
-import jev_cot.lab.usecases  # noqa: F401  (registers every use case module)
 from jev_cot.lab.usecases.base import (
     GATES,
     REGISTRY,
@@ -90,20 +90,23 @@ class AskRequest(BaseModel):
     user_id: str | None = None
     gate: str = Field("jev", pattern="^(jev|laya|baseline)$")
     laya_router: bool = False
-    phrase: bool = False  # ask a local LLM to reword the summary (only if Ollama is up)
+    phrase: bool = False  # ask the configured LLM (Groq or Ollama) to reword the summary
 
 
-def _ollama_phrase(text: str, host: str, model: str = "llama3.2:3b") -> str | None:
+def _ollama_phrase(text: str, host: str, model: str = "auto") -> str | None:
+    """Reword a summary with the configured LLM (Groq 70B if set, else Ollama). None on failure."""
+    from jev_cot.lab.llm import LLMError, LLMUnavailable, generate
+
     try:
-        requests.get(f"{host}/api/tags", timeout=1.5).raise_for_status()
-        r = requests.post(
-            f"{host}/api/generate",
-            json={"model": model, "stream": False, "prompt": "Reword this for a busy college director in 2 plain sentences. Keep every number exactly.\n\n" + text},
-            timeout=60,
+        c = generate(
+            "Reword this for a busy decision-maker in 2 plain sentences. Keep every number "
+            "exactly and add nothing that is not in the text." + chr(10) * 2 + text,
+            model=model,
+            host=host,
+            max_tokens=160,
         )
-        r.raise_for_status()
-        return str(r.json().get("response", "")).strip() or None
-    except requests.RequestException:
+        return c.text or None
+    except (LLMError, LLMUnavailable, requests.RequestException):
         return None
 
 

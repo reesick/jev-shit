@@ -28,9 +28,12 @@ import uuid
 from collections import defaultdict, deque
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 
 from fastapi import Request
 from fastapi.responses import JSONResponse, Response
+
+from jev_cot.lab.models import start_request
 
 log = logging.getLogger("jev_lab")
 
@@ -162,6 +165,8 @@ def make_middleware(
         path = request.url.path
         client = request.client.host if request.client else "unknown"
         t0 = time.perf_counter()
+        received_at = datetime.now(UTC).isoformat(timespec="milliseconds")
+        timings = start_request()  # model_load / llm / gate add to this during the request
 
         response: Response
         if request.method == "POST" and path in EXPENSIVE:
@@ -188,7 +193,12 @@ def make_middleware(
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
-        response.headers["Server-Timing"] = f"app;dur={elapsed * 1000:.1f}"
+        parts = [f"app;dur={elapsed * 1000:.1f}"]
+        parts += [f"{k};dur={v:.1f}" for k, v in timings.items() if v > 0]
+        response.headers["Server-Timing"] = ", ".join(parts)
+        response.headers["X-Response-Time-Ms"] = f"{elapsed * 1000:.1f}"
+        response.headers["X-Request-Received-At"] = received_at
+        response.headers["X-Responded-At"] = datetime.now(UTC).isoformat(timespec="milliseconds")
         metrics.observe(request.method, _route_label(path), response.status_code, elapsed)
         if path.startswith("/api/") or path == "/metrics":
             record = {

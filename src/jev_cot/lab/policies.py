@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import json
 import re
-import time
 import zlib
 from typing import Any, Protocol
 
@@ -166,26 +165,14 @@ class OllamaSelfGate:
         )
 
     def decide(self, ep: Episode, feats: dict[str, float]) -> dict[str, Any]:
-        import requests
+        from jev_cot.lab.llm import generate
 
         prompt = self.prompt(ep, feats)
-        t0 = time.perf_counter()
-        resp = requests.post(
-            f"{self.host}/api/generate",
-            json={
-                "model": self.model,
-                "prompt": prompt,
-                "stream": False,
-                "options": {"temperature": 0, "num_predict": 6},
-            },
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-        ms = (time.perf_counter() - t0) * 1000.0
+        c = generate(prompt, model=self.model, host=self.host, max_tokens=6)
+        ms = c.ms
         self.calls += 1
         self.measured_ms.append(ms)
-        text = str(data.get("response", "")).upper()
+        text = c.text.upper()
         match = re.search(r"\b(RETRIEVE|COMPUTE|BRANCH|CONTINUE|STOP)\b", text)
         if match:
             action = match.group(1)
@@ -196,15 +183,15 @@ class OllamaSelfGate:
             api_ms, api_usd, api_in, api_out = ep.gate_llm_charge()
             return {
                 "action": action,
-                "source": "ollama",
+                "source": c.provider,
                 "gate_ms": api_ms,
                 "gate_cost": api_usd,
                 "gate_in": api_in,
                 "gate_out": api_out,
                 "raw": text.strip()[:40],
             }
-        in_t = int(data.get("prompt_eval_count") or len(prompt) // 4)
-        out_t = int(data.get("eval_count") or 4)
+        in_t = c.tok_in
+        out_t = c.tok_out or 4
         from jev_cot.lab.env import PRICE_IN_PER_TOKEN, PRICE_OUT_PER_TOKEN
 
         usd = in_t * PRICE_IN_PER_TOKEN + out_t * PRICE_OUT_PER_TOKEN
@@ -216,7 +203,7 @@ class OllamaSelfGate:
         ep.gate_llm_calls += 1
         return {
             "action": action,
-            "source": "ollama",
+            "source": c.provider,
             "gate_ms": ms,
             "gate_cost": usd,
             "gate_in": in_t,

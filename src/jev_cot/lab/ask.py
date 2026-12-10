@@ -35,12 +35,11 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-import requests
-
 from jev_cot.lab.domains import DOMAINS
 from jev_cot.lab.env import PRICE_IN_PER_TOKEN, PRICE_OUT_PER_TOKEN
 from jev_cot.lab.jev import LabJEV
 from jev_cot.lab.laya_gate import LayaUnavailable, default_gate
+from jev_cot.lab.llm import generate as llm_generate
 
 MAX_DECISIONS = 8
 MAX_NO_PROGRESS = 3
@@ -317,24 +316,11 @@ class Run:
 
     # ── LLM access ──
     def llm(self, prompt: str, num_predict: int) -> tuple[str, float]:
-        t0 = time.perf_counter()
-        r = requests.post(
-            f"{self.host}/api/generate",
-            json={
-                "model": self.model,
-                "prompt": prompt,
-                "stream": False,
-                "options": {"temperature": 0, "num_predict": num_predict},
-            },
-            timeout=180,
-        )
-        r.raise_for_status()
-        data = r.json()
-        ms = (time.perf_counter() - t0) * 1000
+        c = llm_generate(prompt, model=self.model, host=self.host, max_tokens=num_predict)
         self.llm_calls += 1
-        self.tok_in += int(data.get("prompt_eval_count") or len(prompt) // 4)
-        self.tok_out += int(data.get("eval_count") or 0)
-        return str(data.get("response", "")).strip(), ms
+        self.tok_in += c.tok_in
+        self.tok_out += c.tok_out
+        return c.text, c.ms
 
     def evidence_block(self, chars: int = 400) -> str:
         lines = [f"[{i + 1}] {p.text[:chars]}" for i, p in enumerate(self.evidence)]
