@@ -1,0 +1,1416 @@
+{
+  "meta": {
+    "use_case": "institution",
+    "generated_at": "2026-12-10T20:56:29+00:00",
+    "seed": 42,
+    "n_questions": 17,
+    "laya_version": "0.6.0",
+    "laya_included": true,
+    "jev_trained_on": "five other domains (simulated FinTrace-style tasks), not on this use case",
+    "reference": "rule-based: each intent's computation run directly"
+  },
+  "gates": {
+    "jev": {
+      "n": 17,
+      "perfect_rate": 0.8824,
+      "computed_rate": 1.0,
+      "exact_path_rate": 0.6471,
+      "mean_steps": 3.24,
+      "mean_unproductive_steps": 0,
+      "mean_decision_ms": 5.322,
+      "median_decision_ms": 2.361,
+      "mean_min_confidence": 0.827
+    },
+    "baseline": {
+      "n": 17,
+      "perfect_rate": 0.0,
+      "computed_rate": 0.0,
+      "exact_path_rate": 0.0,
+      "mean_steps": 2,
+      "mean_unproductive_steps": 0,
+      "mean_decision_ms": 0.0,
+      "median_decision_ms": 0.0,
+      "mean_min_confidence": 1.0
+    },
+    "laya": {
+      "n": 17,
+      "perfect_rate": 0.0,
+      "computed_rate": 0.0,
+      "exact_path_rate": 0.0,
+      "mean_steps": 1,
+      "mean_unproductive_steps": 0,
+      "mean_decision_ms": 1752.594,
+      "median_decision_ms": 979.085,
+      "mean_min_confidence": 0.264
+    }
+  },
+  "router": {
+    "n": 41,
+    "rules": {
+      "accuracy": 0.9756,
+      "misses": [
+        {
+          "text": "Which subjects need remedial support?",
+          "want": "course_intervention",
+          "got": "pass_rate"
+        }
+      ]
+    },
+    "laya": {
+      "accuracy": 0.878,
+      "fallbacks_to_rules": 3,
+      "median_ms": 701.2,
+      "misses": [
+        {
+          "text": "Which of my department's students are below 75% attendance?",
+          "want": "attendance_risk",
+          "got": "own_standing",
+          "source": "laya"
+        },
+        {
+          "text": "Who might drop out this year and who should mentor them?",
+          "want": "dropout_risk",
+          "got": "attendance_risk",
+          "source": "laya"
+        },
+        {
+          "text": "List the courses where too many students fail",
+          "want": "course_intervention",
+          "got": "attendance_risk",
+          "source": "laya"
+        },
+        {
+          "text": "Who has poor teaching feedback scores?",
+          "want": "faculty_feedback",
+          "got": "attendance_risk",
+          "source": "laya"
+        },
+        {
+          "text": "Who in my department needs early warning counselling?",
+          "want": "dropout_risk",
+          "got": "course_intervention",
+          "source": "laya"
+        }
+      ]
+    }
+  },
+  "by_intent": {
+    "attendance_risk": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 1.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "backlogs": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 1.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "course_intervention": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 1.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "dropout_risk": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 0.5,
+        "actions": [
+          "BRANCH",
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "faculty_feedback": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 1.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "faculty_workload": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 0.5,
+        "actions": [
+          "BRANCH",
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "fee_collection": {
+      "jev": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "fee_defaulters": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 0.0,
+        "actions": [
+          "BRANCH",
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "own_standing": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 1.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "pass_rate": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 0.0,
+        "actions": [
+          "BRANCH",
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "placement": {
+      "jev": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "scholarship": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 1.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    },
+    "top_performers": {
+      "jev": {
+        "perfect": 1.0,
+        "exact_path": 1.0,
+        "actions": [
+          "RETRIEVE",
+          "COMPUTE",
+          "STOP"
+        ]
+      },
+      "baseline": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "RETRIEVE",
+          "STOP"
+        ]
+      },
+      "laya": {
+        "perfect": 0.0,
+        "exact_path": 0.0,
+        "actions": [
+          "STOP"
+        ]
+      }
+    }
+  },
+  "per_question": [
+    {
+      "question": "dir-dropout",
+      "intent": "dropout_risk",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "BRANCH",
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": true,
+      "perfect": true,
+      "steps": 4,
+      "unproductive": 0,
+      "decision_ms": 2.286,
+      "min_confidence": 0.6322,
+      "coverage": 1.0
+    },
+    {
+      "question": "dir-passrate",
+      "intent": "pass_rate",
+      "role": "director",
+      "needs_branch": true,
+      "gate": "jev",
+      "actions": [
+        "BRANCH",
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": true,
+      "perfect": true,
+      "steps": 4,
+      "unproductive": 0,
+      "decision_ms": 2.899,
+      "min_confidence": 0.5884,
+      "coverage": 0.9625
+    },
+    {
+      "question": "dir-workload",
+      "intent": "faculty_workload",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "BRANCH",
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": true,
+      "perfect": true,
+      "steps": 4,
+      "unproductive": 0,
+      "decision_ms": 2.984,
+      "min_confidence": 0.5758,
+      "coverage": 0.95
+    },
+    {
+      "question": "dir-placement",
+      "intent": "placement",
+      "role": "director",
+      "needs_branch": true,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": true,
+      "perfect": false,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 2.443,
+      "min_confidence": 0.7076,
+      "coverage": 0.97
+    },
+    {
+      "question": "dir-courses",
+      "intent": "course_intervention",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 2.353,
+      "min_confidence": 0.974,
+      "coverage": 0.9437
+    },
+    {
+      "question": "dir-feedback",
+      "intent": "faculty_feedback",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 1.787,
+      "min_confidence": 0.9801,
+      "coverage": 0.9571
+    },
+    {
+      "question": "adm-defaulters",
+      "intent": "fee_defaulters",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "BRANCH",
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": true,
+      "perfect": true,
+      "steps": 4,
+      "unproductive": 0,
+      "decision_ms": 2.53,
+      "min_confidence": 0.517,
+      "coverage": 0.925
+    },
+    {
+      "question": "adm-collection",
+      "intent": "fee_collection",
+      "role": "admin",
+      "needs_branch": true,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": true,
+      "perfect": false,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 2.031,
+      "min_confidence": 0.9655,
+      "coverage": 0.9
+    },
+    {
+      "question": "adm-scholarship",
+      "intent": "scholarship",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 1.775,
+      "min_confidence": 0.9587,
+      "coverage": 1.0
+    },
+    {
+      "question": "adm-workload",
+      "intent": "faculty_workload",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 1.744,
+      "min_confidence": 0.7458,
+      "coverage": 0.95
+    },
+    {
+      "question": "prof-attendance",
+      "intent": "attendance_risk",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 37.37,
+      "min_confidence": 0.9807,
+      "coverage": 0.9571
+    },
+    {
+      "question": "prof-backlogs",
+      "intent": "backlogs",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 3.44,
+      "min_confidence": 0.9752,
+      "coverage": 0.95
+    },
+    {
+      "question": "prof-top",
+      "intent": "top_performers",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 3.105,
+      "min_confidence": 0.5792,
+      "coverage": 0.8875
+    },
+    {
+      "question": "prof-dropout",
+      "intent": "dropout_risk",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 2.113,
+      "min_confidence": 0.9673,
+      "coverage": 1.0
+    },
+    {
+      "question": "stu-attendance",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 2.361,
+      "min_confidence": 0.9693,
+      "coverage": 0.91
+    },
+    {
+      "question": "stu-fees",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 17.053,
+      "min_confidence": 0.9707,
+      "coverage": 0.925
+    },
+    {
+      "question": "stu-promotion",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "jev",
+      "actions": [
+        "RETRIEVE",
+        "COMPUTE",
+        "STOP"
+      ],
+      "exact_path": true,
+      "computed": true,
+      "perfect": true,
+      "steps": 3,
+      "unproductive": 0,
+      "decision_ms": 2.192,
+      "min_confidence": 0.9716,
+      "coverage": 0.95
+    },
+    {
+      "question": "dir-dropout",
+      "intent": "dropout_risk",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 1.0
+    },
+    {
+      "question": "dir-passrate",
+      "intent": "pass_rate",
+      "role": "director",
+      "needs_branch": true,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.9625
+    },
+    {
+      "question": "dir-workload",
+      "intent": "faculty_workload",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.95
+    },
+    {
+      "question": "dir-placement",
+      "intent": "placement",
+      "role": "director",
+      "needs_branch": true,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.97
+    },
+    {
+      "question": "dir-courses",
+      "intent": "course_intervention",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.9437
+    },
+    {
+      "question": "dir-feedback",
+      "intent": "faculty_feedback",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.9571
+    },
+    {
+      "question": "adm-defaulters",
+      "intent": "fee_defaulters",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.925
+    },
+    {
+      "question": "adm-collection",
+      "intent": "fee_collection",
+      "role": "admin",
+      "needs_branch": true,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.9
+    },
+    {
+      "question": "adm-scholarship",
+      "intent": "scholarship",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 1.0
+    },
+    {
+      "question": "adm-workload",
+      "intent": "faculty_workload",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.95
+    },
+    {
+      "question": "prof-attendance",
+      "intent": "attendance_risk",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.9571
+    },
+    {
+      "question": "prof-backlogs",
+      "intent": "backlogs",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.95
+    },
+    {
+      "question": "prof-top",
+      "intent": "top_performers",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.8875
+    },
+    {
+      "question": "prof-dropout",
+      "intent": "dropout_risk",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 1.0
+    },
+    {
+      "question": "stu-attendance",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.91
+    },
+    {
+      "question": "stu-fees",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.925
+    },
+    {
+      "question": "stu-promotion",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "baseline",
+      "actions": [
+        "RETRIEVE",
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 2,
+      "unproductive": 0,
+      "decision_ms": 0.0,
+      "min_confidence": 1.0,
+      "coverage": 0.95
+    },
+    {
+      "question": "dir-dropout",
+      "intent": "dropout_risk",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 13165.04,
+      "min_confidence": 0.2674,
+      "coverage": 0.0
+    },
+    {
+      "question": "dir-passrate",
+      "intent": "pass_rate",
+      "role": "director",
+      "needs_branch": true,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 979.085,
+      "min_confidence": 0.2572,
+      "coverage": 0.0
+    },
+    {
+      "question": "dir-workload",
+      "intent": "faculty_workload",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 978.026,
+      "min_confidence": 0.2592,
+      "coverage": 0.0
+    },
+    {
+      "question": "dir-placement",
+      "intent": "placement",
+      "role": "director",
+      "needs_branch": true,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 999.192,
+      "min_confidence": 0.2543,
+      "coverage": 0.0
+    },
+    {
+      "question": "dir-courses",
+      "intent": "course_intervention",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 966.246,
+      "min_confidence": 0.2626,
+      "coverage": 0.0
+    },
+    {
+      "question": "dir-feedback",
+      "intent": "faculty_feedback",
+      "role": "director",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 879.057,
+      "min_confidence": 0.2722,
+      "coverage": 0.0
+    },
+    {
+      "question": "adm-defaulters",
+      "intent": "fee_defaulters",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 916.965,
+      "min_confidence": 0.2718,
+      "coverage": 0.0
+    },
+    {
+      "question": "adm-collection",
+      "intent": "fee_collection",
+      "role": "admin",
+      "needs_branch": true,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 837.77,
+      "min_confidence": 0.2684,
+      "coverage": 0.0
+    },
+    {
+      "question": "adm-scholarship",
+      "intent": "scholarship",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 871.468,
+      "min_confidence": 0.2684,
+      "coverage": 0.0
+    },
+    {
+      "question": "adm-workload",
+      "intent": "faculty_workload",
+      "role": "admin",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 1040.338,
+      "min_confidence": 0.2543,
+      "coverage": 0.0
+    },
+    {
+      "question": "prof-attendance",
+      "intent": "attendance_risk",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 1872.1,
+      "min_confidence": 0.2711,
+      "coverage": 0.0
+    },
+    {
+      "question": "prof-backlogs",
+      "intent": "backlogs",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 1328.76,
+      "min_confidence": 0.2626,
+      "coverage": 0.0
+    },
+    {
+      "question": "prof-top",
+      "intent": "top_performers",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 1055.477,
+      "min_confidence": 0.271,
+      "coverage": 0.0
+    },
+    {
+      "question": "prof-dropout",
+      "intent": "dropout_risk",
+      "role": "professor",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 934.93,
+      "min_confidence": 0.2505,
+      "coverage": 0.0
+    },
+    {
+      "question": "stu-attendance",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 946.875,
+      "min_confidence": 0.2684,
+      "coverage": 0.0
+    },
+    {
+      "question": "stu-fees",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 1016.499,
+      "min_confidence": 0.2684,
+      "coverage": 0.0
+    },
+    {
+      "question": "stu-promotion",
+      "intent": "own_standing",
+      "role": "student",
+      "needs_branch": false,
+      "gate": "laya",
+      "actions": [
+        "STOP"
+      ],
+      "exact_path": false,
+      "computed": false,
+      "perfect": false,
+      "steps": 1,
+      "unproductive": 0,
+      "decision_ms": 1006.266,
+      "min_confidence": 0.2684,
+      "coverage": 0.0
+    }
+  ]
+}

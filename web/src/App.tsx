@@ -5,6 +5,7 @@ import {
   BookOpen,
   Brain,
   FlaskConical,
+  Layers,
   Gauge,
   LayoutDashboard,
   MessagesSquare,
@@ -22,9 +23,12 @@ import Calibration from './pages/Calibration'
 import DecisionLab from './pages/DecisionLab'
 import Explain from './pages/Explain'
 import Frontier from './pages/Frontier'
+import LayaLab from './pages/LayaLab'
 import Methodology from './pages/Methodology'
 import Overview from './pages/Overview'
+import PromptLayer from './pages/PromptLayer'
 import Race from './pages/Race'
+import UseCases from './pages/UseCases'
 import ResultsPage from './pages/Results'
 
 type Health = {
@@ -50,6 +54,9 @@ const NAV = [
   { id: 'explain', label: 'Explainability', icon: Brain, group: 'Evidence' },
   { id: 'ablations', label: 'Ablations', icon: FlaskConical, group: 'Evidence' },
   { id: 'ask', label: 'Ask JEV', icon: MessagesSquare, group: 'Playground', badge: 'NEW' },
+  { id: 'prompt', label: 'Prompt Layer', icon: MessagesSquare, group: 'Playground', badge: 'NEW' },
+  { id: 'usecases', label: 'Use Cases', icon: Layers, group: 'Playground', badge: 'NEW' },
+  { id: 'laya', label: 'Laya Lab', icon: Brain, group: 'Playground', badge: 'NEW' },
   { id: 'decide', label: 'Decision Lab', icon: Scale, group: 'Playground' },
   { id: 'method', label: 'Methodology', icon: BookOpen, group: 'Playground' },
 ] as const
@@ -201,6 +208,9 @@ export default function App() {
                   {page === 'explain' && <Explain />}
                   {page === 'ablations' && <Ablations />}
                   {page === 'ask' && <AskJev />}
+                  {page === 'laya' && <LayaLab />}
+                  {page === 'usecases' && <UseCases />}
+                  {page === 'prompt' && <PromptLayer />}
                   {page === 'decide' && <DecisionLab />}
                   {page === 'method' && <Methodology />}
                 </motion.div>

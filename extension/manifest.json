@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "JEV Decision Layer for ChatGPT",
+  "version": "0.1.0",
+  "description": "Adds a decision plan and supporting context from your local JEV server to a ChatGPT prompt. Your prompt only goes to your own computer.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "JEV decision layer",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["content/selectors.js", "content/shared.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "optional_host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "commands": {
+    "jev-run": {
+      "suggested_key": { "default": "Alt+Shift+J", "mac": "Alt+Shift+J" },
+      "description": "Add JEV decisions to the current prompt"
+    }
+  }
+}

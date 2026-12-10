@@ -36,8 +36,8 @@ with an explanation. The current work adds:
 | Prompt Layer page (the extension flow, in the UI) | ✅ done, verified, not pushed | main | `web/src/pages/PromptLayer.tsx` |
 | Security fixes in the dashboard route | ✅ done, tested, not pushed | main | `server.py`, `tests/server/` |
 | Whole-system check | ✅ done | main | `scripts/verify_system.py` |
-| Prompt API and Chrome extension | ✅ done by agent B, under review | agent B | `src/jev_cot/lab/prompt_api.py`, `extension/`, `tests/prompt/` |
-| Institution use case | 🔄 in progress | agent A | `src/jev_cot/lab/usecases/{base,institution,api}.py`, `web/src/pages/UseCases.tsx`, `tests/usecases/` |
+| Prompt API and Chrome extension | ✅ done by agent B, **independently verified by main**, not pushed | agent B | `src/jev_cot/lab/prompt_api.py`, `extension/`, `tests/prompt/` |
+| Institution use case | ✅ done, verified, not pushed | agent A | `usecases/{base,institution,gates,evaluate,api,__init__}.py`, `web/src/pages/UseCases.tsx` (generic over every registered use case), `tests/usecases/` (116 tests), `data/institution/*.csv`, `artifacts/lab/usecase_institution.json`, `docs/USE-CASES.md` |
 | Marketing and healthcare use cases | 🔄 in progress | agent C (Sonnet) | `src/jev_cot/lab/usecases/{marketing,healthcare}.py`, `tests/usecases_more/` |
 | Static Stronger-style report page | ⚠️ superseded by the real dashboard | main | `artifacts/lab/laya-dashboard/index.html` |
 
@@ -79,7 +79,7 @@ export npm_config_cache=D:/tmp/npm-cache          # for web builds
 | All tests | `uv run --extra dev python -m pytest -q` |
 | Real-Laya tests (opt-in) | `JEV_TEST_REAL_LAYA=1 uv run --extra dev --extra laya python -m pytest -q tests/laya` |
 | Extension browser tests (opt-in) | `JEV_TEST_E2E=1 uv run --extra dev python -m pytest -q tests/prompt` |
-| Extension JS tests | `node --test extension/test/` |
+| Extension JS tests | `node --test extension/test/*.test.js` (a bare directory fails on Node 24) |
 | Build the web UI | `cd web && npm ci && npm run build` (output in `web/dist`, served by the API) |
 | Whole-system API check | `python scripts/verify_system.py --laya` (exit code = number of failed checks) |
 | Benchmark | `uv run --extra laya python scripts/laya_vs_jev.py` |
@@ -119,6 +119,19 @@ Newest first. Each entry gives what was decided and why.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-11 | Use-case routes are generic: `/api/usecases/{id}/overview|questions|evaluation|ask`; the UI reads roles, groups and sample users from `GET /api/usecases`. Per-use-case metadata lives in the overview payload (`meta`, `groups`, `sample_users`, `chart`), not in `base.py` | Marketing and healthcare plug in without touching `base.py`, `api.py` or `web/`; the public interface of `base.py` stayed unchanged |
+| 2026-12-11 | `usecases/__init__.py` imports `institution`, `marketing`, `healthcare` (skips a module that does not exist yet, raises if one is broken) | Registration happens at server start, and a broken module fails loudly instead of silently disappearing |
+| 2026-12-11 | `institution.scope()` fails closed: unknown role raises `UseCaseError`; the director view is an explicit `elif` | Coordinator hardening request; before this an unknown role with no dept fell through to the full dataset |
+| 2026-12-11 | Roles are simulated and stated as such in the docs and in a banner in the UI | No authentication exists; the demo shows filtering by role, not security |
+| 2026-12-11 | Evaluation reference is rule-based: each intent's computation run directly. A gate run is "correct" when its decisions (and, for comparison questions, its group breakdown) equal that reference | Decisions come from deterministic aggregation, so the only thing a gate can get wrong is whether it ran the analysis and the comparison. This isolates the gate's contribution |
+| 2026-12-11 | Baseline is "retrieve once, then stop" and scores 0% by construction | It stands for plain RAG (finds records, never aggregates). Reported as such, not as a tuned competitor |
+| 2026-12-11 | Routing is keyword rules first; Laya routing is opt-in (`laya_router`) with fallback to the rules on any error or unknown label; students default to `own_standing` unless the question has a broad word | Measured: rules 97.6% vs Laya 87.8% on 41 phrasings. A Laya failure must never fail a request; a Laya label still goes through the role check (tested) |
+| 2026-12-11 | Access control is applied before indexing: one BM25 index per (role, dept, user) built only from visible passages; the data scope also projects columns (admin has no attendance or backlogs, professor has no fees) | A hidden passage is never scored, returned or counted in idf; two independent layers (columns and passages) |
+| 2026-12-11 | Passage kinds: `policy`, `dept_summary`, `dept_fees`, `student_academic`, `student_admin`, `faculty_admin`, `course`; each student has two passages | Lets admin see fees and scholarships but not grades, and professors see grades but not fees |
+| 2026-12-11 | Intents (13): attendance_risk, dropout_risk, fee_defaulters, fee_collection, scholarship, pass_rate, faculty_workload, faculty_feedback, placement, backlogs, course_intervention, top_performers, own_standing | Each maps to a policy in the corpus and a deterministic computation that returns decisions with owner, priority, count and evidence ids |
+| 2026-12-11 | Data schema: 6 departments, 1,000 students, 60 faculty, 15 admins, 3 directors, 40 courses, 2 semesters of results, 6 policy documents; seed 42; names are "Sample ..."; some students deliberately eligible-but-not-receiving a scholarship | Obviously fake data (no PII), deterministic CSV export checked by a test, and enough signal for every intent to return something |
+| 2026-12-11 | Confidence shown per run is the minimum gate confidence over its steps, not a per-decision probability | Decisions are rule outputs; only the controller's choices have a calibrated probability |
+| 2026-12-11 | Optional LLM phrasing (`phrase: true`) is a no-op unless Ollama is up | Spec asked for it; everything else works without an LLM |
 | 2026-12-11 | Subagents are **Sonnet only**: non-fork Agent calls with `model: "sonnet"` | User instruction. Forks inherit the parent model and ignore overrides |
 | 2026-12-11 | Prompt context keeps passages at 0.4 × the top score per sub-question, and tied domain routing follows the whole prompt's domain | A cut-off across the whole prompt drops good context; a routing tie (education vs finance at 3.704) caused the irrelevant passage (agent B) |
 | 2026-12-11 | Extension shortcut is Alt+Shift+J | Chrome reserves Ctrl+Shift+J for DevTools |
@@ -138,6 +151,7 @@ Newest first. Each entry gives what was decided and why.
 
 | Date | Check | Result |
 |---|---|---|
+| 2026-12-11 | Main re-verified agent B independently, with the server restarted on the latest code | `tests/prompt` + `tests/server`: 56 passed, 3 skipped; extension end-to-end in headless Edge: 3/3; JS: 12/12; `verify_system.py`: **21/21** (prompt routes now live) |
 | 2026-12-11 | Full pytest, after agent B finished | 452 passed, 15 skipped, 0 failed (agent B's report; one earlier failure did not repeat, probably in-progress work from another agent) |
 | 2026-12-11 | `verify_system.py --laya` against the live server | 18/22 before the prompt and use-case routes existed; the 4 failures were those routes. **Re-run after all agents finish.** |
 | 2026-12-11 | Path traversal `/%2e%2e/%2e%2e/pyproject.toml` | Before: file contents served. After: dashboard HTML. Regression tests in `tests/server/` |
@@ -146,6 +160,12 @@ Newest first. Each entry gives what was decided and why.
 | 2026-12-11 | Headless Edge screenshots | Laya Lab and Prompt Layer render with live data |
 | 2026-12-11 | Extension end-to-end (agent B) | 3/3 pass in headless Edge with the real extension, against a **mock** composer. Real chatgpt.com is **not tested** (needs a login) |
 | 2026-12-11 | Review of institution access control (main) | `visible()` is default-deny and `Engine.ask` rejects unknown roles. `scope()` falls through to the director view for unknown roles, so a fail-closed fix was requested from agent A |
+| 2026-12-11 | Full pytest after the institution work (agent A) | 452 passed, 15 skipped, 0 failed (53 s) |
+| 2026-12-11 | `tests/usecases/` alone | 116 passed: data (14), access control (20), decision engine (53), API (29); includes the fail-closed `scope()` test |
+| 2026-12-11 | `python -m jev_cot.lab.usecases.evaluate institution` (Laya 0.6.0, 17 preset questions, 41 phrasings) | JEV 88% correct decisions (15/17), 65% expected path, 3.24 steps, 2.36 ms median; Laya as gate 0% (stops at step 1), 979 ms median; baseline 0%. Routing: keywords 97.6%, Laya 87.8%. JEV missed the comparison on `fee_collection` and `placement`. File: `artifacts/lab/usecase_institution.json` |
+| 2026-12-11 | Live server on port 8011 (not 8000) | `GET /api/usecases` listed institution (17 presets) and marketing (22); admin fee question returned 2 decisions (104 hall-ticket blocks, 124 reminders); professor asking about fees got 403; Laya gate with Laya router ran (stopped at step 1, `complete: false`) |
+| 2026-12-11 | Headless Edge driven over CDP on the built page | Use Cases page rendered the department chart, role switcher, decisions, step trace, comparison chart and the measured table, with no console errors. Not tested: the Laya radio, Student role flow and mobile width in the browser |
+| 2026-12-11 | Web build | `npm run build` OK (Vite does not type-check; the project has no tsconfig) |
 
 ## 9. Agent protocol
 
@@ -161,10 +181,15 @@ Newest first. Each entry gives what was decided and why.
 
 | # | Item | Owner | Notes |
 |---|---|---|---|
-| 1 | Finish the institution use case, generic `/api/usecases/{id}/...` routes, use-case switcher in `UseCases.tsx`, fail-closed `scope()` | agent A | Keep `base.py`'s interface stable |
+| 1 | ~~Institution use case, generic routes, use-case switcher, fail-closed `scope()`~~ | agent A | **Done.** `base.py` public interface unchanged |
 | 2 | Marketing and healthcare use cases with access-control tests and a measured eval | agent C | Needs `usecases/__init__.py` to import the modules (agent A or main) |
 | 3 | Verify everything from agents A, B and C, run the full suite, `verify_system.py`, the web build and screenshots, then commit and push | main | Then update §2 and §8 |
 | 4 | Try the extension on real chatgpt.com (needs the user's login) | user | Selectors live in `extension/content/selectors.js` |
 | 5 | Optional: install Ollama (`ollama pull llama3.2:3b`) to enable answer writing in Ask JEV and the Decision Lab | user | Everything else works without it |
 | 6 | Known JEV limit: `LabJEV.decide({})` raises `KeyError` on missing feature keys | open | Recorded by a test; not changed |
+| 8 | JEV transfers imperfectly to the institution tasks (88% correct decisions, 65% expected path): it skips the comparison on `fee_collection` and `placement` and sometimes opens with BRANCH | open | Options: retrain with institution-style tasks, or add a rule that forces BRANCH when `needs_branch`. Not changed on purpose, so the measurement stays honest |
+| 9 | Laya is unusable as the step gate zero-shot (stops at step 1 on every question); would need `agent.fit` on labelled trajectories | open | It is a reasonable but worse router than keywords (87.8% vs 97.6%) |
+| 10 | `phrase: true` (LLM rewording) is only tested with a mock; needs Ollama to verify | user | |
+| 11 | UI is verified with a headless browser for the main flow only; no frontend unit tests exist in the project | open | Student role, Laya radio and phone width were not exercised in a browser |
+| 12 | Evaluation is small (17 questions, one run, no intervals) on synthetic data against our own rule-based reference | open | State this whenever the numbers are quoted |
 | 7 | The claude.ai artifacts (`Kj6co3cTxTo3viugQiUspg` and the empty `6Zn9aEiUYaxH8A6QJMFpgJ`) are superseded | user | Delete only if the user asks |

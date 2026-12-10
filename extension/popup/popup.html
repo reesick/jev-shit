@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>JEV</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;width:300px;padding:14px 16px;background:#0f1412;color:#e8efec;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:14px;margin:0 0 2px}.sub{color:rgba(232,239,236,.55);font-size:12px}
+.row{display:flex;align-items:center;gap:8px;margin:12px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:#666;flex:none}.ok{background:#34d399}.bad{background:#f43f5e}
+code{font:11.5px ui-monospace,Consolas,monospace;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px}
+a{color:#34d399}.note{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+</style></head><body>
+<h1>JEV decision layer</h1>
+<div class="sub">Open-source decision model. Not an LLM.</div>
+<div class="row"><span class="dot" id="dot"></span><span id="status">Checking the local server...</span></div>
+<div class="sub" id="detail"></div>
+<div class="note sub">On chatgpt.com, type a prompt and press the <b>JEV</b> button or <code>Alt+Shift+J</code>.<br>
+Your prompt goes only to the server above, on this computer.</div>
+<div class="note"><a href="#" id="opts">Options</a></div>
+<script src="popup.js"></script>
+</body></html>

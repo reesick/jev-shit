@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mock ChatGPT composer</title>
+<style>
+body{margin:0;font:15px system-ui;background:#212121;color:#eee;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end}
+form{margin:0 auto 24px;width:min(720px,92vw);background:#303030;border-radius:24px;padding:14px 16px}
+#prompt-textarea{min-height:48px;outline:none;white-space:pre-wrap}
+#prompt-textarea p{margin:0}
+</style></head><body>
+<!-- Mimics the assumptions in content/selectors.js: a contenteditable #prompt-textarea inside a form. -->
+<form><div id="prompt-textarea" contenteditable="true" role="textbox" aria-label="Message"><p><br></p></div></form>
+</body></html>

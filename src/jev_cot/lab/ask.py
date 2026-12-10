@@ -260,6 +260,7 @@ class Run:
     decision_ms: float = 0.0
     tool_ms: float = 0.0
     answer_ms: float = 0.0
+    trace_only: bool = False  # no LLM: the calculator can only read an expression from the question
 
     # ── state the gates see ──
     @property
@@ -389,6 +390,18 @@ class Run:
 
     def compute(self) -> tuple[bool, str]:
         self.computations += 1
+        if self.trace_only:
+            expr = extract_expression(self.question)
+            if not expr:
+                return False, "Calculator skipped: needs the LLM to write the expression"
+            try:
+                val = safe_eval(expr)
+            except (ValueError, SyntaxError, ZeroDivisionError, OverflowError) as exc:
+                return False, f"Calculator error on {expr}: {exc}"
+            note = f"{expr} = {val:,.6g}"
+            self.notes.append(note)
+            self.computed = True
+            return True, f"Calculator: {note}"
         prompt = (
             "Write ONE arithmetic expression whose value is exactly the number the question asks "
             "for, using numbers from the question and the facts. Use + - * / ** and parentheses "
@@ -522,11 +535,13 @@ def ask(
     domain: str = "auto",
     tau: float = 0.0,
     laya: Any | None = None,
+    trace_only: bool = False,
 ) -> dict[str, Any]:
     """Answer *question* under one controller (``gate`` = "jev", "llm" or "laya").
 
     ``laya`` is an optional ``LayaGate`` (defaults to the process-wide one) used by the
-    opt-in "laya" gate and by ``domain="laya"``.
+    opt-in "laya" gate and by ``domain="laya"``. ``trace_only`` runs the controller and tools
+    but skips the LLM answer writer, so it works without Ollama.
     """
     if gate not in ("jev", "llm", "laya"):
         raise ValueError("gate must be 'jev', 'llm' or 'laya'")
@@ -558,6 +573,7 @@ def ask(
         sig=signals(question),
         q_toks=q_toks,
         top_score=top[0][0] if top else 0.0,
+        trace_only=trace_only,
     )
     run.available = sum(1 for sc, _ in hits if run.relevant(sc))
     t_start = time.perf_counter()
@@ -623,7 +639,7 @@ def ask(
             )
             break
         run.step(action, meta)
-    answer = run.answer()
+    answer = "" if trace_only else run.answer()
     wall = (time.perf_counter() - t_start) * 1000
     decisions = [s for s in run.steps if s.get("source") != "guard"]
     unproductive = sum(1 for s in run.steps if not s["productive"])
@@ -638,7 +654,7 @@ def ask(
     )
     reference = (
         None
-        if sample is None
+        if sample is None or trace_only
         else {"answer": sample["reference"]} | score_reference(answer, sample["key_facts"])
     )
     return {
@@ -671,6 +687,6 @@ def ask(
             "tokens_out": run.tok_out,
             "est_cost_usd": run.tok_in * PRICE_IN_PER_TOKEN + run.tok_out * PRICE_OUT_PER_TOKEN,
             "coverage": run.coverage(),
-            "evidence_overlap": evidence_overlap(answer, run),
+            "evidence_overlap": None if trace_only else evidence_overlap(answer, run),
         },
     }

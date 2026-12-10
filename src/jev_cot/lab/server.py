@@ -27,6 +27,7 @@ Configuration comes from environment variables; see ``jev_cot.lab.ops``.
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 import webbrowser
@@ -105,6 +106,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.middleware("http")(make_middleware(SETTINGS, LIMITER, METRICS))
+
+from jev_cot.lab import prompt_api  # noqa: E402  (routers must register before the SPA catch-all)
+from jev_cot.lab.usecases import api as usecases_api  # noqa: E402
+
+app.include_router(usecases_api.router)
+app.include_router(prompt_api.router)
 
 
 def ollama_status() -> dict[str, Any]:
@@ -344,6 +351,70 @@ def ask_endpoint(req: AskRequest) -> dict[str, Any]:
         raise HTTPException(502, f"Ollama call failed: {exc}") from exc
 
 
+class LayaCompareRequest(BaseModel):
+    question: str = Field(..., min_length=2, max_length=500)
+
+
+@app.get("/api/laya/status")
+def laya_status() -> dict[str, Any]:
+    import importlib.util
+
+    return {
+        "installed": importlib.util.find_spec("laya") is not None,
+        "model": os.environ.get("JEV_LAYA_MODEL", "english"),
+        "jev_ready": S.model is not None,
+    }
+
+
+@app.post("/api/laya/compare")
+def laya_compare(req: LayaCompareRequest) -> dict[str, Any]:
+    """Run one question through JEV and through Laya, with no LLM needed.
+
+    Both controllers drive the same retrieval and calculator tools, so the two traces show
+    how each one routes the question and which steps it chooses.
+    """
+    from types import SimpleNamespace
+
+    from jev_cot.lab.ask import ask, detect_domain
+    from jev_cot.lab.laya_gate import LayaUnavailable, default_gate
+
+    if S.model is None:
+        raise HTTPException(409, "The JEV model is not trained yet. Run the experiment first.")
+    gate = default_gate()
+    t0 = time.perf_counter()
+    bm_dom, bm_scores = detect_domain(req.question)
+    bm_ms = (time.perf_counter() - t0) * 1000
+    try:
+        t0 = time.perf_counter()
+        ly_dom, ly_scores = gate.detect_domain(req.question)
+        ly_ms = (time.perf_counter() - t0) * 1000
+    except LayaUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+    cached = SimpleNamespace(detect_domain=lambda _q: (ly_dom, ly_scores), decide=gate.decide)
+    METRICS.ask_gate["jev"] += 1
+    METRICS.ask_gate["laya"] += 1
+    try:
+        jev_trace = ask(
+            req.question, gate="jev", jev=S.model, model="", host=OLLAMA_HOST,
+            domain="auto", trace_only=True,
+        )
+        laya_trace = ask(
+            req.question, gate="laya", jev=S.model, model="", host=OLLAMA_HOST,
+            domain="laya", laya=cached, trace_only=True,
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {
+        "question": req.question,
+        "domain": {
+            "bm25": {"domain": bm_dom, "scores": bm_scores, "ms": bm_ms},
+            "laya": {"domain": ly_dom, "scores": ly_scores, "ms": ly_ms},
+        },
+        "jev": jev_trace,
+        "laya": laya_trace,
+    }
+
+
 def _run_experiment(quick: bool) -> None:
     S.running, S.run_error = True, None
     S.run_log = []
@@ -384,8 +455,13 @@ if (WEB_DIST / "assets").exists():
 
 @app.get("/{path:path}", include_in_schema=False)
 def spa(path: str) -> Any:
-    target = WEB_DIST / path
-    if path and target.is_file():
+    if path == "api" or path.startswith("api/"):
+        # An unknown API route must fail loudly, not come back as the dashboard's HTML.
+        raise HTTPException(404, f"no API route /{path}")
+    root = WEB_DIST.resolve()
+    target = (root / path).resolve()
+    # Serve only files inside web/dist: "%2e%2e/" segments must not reach the rest of the disk.
+    if path and target.is_relative_to(root) and target.is_file():
         return FileResponse(target)
     index = WEB_DIST / "index.html"
     if index.exists():

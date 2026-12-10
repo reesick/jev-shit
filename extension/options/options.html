@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>JEV options</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;padding:32px 20px;background:#0f1412;color:#e8efec;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto}h1{font-size:20px;margin:0 0 4px}.sub{color:rgba(232,239,236,.55)}
+label{display:block;margin:22px 0 6px;font-weight:600}
+input[type=text]{width:100%;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#0a0e0c;color:inherit;font:inherit}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-top:18px}.chk span{font-weight:400}
+button{margin-top:22px;height:34px;padding:0 18px;border-radius:9px;border:0;background:#34d399;color:#04140d;font-weight:700;cursor:pointer}
+#msg{margin-top:14px;min-height:20px}.err{color:#fda4af}.good{color:#34d399}
+.privacy{margin-top:30px;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:13px}
+code{font:12px ui-monospace,Consolas,monospace;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px}
+</style></head><body><main>
+<h1>JEV decision layer</h1><div class="sub">Options</div>
+<label for="url">JEV server address</label>
+<input id="url" type="text" spellcheck="false" autocomplete="off">
+<div class="sub">Only <code>http://127.0.0.1</code> or <code>http://localhost</code> is accepted, with any port.</div>
+<label class="chk"><input id="laya" type="checkbox"><span>Use Laya for domain routing (slower; needs <code>uv sync --extra laya</code> on the server)</span></label>
+<button id="save">Save</button><div id="msg" role="status"></div>
+<div class="privacy"><b>Privacy.</b> When you press the JEV button, the text in the ChatGPT message box is sent to the server address above and nowhere else. The extension stores only these two settings. It does not read your conversation, send anything to OpenAI, or send anything to the internet.</div>
+</main><script src="../content/shared.js"></script><script src="options.js"></script></body></html>

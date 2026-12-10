@@ -1,0 +1,61 @@
+faculty_id,name,dept,designation,workload_hours,courses_count,publications,feedback_score,years_experience
+F001,Prof. Sample F001,CSE,Assistant Professor,23.7,2,3,4.16,24
+F002,Prof. Sample F002,CSE,Assistant Professor,22.8,1,6,4.3,3
+F003,Prof. Sample F003,CSE,Associate Professor,19.5,2,8,3.82,14
+F004,Prof. Sample F004,CSE,Associate Professor,16.7,1,2,3.47,25
+F005,Prof. Sample F005,CSE,Assistant Professor,21.4,2,0,4.2,4
+F006,Prof. Sample F006,CSE,Professor,21.6,3,24,4.61,26
+F007,Prof. Sample F007,CSE,Professor,16.9,4,18,4.4,21
+F008,Prof. Sample F008,CSE,Assistant Professor,22.9,1,6,3.45,2
+F009,Prof. Sample F009,CSE,Assistant Professor,22.9,2,0,4.36,15
+F010,Prof. Sample F010,CSE,Assistant Professor,20.4,2,0,4.4,22
+F011,Prof. Sample F011,CSE,Associate Professor,22.9,2,6,3.6,15
+F012,Prof. Sample F012,CSE,Associate Professor,19.6,2,14,3.95,22
+F013,Prof. Sample F013,CSE,Associate Professor,20.1,1,7,4.19,3
+F014,Prof. Sample F014,CSE,Associate Professor,17.9,3,16,3.61,7
+F015,Prof. Sample F015,ECE,Assistant Professor,15.1,4,8,4.19,24
+F016,Prof. Sample F016,ECE,Assistant Professor,19.9,4,2,4.73,12
+F017,Prof. Sample F017,ECE,Associate Professor,19.6,1,8,4.04,5
+F018,Prof. Sample F018,ECE,Assistant Professor,14.6,1,4,3.44,13
+F019,Prof. Sample F019,ECE,Associate Professor,19.7,1,8,3.88,29
+F020,Prof. Sample F020,ECE,Assistant Professor,18.0,1,2,4.78,10
+F021,Prof. Sample F021,ECE,Associate Professor,11.8,3,11,4.92,17
+F022,Prof. Sample F022,ECE,Assistant Professor,18.3,2,5,3.66,5
+F023,Prof. Sample F023,ECE,Associate Professor,19.9,1,17,3.48,4
+F024,Prof. Sample F024,ECE,Assistant Professor,17.5,3,8,3.28,8
+F025,Prof. Sample F025,EEE,Professor,17.8,1,11,3.89,25
+F026,Prof. Sample F026,EEE,Assistant Professor,14.0,2,7,4.57,9
+F027,Prof. Sample F027,EEE,Assistant Professor,13.5,2,0,3.87,22
+F028,Prof. Sample F028,EEE,Assistant Professor,15.8,1,0,4.25,8
+F029,Prof. Sample F029,EEE,Associate Professor,14.5,2,13,3.94,23
+F030,Prof. Sample F030,EEE,Assistant Professor,17.9,3,4,5.0,3
+F031,Prof. Sample F031,EEE,Assistant Professor,17.5,2,7,3.81,19
+F032,Prof. Sample F032,EEE,Associate Professor,11.5,2,10,3.03,4
+F033,Prof. Sample F033,MECH,Professor,14.9,4,19,4.12,21
+F034,Prof. Sample F034,MECH,Assistant Professor,20.4,3,6,4.32,26
+F035,Prof. Sample F035,MECH,Assistant Professor,21.0,4,5,4.22,15
+F036,Prof. Sample F036,MECH,Associate Professor,20.1,1,12,3.72,2
+F037,Prof. Sample F037,MECH,Assistant Professor,20.6,1,2,4.96,6
+F038,Prof. Sample F038,MECH,Associate Professor,17.1,1,1,4.13,6
+F039,Prof. Sample F039,MECH,Associate Professor,20.7,4,8,3.81,24
+F040,Prof. Sample F040,MECH,Assistant Professor,24.3,2,0,3.7,7
+F041,Prof. Sample F041,MECH,Associate Professor,21.8,1,7,4.0,19
+F042,Prof. Sample F042,MECH,Associate Professor,18.2,1,13,3.67,17
+F043,Prof. Sample F043,CIVIL,Professor,14.2,2,22,2.92,19
+F044,Prof. Sample F044,CIVIL,Associate Professor,18.0,4,4,3.57,22
+F045,Prof. Sample F045,CIVIL,Assistant Professor,11.9,2,1,3.77,9
+F046,Prof. Sample F046,CIVIL,Associate Professor,13.3,3,7,3.59,30
+F047,Prof. Sample F047,CIVIL,Assistant Professor,19.2,1,4,4.34,9
+F048,Prof. Sample F048,CIVIL,Professor,13.7,2,17,4.17,12
+F049,Prof. Sample F049,CIVIL,Associate Professor,12.5,3,10,2.76,21
+F050,Prof. Sample F050,CIVIL,Assistant Professor,12.8,1,0,3.39,29
+F051,Prof. Sample F051,MGMT,Professor,12.8,2,19,3.9,23
+F052,Prof. Sample F052,MGMT,Associate Professor,17.0,4,6,3.01,9
+F053,Prof. Sample F053,MGMT,Assistant Professor,16.5,4,1,4.08,11
+F054,Prof. Sample F054,MGMT,Assistant Professor,15.4,4,0,3.67,18
+F055,Prof. Sample F055,MGMT,Assistant Professor,15.0,2,2,3.0,19
+F056,Prof. Sample F056,MGMT,Assistant Professor,14.8,3,1,4.07,29
+F057,Prof. Sample F057,MGMT,Assistant Professor,16.6,3,2,4.1,4
+F058,Prof. Sample F058,MGMT,Associate Professor,15.6,2,1,3.59,30
+F059,Prof. Sample F059,MGMT,Assistant Professor,20.0,2,0,4.09,24
+F060,Prof. Sample F060,MGMT,Assistant Professor,15.7,2,3,3.45,9
