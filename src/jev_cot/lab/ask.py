@@ -40,6 +40,7 @@ import requests
 from jev_cot.lab.domains import DOMAINS
 from jev_cot.lab.env import PRICE_IN_PER_TOKEN, PRICE_OUT_PER_TOKEN
 from jev_cot.lab.jev import LabJEV
+from jev_cot.lab.laya_gate import LayaUnavailable, default_gate
 
 MAX_DECISIONS = 8
 MAX_NO_PROGRESS = 3
@@ -520,14 +521,29 @@ def ask(
     host: str,
     domain: str = "auto",
     tau: float = 0.0,
+    laya: Any | None = None,
 ) -> dict[str, Any]:
-    """Answer *question* under one controller (``gate`` = "jev" or "llm")."""
-    if gate not in ("jev", "llm"):
-        raise ValueError("gate must be 'jev' or 'llm'")
+    """Answer *question* under one controller (``gate`` = "jev", "llm" or "laya").
+
+    ``laya`` is an optional ``LayaGate`` (defaults to the process-wide one) used by the
+    opt-in "laya" gate and by ``domain="laya"``.
+    """
+    if gate not in ("jev", "llm", "laya"):
+        raise ValueError("gate must be 'jev', 'llm' or 'laya'")
     if gate == "jev" and jev is None:
         raise ValueError("JEV model is not loaded")
-    detected, dom_scores = detect_domain(question)
-    dom = detected if domain == "auto" else domain
+    if gate == "laya" or domain == "laya":
+        laya = laya or default_gate()
+    try:
+        if domain == "laya":
+            detected, dom_scores = laya.detect_domain(question)
+            if detected is None:  # Laya gave no usable label: fall back to BM25
+                detected, dom_scores = detect_domain(question)
+        else:
+            detected, dom_scores = detect_domain(question)
+    except LayaUnavailable as exc:
+        raise ValueError(str(exc)) from exc
+    dom = detected if domain in ("auto", "laya") else domain
     if dom is not None and dom not in DOMAINS:
         raise ValueError(f"unknown domain {dom}")
     q_toks = toks(question)
@@ -578,6 +594,18 @@ def ask(
                 meta.update({"source": "escalated", "jev_action": action, "raw": raw})
                 action, ms = llm_action, ms + lms
                 meta["decide_ms"] = ms
+        elif gate == "laya":
+            try:
+                action, conf, probs, ms = laya.decide(feats)
+            except LayaUnavailable as exc:
+                raise ValueError(str(exc)) from exc
+            meta = {
+                "source": "laya",
+                "confidence": round(conf, 4),
+                "probs": probs,
+                "decide_ms": ms,
+                "features": feats,
+            }
         else:
             action, ms, raw = run.llm_decide()
             meta = {"source": "llm", "decide_ms": ms, "raw": raw, "features": feats}

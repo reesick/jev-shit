@@ -30,6 +30,7 @@ jev-lab-real = "jev_cot.lab.realllm:main"
 jev-lab-ask-eval = "jev_cot.lab.askeval:main"
 
 [project.optional-dependencies]
+laya = ["laya"]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",

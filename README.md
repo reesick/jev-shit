@@ -157,11 +157,19 @@ Dockerfile, docker-compose.yml, .github/  ← container, CI (lint, types, tests,
 | POST | `/api/predict` | `{features}` → JEV decision, calibrated probabilities, SHAP per action |
 | POST | `/api/decide` | `{question, model}` → decision assistant via local Ollama |
 | GET | `/api/domains` | Ask JEV domains and reference questions |
-| POST | `/api/ask` | `{question, domain, gate: jev\|llm, model}` → answer, steps, evidence, metrics |
+| POST | `/api/ask` | `{question, domain, gate: jev\|llm\|laya, model}` → answer, steps, evidence, metrics |
 | POST | `/api/experiment/run` | Re-run the experiment in the background; poll `/api/experiment/status` |
 | GET | `/api/health/live`, `/api/health/ready`, `/api/version`, `/metrics` | Probes, version, Prometheus metrics |
 
 Full reference: [docs/API.md](docs/API.md).
+
+### Optional: Laya gate
+
+[Laya](https://github.com/NandhaKishorM/laya) can act as a third controller in Ask JEV (`gate: "laya"`) and
+as a domain router (`domain: "laya"`). It is off by default and needs the extra
+(`uv sync --extra laya`, which pulls in `transformers` and downloads model weights from the Hugging Face Hub on
+first use). Without it, the rest of the project is unaffected and a `laya` request returns a clear 422.
+Env vars: `JEV_LAYA_MODEL` (`english` default, `multilingual`, `typed-decisions`) and `JEV_LAYA_DEVICE`.
 
 ## Production readiness
 

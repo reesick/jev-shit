@@ -39,6 +39,7 @@ The **gate** is the only thing that changes between conditions:
 | LLM self-gate | prompt the LLM with the question, evidence and history; parse one action word | one LLM call (≈0.7 s simulated API, ≈3–5 s local 3B model) |
 | JEV gate | calibrated XGBoost over 15 features; TreeSHAP explains the choice | ≈0.6 ms on a laptop CPU, no LLM call |
 | JEV + escalation | JEV; if its confidence is below τ the LLM decides instead | JEV cost + LLM call on low-confidence steps |
+| Laya (opt-in) | [Laya](https://github.com/NandhaKishorM/laya) answers a typed `choice` question over the state in one forward pass | one local encoder pass, no LLM call |
 
 Guards common to all gates: at most 8 decisions per question in Ask JEV (15 in the benchmark), and a stop after
 3 consecutive decisions that add no evidence.
@@ -56,6 +57,7 @@ Guards common to all gates: at most 8 decisions per question in Ask JEV (15 in t
 | `lab/pipeline.py` | End-to-end experiment, writes `artifacts/lab/results.json` |
 | `lab/realllm.py` | Re-runs the comparison with a real local LLM as the gate |
 | `lab/domains.py` | Ask JEV knowledge bases and reference questions |
+| `lab/laya_gate.py` | Optional Laya gate (`gate="laya"`) and domain router (`domain="laya"`); lazy import, inert unless installed |
 | `lab/ask.py` | Ask JEV engine: routing, BM25, live features, tools, both gates, metrics |
 | `lab/askeval.py` | Benchmark of Ask JEV on all reference questions |
 | `lab/ops.py` | Settings, rate limiting, request IDs, logs, security headers, metrics |

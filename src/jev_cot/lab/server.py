@@ -313,7 +313,7 @@ def domains() -> list[dict[str, Any]]:
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=500)
     domain: str = "auto"
-    gate: str = Field("jev", pattern="^(jev|llm)$")
+    gate: str = Field("jev", pattern="^(jev|llm|laya)$")
     model: str = "llama3.2:3b"
     tau: float = Field(0.0, ge=0.0, le=1.0)
 
