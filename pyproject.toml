@@ -49,6 +49,7 @@ packages = ["src/jev_cot"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --tb=short"
+markers = ["real_laya: needs the real laya package and weights (JEV_TEST_REAL_LAYA=1)"]
 
 [tool.ruff]
 line-length = 100

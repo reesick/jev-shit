@@ -16,12 +16,16 @@ Environment: ``JEV_LAYA_DEVICE`` (cuda, mps, xpu or cpu; default is Laya's auto-
 
 from __future__ import annotations
 
+import logging
+import math
 import os
 import threading
 import time
 from typing import Any
 
 from jev_cot.lab.domains import DOMAINS
+
+log = logging.getLogger(__name__)
 
 ACTION_CRITERIA: dict[str, str] = {
     "RETRIEVE": "the evidence is missing or thin: search the knowledge base for more passages",
@@ -70,10 +74,13 @@ def _answer(res: Any, name: str) -> tuple[str | None, float]:
         conf = probs[choice]
     if conf is None:
         conf = ans.get("confidence")
+    label = choice if isinstance(choice, str) and choice else None
     try:
-        return (str(choice) if choice else None), float(conf if conf is not None else 0.0)
+        value = float(conf if conf is not None else 0.0)
     except (TypeError, ValueError):
-        return (str(choice) if choice else None), 0.0
+        return label, 0.0
+    # Clamp: NaN, inf and out-of-range values must not leak into the controller.
+    return label, min(1.0, max(0.0, value)) if math.isfinite(value) else 0.0
 
 
 class LayaGate:
@@ -91,6 +98,15 @@ class LayaGate:
                 self._router = _load_router()
             return self._router
 
+    @staticmethod
+    def _predict(router: Any, state: Any, questions: dict[str, Any]) -> Any:
+        """Call Laya; a failing router degrades to an empty result instead of crashing the run."""
+        try:
+            return router.predict(state, questions)
+        except Exception:  # noqa: BLE001 - any inference failure must degrade, not abort
+            log.warning("laya predict failed; degrading", exc_info=True)
+            return None
+
     def decide(self, feats: dict[str, float]) -> tuple[str, float, dict[str, float], float]:
         """Return (action, confidence, probs, measured_ms) for one state."""
         questions = {
@@ -100,8 +116,9 @@ class LayaGate:
                 "criteria": {a: ACTION_CRITERIA.get(a, a) for a in self.actions},
             }
         }
+        router = self.router  # LayaUnavailable (not installed) must propagate
         t0 = time.perf_counter()
-        res = self.router.predict(_describe(feats), questions)
+        res = self._predict(router, _describe(feats), questions)
         ms = (time.perf_counter() - t0) * 1000.0
         choice, conf = _answer(res, "action")
         if choice not in self.actions:
@@ -120,7 +137,7 @@ class LayaGate:
                 "criteria": {k: d["label"] for k, d in DOMAINS.items()},
             }
         }
-        res = self.router.predict(question, questions)
+        res = self._predict(self.router, question, questions)
         choice, conf = _answer(res, "domain")
         scores = {k: 0.0 for k in DOMAINS}
         if choice not in DOMAINS:
