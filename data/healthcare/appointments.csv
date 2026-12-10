@@ -1,0 +1,2629 @@
+appointment_id,patient_id,clinic,week,lead_days,reminder_sent,status
+A00001,P0001,General Medicine,11,38,1,attended
+A00002,P0001,General Medicine,6,12,1,attended
+A00003,P0001,General Medicine,12,7,1,attended
+A00004,P0001,General Medicine,6,43,0,attended
+A00005,P0001,General Medicine,13,20,1,scheduled
+A00006,P0002,General Medicine,7,17,0,attended
+A00007,P0002,General Medicine,4,6,0,no_show
+A00008,P0003,Cardiology,4,6,1,attended
+A00009,P0004,Oncology,1,42,1,no_show
+A00010,P0004,Oncology,1,45,1,no_show
+A00011,P0005,Cardiology,1,22,0,cancelled
+A00012,P0005,Cardiology,5,38,1,no_show
+A00013,P0007,Pediatrics,11,15,1,cancelled
+A00014,P0007,Pediatrics,13,6,1,scheduled
+A00015,P0008,Pediatrics,6,35,1,no_show
+A00016,P0009,General Medicine,8,38,1,attended
+A00017,P0009,General Medicine,13,45,1,scheduled
+A00018,P0011,General Medicine,8,3,1,attended
+A00019,P0013,Maternity,7,9,1,attended
+A00020,P0013,Maternity,1,34,0,attended
+A00021,P0013,Maternity,8,1,1,attended
+A00022,P0014,Pediatrics,4,6,1,attended
+A00023,P0014,Pediatrics,13,10,0,scheduled
+A00024,P0015,General Medicine,2,8,1,attended
+A00025,P0015,General Medicine,4,40,1,attended
+A00026,P0015,General Medicine,4,28,1,attended
+A00027,P0016,General Medicine,2,19,1,attended
+A00028,P0016,General Medicine,7,30,1,attended
+A00029,P0016,General Medicine,6,25,1,attended
+A00030,P0016,General Medicine,13,27,0,scheduled
+A00031,P0017,Oncology,1,39,1,attended
+A00032,P0017,Oncology,7,3,0,attended
+A00033,P0017,Oncology,12,5,1,attended
+A00034,P0017,Oncology,4,7,1,attended
+A00035,P0019,Cardiology,10,12,1,attended
+A00036,P0019,Cardiology,10,11,1,attended
+A00037,P0020,General Medicine,5,5,0,no_show
+A00038,P0021,General Medicine,6,22,0,attended
+A00039,P0022,Oncology,10,1,1,attended
+A00040,P0022,Oncology,5,35,1,attended
+A00041,P0023,General Medicine,3,45,1,no_show
+A00042,P0023,General Medicine,7,28,0,no_show
+A00043,P0023,General Medicine,9,42,1,attended
+A00044,P0023,General Medicine,10,39,1,attended
+A00045,P0023,General Medicine,13,22,1,scheduled
+A00046,P0024,Oncology,8,18,1,attended
+A00047,P0025,Cardiology,4,38,1,attended
+A00048,P0027,General Medicine,8,17,0,cancelled
+A00049,P0028,Orthopedics,11,7,1,attended
+A00050,P0028,Orthopedics,11,34,1,no_show
+A00051,P0030,Maternity,2,42,0,attended
+A00052,P0030,Maternity,9,27,1,attended
+A00053,P0031,Orthopedics,3,15,1,attended
+A00054,P0031,Orthopedics,11,5,1,attended
+A00055,P0032,Oncology,2,39,1,attended
+A00056,P0032,Oncology,9,10,1,attended
+A00057,P0032,Oncology,6,11,1,attended
+A00058,P0033,Oncology,9,42,0,attended
+A00059,P0033,Oncology,5,2,1,attended
+A00060,P0033,Oncology,6,27,0,attended
+A00061,P0033,Oncology,1,22,0,attended
+A00062,P0034,Pediatrics,8,28,1,attended
+A00063,P0034,Pediatrics,13,2,1,scheduled
+A00064,P0035,General Medicine,8,26,1,attended
+A00065,P0035,General Medicine,11,8,1,no_show
+A00066,P0035,General Medicine,4,12,1,attended
+A00067,P0035,General Medicine,13,31,0,scheduled
+A00068,P0036,Cardiology,5,33,1,attended
+A00069,P0036,Cardiology,2,28,1,attended
+A00070,P0036,Cardiology,10,22,0,attended
+A00071,P0036,Cardiology,13,3,1,scheduled
+A00072,P0037,Cardiology,4,11,0,attended
+A00073,P0037,Cardiology,10,33,0,attended
+A00074,P0037,Cardiology,7,2,0,attended
+A00075,P0037,Cardiology,4,41,1,cancelled
+A00076,P0038,Maternity,11,8,0,cancelled
+A00077,P0038,Maternity,5,42,0,attended
+A00078,P0038,Maternity,10,45,0,attended
+A00079,P0038,Maternity,13,26,0,scheduled
+A00080,P0039,Maternity,1,12,0,attended
+A00081,P0039,Maternity,7,26,0,attended
+A00082,P0040,Oncology,1,38,1,attended
+A00083,P0040,Oncology,8,33,0,no_show
+A00084,P0040,Oncology,4,37,0,attended
+A00085,P0041,General Medicine,2,45,1,attended
+A00086,P0041,General Medicine,9,14,0,no_show
+A00087,P0041,General Medicine,13,6,1,scheduled
+A00088,P0043,Maternity,5,19,1,attended
+A00089,P0043,Maternity,10,45,1,attended
+A00090,P0043,Maternity,5,43,1,attended
+A00091,P0043,Maternity,3,44,0,attended
+A00092,P0044,Maternity,11,39,0,no_show
+A00093,P0045,Orthopedics,10,27,1,attended
+A00094,P0046,General Medicine,3,35,1,cancelled
+A00095,P0046,General Medicine,2,17,0,attended
+A00096,P0047,Oncology,4,33,0,attended
+A00097,P0048,Oncology,4,45,0,attended
+A00098,P0048,Oncology,1,30,0,no_show
+A00099,P0048,Oncology,12,31,1,attended
+A00100,P0048,Oncology,3,25,1,attended
+A00101,P0049,Oncology,11,8,1,attended
+A00102,P0049,Oncology,13,38,0,scheduled
+A00103,P0050,General Medicine,1,38,0,attended
+A00104,P0050,General Medicine,2,42,1,attended
+A00105,P0050,General Medicine,7,13,0,attended
+A00106,P0050,General Medicine,11,8,1,attended
+A00107,P0051,General Medicine,7,3,1,cancelled
+A00108,P0053,Pediatrics,1,5,1,attended
+A00109,P0053,Pediatrics,9,34,1,attended
+A00110,P0054,General Medicine,3,19,0,attended
+A00111,P0054,General Medicine,11,21,0,cancelled
+A00112,P0055,Orthopedics,1,38,0,attended
+A00113,P0055,Orthopedics,8,12,1,attended
+A00114,P0055,Orthopedics,3,18,1,attended
+A00115,P0055,Orthopedics,9,1,1,attended
+A00116,P0057,General Medicine,2,26,1,cancelled
+A00117,P0057,General Medicine,3,3,1,attended
+A00118,P0058,Cardiology,10,4,1,attended
+A00119,P0058,Cardiology,13,27,1,scheduled
+A00120,P0059,General Medicine,5,21,0,attended
+A00121,P0059,General Medicine,13,42,1,scheduled
+A00122,P0060,General Medicine,6,44,0,attended
+A00123,P0061,General Medicine,13,1,0,scheduled
+A00124,P0062,General Medicine,11,10,1,attended
+A00125,P0063,Pediatrics,4,2,1,attended
+A00126,P0064,Maternity,4,16,1,attended
+A00127,P0065,General Medicine,10,4,1,attended
+A00128,P0066,Orthopedics,8,21,1,attended
+A00129,P0066,Orthopedics,1,45,1,attended
+A00130,P0066,Orthopedics,3,15,0,attended
+A00131,P0066,Orthopedics,5,33,0,attended
+A00132,P0066,Orthopedics,13,29,0,scheduled
+A00133,P0067,General Medicine,5,45,1,attended
+A00134,P0067,General Medicine,11,33,1,no_show
+A00135,P0067,General Medicine,1,37,1,attended
+A00136,P0067,General Medicine,4,34,1,attended
+A00137,P0068,General Medicine,7,9,1,cancelled
+A00138,P0068,General Medicine,3,26,0,attended
+A00139,P0069,Oncology,9,5,1,attended
+A00140,P0069,Oncology,7,37,0,attended
+A00141,P0069,Oncology,13,43,0,scheduled
+A00142,P0070,Oncology,12,17,1,attended
+A00143,P0070,Oncology,13,12,1,scheduled
+A00144,P0071,Maternity,10,25,1,no_show
+A00145,P0071,Maternity,10,30,0,attended
+A00146,P0071,Maternity,13,27,1,scheduled
+A00147,P0072,Cardiology,7,38,0,attended
+A00148,P0073,General Medicine,3,36,1,attended
+A00149,P0073,General Medicine,10,36,0,attended
+A00150,P0073,General Medicine,12,26,1,attended
+A00151,P0074,General Medicine,8,28,1,no_show
+A00152,P0074,General Medicine,10,17,1,cancelled
+A00153,P0074,General Medicine,13,17,0,scheduled
+A00154,P0075,Cardiology,4,13,0,attended
+A00155,P0075,Cardiology,2,10,0,attended
+A00156,P0075,Cardiology,6,2,1,cancelled
+A00157,P0075,Cardiology,4,20,1,attended
+A00158,P0076,General Medicine,8,5,0,attended
+A00159,P0076,General Medicine,7,42,0,attended
+A00160,P0076,General Medicine,3,19,0,attended
+A00161,P0077,Oncology,5,14,1,attended
+A00162,P0077,Oncology,13,21,1,scheduled
+A00163,P0078,Maternity,9,40,1,attended
+A00164,P0078,Maternity,8,43,1,no_show
+A00165,P0078,Maternity,3,43,0,no_show
+A00166,P0078,Maternity,13,1,1,scheduled
+A00167,P0079,General Medicine,11,15,1,attended
+A00168,P0079,General Medicine,3,37,0,attended
+A00169,P0079,General Medicine,1,28,1,attended
+A00170,P0080,Pediatrics,5,26,1,attended
+A00171,P0080,Pediatrics,9,35,0,attended
+A00172,P0082,General Medicine,6,6,1,attended
+A00173,P0082,General Medicine,7,41,0,attended
+A00174,P0082,General Medicine,9,27,1,attended
+A00175,P0082,General Medicine,3,28,1,attended
+A00176,P0083,General Medicine,11,42,0,no_show
+A00177,P0084,Cardiology,1,8,0,attended
+A00178,P0084,Cardiology,5,5,0,attended
+A00179,P0084,Cardiology,4,40,1,attended
+A00180,P0084,Cardiology,5,1,1,attended
+A00181,P0085,Oncology,11,32,0,attended
+A00182,P0085,Oncology,13,15,1,scheduled
+A00183,P0086,General Medicine,10,22,0,attended
+A00184,P0086,General Medicine,11,38,1,no_show
+A00185,P0086,General Medicine,3,13,1,attended
+A00186,P0086,General Medicine,1,30,1,attended
+A00187,P0086,General Medicine,13,12,0,scheduled
+A00188,P0087,General Medicine,5,1,0,attended
+A00189,P0087,General Medicine,5,2,1,attended
+A00190,P0087,General Medicine,8,27,0,attended
+A00191,P0087,General Medicine,5,21,0,attended
+A00192,P0089,General Medicine,7,39,1,attended
+A00193,P0089,General Medicine,6,3,0,attended
+A00194,P0089,General Medicine,13,23,1,scheduled
+A00195,P0090,Maternity,4,38,1,attended
+A00196,P0090,Maternity,11,25,1,attended
+A00197,P0090,Maternity,3,39,0,attended
+A00198,P0091,Pediatrics,9,23,1,no_show
+A00199,P0091,Pediatrics,13,7,1,scheduled
+A00200,P0092,Cardiology,8,26,0,attended
+A00201,P0092,Cardiology,5,43,1,attended
+A00202,P0092,Cardiology,5,42,1,attended
+A00203,P0092,Cardiology,12,4,1,attended
+A00204,P0093,General Medicine,1,8,1,attended
+A00205,P0093,General Medicine,12,16,1,attended
+A00206,P0093,General Medicine,5,35,1,no_show
+A00207,P0093,General Medicine,6,35,1,no_show
+A00208,P0094,Maternity,7,3,1,attended
+A00209,P0094,Maternity,3,35,1,attended
+A00210,P0095,Pediatrics,11,2,0,attended
+A00211,P0096,General Medicine,13,21,1,scheduled
+A00212,P0097,Oncology,6,28,0,no_show
+A00213,P0097,Oncology,2,14,0,attended
+A00214,P0097,Oncology,7,27,1,cancelled
+A00215,P0097,Oncology,13,13,1,scheduled
+A00216,P0098,Pediatrics,5,33,0,attended
+A00217,P0098,Pediatrics,5,28,1,attended
+A00218,P0099,Cardiology,9,3,1,cancelled
+A00219,P0099,Cardiology,8,44,0,attended
+A00220,P0100,General Medicine,2,45,1,attended
+A00221,P0100,General Medicine,9,15,1,attended
+A00222,P0101,Pediatrics,3,35,1,attended
+A00223,P0101,Pediatrics,7,4,1,attended
+A00224,P0101,Pediatrics,7,16,1,no_show
+A00225,P0101,Pediatrics,2,39,0,cancelled
+A00226,P0101,Pediatrics,13,30,0,scheduled
+A00227,P0102,Cardiology,3,39,0,attended
+A00228,P0102,Cardiology,3,31,1,attended
+A00229,P0102,Cardiology,1,18,1,attended
+A00230,P0103,Oncology,1,41,0,no_show
+A00231,P0103,Oncology,9,5,1,attended
+A00232,P0103,Oncology,11,40,1,attended
+A00233,P0103,Oncology,11,37,1,attended
+A00234,P0104,Maternity,7,27,1,attended
+A00235,P0104,Maternity,7,37,1,cancelled
+A00236,P0104,Maternity,13,15,0,scheduled
+A00237,P0105,Cardiology,12,35,1,no_show
+A00238,P0106,Orthopedics,9,25,1,cancelled
+A00239,P0106,Orthopedics,8,4,1,cancelled
+A00240,P0106,Orthopedics,13,26,1,scheduled
+A00241,P0107,Oncology,1,42,1,attended
+A00242,P0107,Oncology,6,18,0,attended
+A00243,P0107,Oncology,1,38,1,attended
+A00244,P0107,Oncology,3,38,1,no_show
+A00245,P0108,Cardiology,1,16,1,no_show
+A00246,P0109,Orthopedics,1,22,1,attended
+A00247,P0110,Orthopedics,6,39,1,attended
+A00248,P0110,Orthopedics,10,37,1,no_show
+A00249,P0111,Pediatrics,1,35,1,no_show
+A00250,P0111,Pediatrics,1,30,1,attended
+A00251,P0112,General Medicine,5,18,0,attended
+A00252,P0112,General Medicine,11,9,1,attended
+A00253,P0113,Oncology,10,22,1,no_show
+A00254,P0113,Oncology,5,36,1,attended
+A00255,P0114,General Medicine,9,23,1,attended
+A00256,P0114,General Medicine,10,19,0,attended
+A00257,P0114,General Medicine,7,26,1,no_show
+A00258,P0115,General Medicine,11,32,1,attended
+A00259,P0115,General Medicine,6,25,1,attended
+A00260,P0115,General Medicine,3,27,1,attended
+A00261,P0115,General Medicine,2,9,1,attended
+A00262,P0116,Oncology,1,41,1,attended
+A00263,P0116,Oncology,5,26,1,attended
+A00264,P0117,Maternity,2,24,0,attended
+A00265,P0117,Maternity,6,5,1,attended
+A00266,P0117,Maternity,9,41,0,attended
+A00267,P0117,Maternity,6,7,1,cancelled
+A00268,P0117,Maternity,13,34,1,scheduled
+A00269,P0119,General Medicine,5,14,1,attended
+A00270,P0120,Maternity,10,25,0,attended
+A00271,P0120,Maternity,5,24,1,attended
+A00272,P0120,Maternity,13,21,0,scheduled
+A00273,P0121,Oncology,10,30,1,attended
+A00274,P0121,Oncology,1,6,0,attended
+A00275,P0122,General Medicine,10,20,0,attended
+A00276,P0122,General Medicine,9,14,1,attended
+A00277,P0122,General Medicine,7,8,1,attended
+A00278,P0123,Maternity,12,17,1,attended
+A00279,P0124,General Medicine,9,30,1,no_show
+A00280,P0124,General Medicine,1,16,0,attended
+A00281,P0125,Oncology,8,1,0,no_show
+A00282,P0125,Oncology,12,12,1,attended
+A00283,P0125,Oncology,2,28,1,attended
+A00284,P0125,Oncology,9,10,0,attended
+A00285,P0125,Oncology,13,31,1,scheduled
+A00286,P0126,General Medicine,3,26,1,cancelled
+A00287,P0126,General Medicine,4,36,0,attended
+A00288,P0126,General Medicine,10,11,0,attended
+A00289,P0127,General Medicine,7,42,1,no_show
+A00290,P0127,General Medicine,10,31,0,attended
+A00291,P0128,Oncology,3,22,0,cancelled
+A00292,P0128,Oncology,4,16,0,cancelled
+A00293,P0128,Oncology,12,7,1,attended
+A00294,P0130,Orthopedics,4,12,1,attended
+A00295,P0131,General Medicine,5,5,1,attended
+A00296,P0132,Maternity,1,21,0,attended
+A00297,P0132,Maternity,11,18,0,no_show
+A00298,P0133,Cardiology,1,37,0,attended
+A00299,P0133,Cardiology,8,13,1,attended
+A00300,P0134,Orthopedics,13,26,0,scheduled
+A00301,P0135,Cardiology,4,12,0,attended
+A00302,P0136,General Medicine,12,30,1,no_show
+A00303,P0136,General Medicine,3,5,1,attended
+A00304,P0136,General Medicine,3,45,0,attended
+A00305,P0137,General Medicine,5,29,1,attended
+A00306,P0137,General Medicine,12,4,1,attended
+A00307,P0138,Oncology,10,40,1,attended
+A00308,P0139,General Medicine,5,41,1,attended
+A00309,P0139,General Medicine,2,4,1,attended
+A00310,P0139,General Medicine,12,2,0,attended
+A00311,P0140,General Medicine,6,30,1,attended
+A00312,P0140,General Medicine,9,1,0,attended
+A00313,P0140,General Medicine,13,11,1,scheduled
+A00314,P0141,Cardiology,13,26,1,scheduled
+A00315,P0142,Cardiology,11,26,0,attended
+A00316,P0142,Cardiology,6,27,0,attended
+A00317,P0143,Oncology,5,42,1,no_show
+A00318,P0143,Oncology,6,14,0,attended
+A00319,P0144,General Medicine,11,35,0,attended
+A00320,P0144,General Medicine,8,39,0,no_show
+A00321,P0145,Oncology,9,40,0,attended
+A00322,P0145,Oncology,7,1,0,attended
+A00323,P0145,Oncology,1,43,1,attended
+A00324,P0146,Maternity,7,15,0,attended
+A00325,P0146,Maternity,5,25,1,no_show
+A00326,P0146,Maternity,4,36,1,attended
+A00327,P0146,Maternity,3,35,0,no_show
+A00328,P0146,Maternity,13,7,1,scheduled
+A00329,P0147,Cardiology,9,15,1,cancelled
+A00330,P0148,General Medicine,13,29,1,scheduled
+A00331,P0149,Cardiology,3,34,0,no_show
+A00332,P0149,Cardiology,3,32,1,attended
+A00333,P0149,Cardiology,4,41,1,attended
+A00334,P0150,General Medicine,12,5,0,attended
+A00335,P0150,General Medicine,9,34,1,attended
+A00336,P0151,General Medicine,8,35,1,cancelled
+A00337,P0152,Oncology,9,4,1,no_show
+A00338,P0152,Oncology,5,13,0,attended
+A00339,P0152,Oncology,2,42,1,attended
+A00340,P0153,General Medicine,10,18,1,attended
+A00341,P0153,General Medicine,10,21,1,attended
+A00342,P0153,General Medicine,9,40,1,attended
+A00343,P0154,Maternity,4,1,0,attended
+A00344,P0154,Maternity,11,29,1,attended
+A00345,P0155,General Medicine,13,35,1,scheduled
+A00346,P0156,General Medicine,7,26,1,no_show
+A00347,P0156,General Medicine,13,21,1,scheduled
+A00348,P0157,General Medicine,12,33,1,attended
+A00349,P0158,Oncology,11,21,1,attended
+A00350,P0158,Oncology,9,32,1,attended
+A00351,P0159,General Medicine,5,18,1,cancelled
+A00352,P0160,Orthopedics,8,27,0,attended
+A00353,P0160,Orthopedics,6,19,0,attended
+A00354,P0161,Cardiology,7,7,1,attended
+A00355,P0161,Cardiology,6,20,1,attended
+A00356,P0161,Cardiology,13,38,1,scheduled
+A00357,P0162,Oncology,1,13,1,attended
+A00358,P0162,Oncology,13,35,0,scheduled
+A00359,P0164,General Medicine,6,3,0,attended
+A00360,P0165,Orthopedics,7,40,1,attended
+A00361,P0165,Orthopedics,13,10,0,scheduled
+A00362,P0166,Oncology,11,3,0,attended
+A00363,P0166,Oncology,7,4,1,attended
+A00364,P0166,Oncology,13,15,1,scheduled
+A00365,P0167,General Medicine,5,18,0,cancelled
+A00366,P0167,General Medicine,12,28,1,attended
+A00367,P0167,General Medicine,13,31,1,scheduled
+A00368,P0168,Oncology,10,10,1,attended
+A00369,P0168,Oncology,8,24,1,attended
+A00370,P0168,Oncology,3,1,1,attended
+A00371,P0168,Oncology,5,30,1,attended
+A00372,P0169,General Medicine,12,33,0,cancelled
+A00373,P0169,General Medicine,8,21,1,attended
+A00374,P0169,General Medicine,13,15,1,scheduled
+A00375,P0170,Oncology,1,36,1,attended
+A00376,P0170,Oncology,6,28,1,attended
+A00377,P0170,Oncology,10,17,1,attended
+A00378,P0171,Pediatrics,1,39,0,no_show
+A00379,P0171,Pediatrics,4,34,1,attended
+A00380,P0171,Pediatrics,2,2,1,attended
+A00381,P0171,Pediatrics,6,10,1,no_show
+A00382,P0172,Cardiology,8,35,1,attended
+A00383,P0172,Cardiology,11,24,0,no_show
+A00384,P0172,Cardiology,8,20,1,attended
+A00385,P0173,Oncology,5,13,1,attended
+A00386,P0173,Oncology,11,9,0,attended
+A00387,P0173,Oncology,9,42,1,attended
+A00388,P0174,General Medicine,5,11,1,attended
+A00389,P0174,General Medicine,2,11,0,attended
+A00390,P0175,General Medicine,11,40,0,no_show
+A00391,P0175,General Medicine,6,27,0,attended
+A00392,P0175,General Medicine,12,34,1,attended
+A00393,P0176,General Medicine,4,26,1,attended
+A00394,P0176,General Medicine,12,43,0,attended
+A00395,P0176,General Medicine,13,6,1,scheduled
+A00396,P0177,Pediatrics,9,19,0,attended
+A00397,P0177,Pediatrics,2,24,0,attended
+A00398,P0177,Pediatrics,8,27,1,attended
+A00399,P0177,Pediatrics,9,2,0,attended
+A00400,P0178,General Medicine,3,10,1,attended
+A00401,P0179,Cardiology,10,2,0,attended
+A00402,P0179,Cardiology,9,15,1,attended
+A00403,P0180,Maternity,13,28,1,scheduled
+A00404,P0181,General Medicine,12,41,1,attended
+A00405,P0182,Oncology,5,38,1,attended
+A00406,P0182,Oncology,8,41,0,attended
+A00407,P0183,Oncology,6,34,1,attended
+A00408,P0183,Oncology,13,35,1,scheduled
+A00409,P0184,Maternity,1,33,1,attended
+A00410,P0184,Maternity,8,21,1,cancelled
+A00411,P0184,Maternity,12,38,1,attended
+A00412,P0184,Maternity,13,39,0,scheduled
+A00413,P0185,General Medicine,7,14,1,attended
+A00414,P0185,General Medicine,3,29,1,attended
+A00415,P0185,General Medicine,7,10,0,attended
+A00416,P0186,General Medicine,2,26,0,no_show
+A00417,P0186,General Medicine,3,41,0,attended
+A00418,P0186,General Medicine,13,41,0,scheduled
+A00419,P0187,General Medicine,2,37,1,attended
+A00420,P0187,General Medicine,9,42,1,attended
+A00421,P0187,General Medicine,9,7,1,no_show
+A00422,P0187,General Medicine,13,2,1,scheduled
+A00423,P0188,Cardiology,1,39,1,no_show
+A00424,P0188,Cardiology,7,30,1,attended
+A00425,P0189,Cardiology,3,39,0,no_show
+A00426,P0189,Cardiology,10,33,0,attended
+A00427,P0189,Cardiology,9,43,1,attended
+A00428,P0189,Cardiology,3,3,1,attended
+A00429,P0190,Maternity,8,40,1,attended
+A00430,P0190,Maternity,6,15,0,no_show
+A00431,P0191,General Medicine,12,32,1,attended
+A00432,P0192,Pediatrics,3,22,1,attended
+A00433,P0192,Pediatrics,11,21,1,attended
+A00434,P0192,Pediatrics,4,23,1,no_show
+A00435,P0192,Pediatrics,2,31,1,attended
+A00436,P0193,General Medicine,4,18,1,attended
+A00437,P0193,General Medicine,9,33,1,no_show
+A00438,P0193,General Medicine,5,5,1,attended
+A00439,P0194,Cardiology,1,7,0,attended
+A00440,P0194,Cardiology,11,42,0,attended
+A00441,P0195,Pediatrics,7,29,1,attended
+A00442,P0196,Pediatrics,9,3,1,attended
+A00443,P0196,Pediatrics,10,29,1,attended
+A00444,P0196,Pediatrics,13,10,1,scheduled
+A00445,P0197,Orthopedics,11,28,1,attended
+A00446,P0197,Orthopedics,13,31,1,scheduled
+A00447,P0198,General Medicine,1,15,0,attended
+A00448,P0199,Maternity,7,9,1,attended
+A00449,P0199,Maternity,5,32,1,no_show
+A00450,P0199,Maternity,1,8,1,attended
+A00451,P0199,Maternity,2,24,1,attended
+A00452,P0200,General Medicine,12,29,1,attended
+A00453,P0200,General Medicine,11,36,0,no_show
+A00454,P0200,General Medicine,13,3,1,scheduled
+A00455,P0201,General Medicine,2,43,1,no_show
+A00456,P0201,General Medicine,6,15,1,attended
+A00457,P0201,General Medicine,9,25,0,attended
+A00458,P0201,General Medicine,6,5,1,attended
+A00459,P0202,Oncology,9,28,0,cancelled
+A00460,P0202,Oncology,13,30,0,scheduled
+A00461,P0203,General Medicine,5,31,0,attended
+A00462,P0204,General Medicine,2,23,1,attended
+A00463,P0204,General Medicine,6,41,1,attended
+A00464,P0204,General Medicine,12,40,1,cancelled
+A00465,P0206,Orthopedics,3,43,1,attended
+A00466,P0206,Orthopedics,13,5,1,scheduled
+A00467,P0207,Cardiology,2,20,0,attended
+A00468,P0207,Cardiology,13,25,0,scheduled
+A00469,P0209,General Medicine,9,32,0,no_show
+A00470,P0209,General Medicine,13,9,1,scheduled
+A00471,P0210,Maternity,3,41,0,attended
+A00472,P0210,Maternity,9,2,0,attended
+A00473,P0210,Maternity,7,41,1,attended
+A00474,P0210,Maternity,13,2,1,scheduled
+A00475,P0211,Pediatrics,10,8,1,attended
+A00476,P0211,Pediatrics,7,25,1,no_show
+A00477,P0211,Pediatrics,12,25,0,attended
+A00478,P0212,General Medicine,13,21,0,scheduled
+A00479,P0213,General Medicine,5,3,1,attended
+A00480,P0213,General Medicine,13,9,1,scheduled
+A00481,P0214,Cardiology,4,3,1,attended
+A00482,P0214,Cardiology,5,29,0,attended
+A00483,P0214,Cardiology,10,27,1,attended
+A00484,P0215,General Medicine,13,29,1,scheduled
+A00485,P0216,Cardiology,3,18,0,no_show
+A00486,P0217,Maternity,1,14,1,attended
+A00487,P0219,Oncology,7,25,0,no_show
+A00488,P0219,Oncology,6,25,1,attended
+A00489,P0219,Oncology,7,25,1,attended
+A00490,P0219,Oncology,5,23,0,attended
+A00491,P0219,Oncology,13,40,1,scheduled
+A00492,P0220,Oncology,10,41,1,attended
+A00493,P0221,Orthopedics,5,3,1,attended
+A00494,P0221,Orthopedics,2,36,1,attended
+A00495,P0221,Orthopedics,13,22,1,scheduled
+A00496,P0222,Pediatrics,12,44,1,attended
+A00497,P0222,Pediatrics,4,31,1,attended
+A00498,P0222,Pediatrics,5,35,1,cancelled
+A00499,P0223,Orthopedics,4,24,1,attended
+A00500,P0223,Orthopedics,4,45,1,attended
+A00501,P0223,Orthopedics,13,19,1,scheduled
+A00502,P0224,Maternity,3,8,1,attended
+A00503,P0225,General Medicine,9,21,1,no_show
+A00504,P0225,General Medicine,9,45,1,cancelled
+A00505,P0226,Maternity,5,32,0,attended
+A00506,P0226,Maternity,13,33,1,scheduled
+A00507,P0227,General Medicine,9,7,0,attended
+A00508,P0227,General Medicine,6,16,1,attended
+A00509,P0227,General Medicine,9,6,1,attended
+A00510,P0227,General Medicine,13,17,1,scheduled
+A00511,P0228,Cardiology,9,7,0,cancelled
+A00512,P0228,Cardiology,7,36,1,attended
+A00513,P0228,Cardiology,13,3,1,scheduled
+A00514,P0229,Orthopedics,11,20,1,attended
+A00515,P0229,Orthopedics,9,4,1,attended
+A00516,P0230,Cardiology,1,16,0,attended
+A00517,P0230,Cardiology,3,24,0,no_show
+A00518,P0230,Cardiology,7,13,1,cancelled
+A00519,P0230,Cardiology,10,12,1,attended
+A00520,P0231,General Medicine,7,45,0,attended
+A00521,P0231,General Medicine,6,2,0,attended
+A00522,P0232,General Medicine,3,7,1,attended
+A00523,P0232,General Medicine,13,2,1,scheduled
+A00524,P0233,Orthopedics,1,17,1,attended
+A00525,P0233,Orthopedics,2,10,1,attended
+A00526,P0234,General Medicine,7,34,1,no_show
+A00527,P0234,General Medicine,4,9,1,cancelled
+A00528,P0234,General Medicine,13,21,1,scheduled
+A00529,P0235,General Medicine,3,4,1,no_show
+A00530,P0235,General Medicine,3,2,1,attended
+A00531,P0236,Cardiology,1,14,1,attended
+A00532,P0236,Cardiology,2,15,1,attended
+A00533,P0236,Cardiology,13,42,1,scheduled
+A00534,P0237,Oncology,9,8,0,no_show
+A00535,P0238,Orthopedics,10,27,0,attended
+A00536,P0238,Orthopedics,5,14,1,attended
+A00537,P0238,Orthopedics,6,20,0,attended
+A00538,P0239,General Medicine,7,38,1,attended
+A00539,P0239,General Medicine,1,18,1,cancelled
+A00540,P0239,General Medicine,13,38,0,scheduled
+A00541,P0240,Cardiology,7,41,0,attended
+A00542,P0241,Cardiology,4,41,1,attended
+A00543,P0241,Cardiology,5,15,1,attended
+A00544,P0241,Cardiology,11,6,1,attended
+A00545,P0241,Cardiology,10,25,0,attended
+A00546,P0242,General Medicine,6,25,0,attended
+A00547,P0242,General Medicine,10,16,0,attended
+A00548,P0242,General Medicine,2,40,0,attended
+A00549,P0242,General Medicine,5,7,1,attended
+A00550,P0243,General Medicine,4,38,0,no_show
+A00551,P0243,General Medicine,13,29,0,scheduled
+A00552,P0244,Cardiology,7,21,0,attended
+A00553,P0245,General Medicine,10,27,1,attended
+A00554,P0245,General Medicine,12,37,1,attended
+A00555,P0246,General Medicine,3,25,1,attended
+A00556,P0246,General Medicine,13,20,1,scheduled
+A00557,P0247,Cardiology,2,42,0,attended
+A00558,P0247,Cardiology,3,13,0,attended
+A00559,P0248,General Medicine,6,43,1,attended
+A00560,P0248,General Medicine,13,33,0,scheduled
+A00561,P0249,General Medicine,11,27,0,attended
+A00562,P0250,Cardiology,3,38,1,attended
+A00563,P0250,Cardiology,5,35,0,no_show
+A00564,P0252,Orthopedics,11,6,1,attended
+A00565,P0253,Maternity,11,6,1,cancelled
+A00566,P0253,Maternity,4,14,1,attended
+A00567,P0254,Orthopedics,12,1,0,attended
+A00568,P0254,Orthopedics,3,40,1,attended
+A00569,P0255,General Medicine,12,9,1,attended
+A00570,P0255,General Medicine,1,14,1,attended
+A00571,P0256,Oncology,7,38,0,attended
+A00572,P0257,General Medicine,7,18,0,attended
+A00573,P0257,General Medicine,3,41,1,attended
+A00574,P0258,General Medicine,6,14,0,no_show
+A00575,P0260,General Medicine,10,1,1,attended
+A00576,P0260,General Medicine,10,17,1,attended
+A00577,P0260,General Medicine,11,43,1,attended
+A00578,P0261,General Medicine,7,6,1,attended
+A00579,P0261,General Medicine,12,44,1,attended
+A00580,P0261,General Medicine,5,36,1,attended
+A00581,P0262,General Medicine,2,25,1,attended
+A00582,P0262,General Medicine,1,37,1,attended
+A00583,P0262,General Medicine,13,16,1,scheduled
+A00584,P0263,Orthopedics,12,6,1,attended
+A00585,P0264,Cardiology,4,43,1,attended
+A00586,P0265,Oncology,4,19,1,attended
+A00587,P0265,Oncology,11,45,1,attended
+A00588,P0265,Oncology,5,5,0,attended
+A00589,P0265,Oncology,9,14,1,attended
+A00590,P0266,Oncology,2,19,1,attended
+A00591,P0266,Oncology,2,43,0,attended
+A00592,P0268,General Medicine,3,27,0,attended
+A00593,P0268,General Medicine,1,26,0,attended
+A00594,P0268,General Medicine,3,5,0,attended
+A00595,P0269,Maternity,5,13,1,attended
+A00596,P0269,Maternity,13,22,1,scheduled
+A00597,P0270,General Medicine,3,14,1,no_show
+A00598,P0272,General Medicine,11,38,1,attended
+A00599,P0272,General Medicine,2,25,1,attended
+A00600,P0273,Cardiology,2,32,1,attended
+A00601,P0273,Cardiology,12,7,1,attended
+A00602,P0274,General Medicine,1,1,1,attended
+A00603,P0274,General Medicine,3,36,0,no_show
+A00604,P0274,General Medicine,5,6,1,attended
+A00605,P0274,General Medicine,8,30,0,attended
+A00606,P0275,General Medicine,8,5,0,attended
+A00607,P0276,General Medicine,8,25,1,attended
+A00608,P0276,General Medicine,9,39,1,attended
+A00609,P0277,Oncology,13,41,1,scheduled
+A00610,P0278,General Medicine,2,8,0,attended
+A00611,P0278,General Medicine,11,11,1,no_show
+A00612,P0279,Pediatrics,5,5,0,no_show
+A00613,P0280,Orthopedics,4,27,1,attended
+A00614,P0281,Maternity,3,17,0,attended
+A00615,P0281,Maternity,7,21,1,attended
+A00616,P0281,Maternity,2,20,0,cancelled
+A00617,P0282,General Medicine,6,5,0,attended
+A00618,P0282,General Medicine,5,35,1,attended
+A00619,P0282,General Medicine,8,34,1,attended
+A00620,P0283,Maternity,7,37,0,attended
+A00621,P0283,Maternity,10,4,1,no_show
+A00622,P0283,Maternity,13,41,0,scheduled
+A00623,P0284,General Medicine,7,43,0,no_show
+A00624,P0285,Cardiology,9,10,0,no_show
+A00625,P0285,Cardiology,13,41,0,scheduled
+A00626,P0286,Maternity,3,42,1,attended
+A00627,P0286,Maternity,7,17,1,cancelled
+A00628,P0288,General Medicine,13,42,0,scheduled
+A00629,P0291,General Medicine,9,27,0,no_show
+A00630,P0291,General Medicine,11,45,1,attended
+A00631,P0294,Pediatrics,7,18,0,attended
+A00632,P0294,Pediatrics,7,7,1,attended
+A00633,P0294,Pediatrics,9,1,1,attended
+A00634,P0294,Pediatrics,10,33,0,no_show
+A00635,P0294,Pediatrics,13,43,1,scheduled
+A00636,P0295,Orthopedics,3,12,1,no_show
+A00637,P0297,General Medicine,6,23,0,attended
+A00638,P0297,General Medicine,3,20,1,attended
+A00639,P0299,Orthopedics,5,8,1,attended
+A00640,P0299,Orthopedics,8,7,0,attended
+A00641,P0300,Oncology,11,21,1,attended
+A00642,P0300,Oncology,13,29,0,scheduled
+A00643,P0301,Oncology,11,9,0,cancelled
+A00644,P0302,Oncology,5,43,1,attended
+A00645,P0302,Oncology,2,3,1,attended
+A00646,P0303,General Medicine,1,35,1,no_show
+A00647,P0303,General Medicine,13,20,1,scheduled
+A00648,P0304,General Medicine,12,16,1,attended
+A00649,P0305,Pediatrics,3,31,1,attended
+A00650,P0305,Pediatrics,9,19,0,attended
+A00651,P0305,Pediatrics,2,36,1,no_show
+A00652,P0305,Pediatrics,11,33,0,attended
+A00653,P0305,Pediatrics,13,15,1,scheduled
+A00654,P0306,Cardiology,6,36,1,attended
+A00655,P0307,General Medicine,4,8,0,no_show
+A00656,P0307,General Medicine,8,43,1,attended
+A00657,P0307,General Medicine,9,29,1,attended
+A00658,P0308,Oncology,12,37,1,attended
+A00659,P0309,General Medicine,6,24,1,attended
+A00660,P0309,General Medicine,6,2,1,attended
+A00661,P0310,Orthopedics,12,39,0,attended
+A00662,P0310,Orthopedics,1,4,0,attended
+A00663,P0311,Oncology,9,35,1,attended
+A00664,P0312,Oncology,1,16,1,attended
+A00665,P0312,Oncology,7,24,1,cancelled
+A00666,P0312,Oncology,6,26,1,attended
+A00667,P0314,Orthopedics,11,38,0,cancelled
+A00668,P0314,Orthopedics,9,23,1,cancelled
+A00669,P0314,Orthopedics,13,18,1,scheduled
+A00670,P0315,General Medicine,7,40,0,no_show
+A00671,P0315,General Medicine,10,20,1,attended
+A00672,P0315,General Medicine,10,12,1,attended
+A00673,P0315,General Medicine,13,1,1,scheduled
+A00674,P0316,Orthopedics,3,17,1,attended
+A00675,P0316,Orthopedics,4,1,0,attended
+A00676,P0316,Orthopedics,12,30,0,attended
+A00677,P0316,Orthopedics,13,22,1,scheduled
+A00678,P0317,General Medicine,7,21,1,attended
+A00679,P0317,General Medicine,10,38,0,attended
+A00680,P0317,General Medicine,2,32,1,attended
+A00681,P0317,General Medicine,6,11,1,attended
+A00682,P0318,General Medicine,13,14,1,scheduled
+A00683,P0319,General Medicine,10,44,1,attended
+A00684,P0320,General Medicine,2,35,0,no_show
+A00685,P0321,Cardiology,4,9,1,attended
+A00686,P0321,Cardiology,1,45,1,no_show
+A00687,P0321,Cardiology,13,11,1,scheduled
+A00688,P0322,Orthopedics,3,9,1,no_show
+A00689,P0323,Pediatrics,9,23,0,attended
+A00690,P0323,Pediatrics,3,26,1,attended
+A00691,P0324,Pediatrics,1,3,0,no_show
+A00692,P0324,Pediatrics,7,15,1,attended
+A00693,P0324,Pediatrics,4,20,1,attended
+A00694,P0324,Pediatrics,3,23,1,no_show
+A00695,P0325,Oncology,2,7,1,attended
+A00696,P0325,Oncology,11,14,1,attended
+A00697,P0326,General Medicine,8,1,1,cancelled
+A00698,P0326,General Medicine,2,38,1,attended
+A00699,P0327,General Medicine,3,25,0,attended
+A00700,P0327,General Medicine,3,45,1,attended
+A00701,P0328,Orthopedics,6,20,1,attended
+A00702,P0329,Pediatrics,3,23,0,attended
+A00703,P0329,Pediatrics,4,9,0,no_show
+A00704,P0329,Pediatrics,13,25,0,scheduled
+A00705,P0330,General Medicine,8,19,1,attended
+A00706,P0330,General Medicine,9,19,0,attended
+A00707,P0331,Orthopedics,12,23,1,attended
+A00708,P0331,Orthopedics,2,7,0,attended
+A00709,P0331,Orthopedics,10,32,1,attended
+A00710,P0331,Orthopedics,5,28,1,attended
+A00711,P0332,General Medicine,8,2,0,no_show
+A00712,P0332,General Medicine,11,6,0,attended
+A00713,P0332,General Medicine,7,31,1,attended
+A00714,P0332,General Medicine,13,5,0,scheduled
+A00715,P0333,Orthopedics,1,5,0,attended
+A00716,P0333,Orthopedics,3,41,1,attended
+A00717,P0333,Orthopedics,13,2,1,scheduled
+A00718,P0334,General Medicine,8,9,1,attended
+A00719,P0334,General Medicine,11,8,1,attended
+A00720,P0334,General Medicine,7,5,0,attended
+A00721,P0334,General Medicine,4,41,1,attended
+A00722,P0335,Cardiology,6,32,1,attended
+A00723,P0335,Cardiology,7,10,1,attended
+A00724,P0335,Cardiology,13,3,1,scheduled
+A00725,P0336,General Medicine,4,16,1,attended
+A00726,P0336,General Medicine,8,45,1,no_show
+A00727,P0336,General Medicine,6,45,1,no_show
+A00728,P0337,Oncology,6,33,0,attended
+A00729,P0337,Oncology,10,14,1,attended
+A00730,P0338,General Medicine,12,43,1,attended
+A00731,P0338,General Medicine,5,32,1,attended
+A00732,P0338,General Medicine,13,22,0,scheduled
+A00733,P0339,General Medicine,3,18,0,cancelled
+A00734,P0339,General Medicine,1,25,0,no_show
+A00735,P0339,General Medicine,13,28,1,scheduled
+A00736,P0340,Oncology,7,15,0,attended
+A00737,P0341,Oncology,3,23,1,attended
+A00738,P0341,Oncology,8,16,1,attended
+A00739,P0341,Oncology,3,44,1,attended
+A00740,P0341,Oncology,5,25,1,attended
+A00741,P0342,Oncology,9,19,1,attended
+A00742,P0343,General Medicine,10,24,0,cancelled
+A00743,P0343,General Medicine,13,27,1,scheduled
+A00744,P0344,Oncology,1,38,1,attended
+A00745,P0345,Cardiology,7,22,0,no_show
+A00746,P0346,General Medicine,1,27,0,no_show
+A00747,P0346,General Medicine,7,15,0,attended
+A00748,P0346,General Medicine,3,40,1,attended
+A00749,P0347,General Medicine,11,9,1,attended
+A00750,P0348,Pediatrics,7,43,1,cancelled
+A00751,P0349,General Medicine,4,32,1,attended
+A00752,P0349,General Medicine,13,45,0,scheduled
+A00753,P0350,Oncology,11,23,0,attended
+A00754,P0350,Oncology,12,30,0,no_show
+A00755,P0350,Oncology,12,8,0,attended
+A00756,P0350,Oncology,13,42,1,scheduled
+A00757,P0351,General Medicine,13,42,1,scheduled
+A00758,P0352,General Medicine,2,36,0,attended
+A00759,P0352,General Medicine,13,10,0,scheduled
+A00760,P0353,Cardiology,8,10,0,attended
+A00761,P0354,General Medicine,12,26,1,attended
+A00762,P0354,General Medicine,5,29,1,no_show
+A00763,P0354,General Medicine,6,41,1,no_show
+A00764,P0354,General Medicine,13,34,1,scheduled
+A00765,P0355,Cardiology,13,9,0,scheduled
+A00766,P0356,Maternity,3,19,1,attended
+A00767,P0356,Maternity,1,25,0,attended
+A00768,P0356,Maternity,1,35,1,attended
+A00769,P0356,Maternity,12,14,1,attended
+A00770,P0357,General Medicine,7,33,1,attended
+A00771,P0357,General Medicine,1,35,1,attended
+A00772,P0358,Oncology,11,1,0,attended
+A00773,P0358,Oncology,2,17,1,attended
+A00774,P0358,Oncology,12,28,0,attended
+A00775,P0358,Oncology,13,2,1,scheduled
+A00776,P0359,Pediatrics,7,4,1,attended
+A00777,P0359,Pediatrics,13,17,1,scheduled
+A00778,P0360,Cardiology,2,42,0,attended
+A00779,P0360,Cardiology,10,5,1,attended
+A00780,P0360,Cardiology,4,26,1,attended
+A00781,P0360,Cardiology,6,34,0,attended
+A00782,P0360,Cardiology,13,42,1,scheduled
+A00783,P0361,Maternity,13,34,0,scheduled
+A00784,P0362,Pediatrics,11,19,1,cancelled
+A00785,P0362,Pediatrics,12,19,1,attended
+A00786,P0363,Cardiology,7,33,1,attended
+A00787,P0364,Oncology,6,18,1,attended
+A00788,P0364,Oncology,4,20,1,attended
+A00789,P0364,Oncology,9,4,1,attended
+A00790,P0364,Oncology,11,1,1,attended
+A00791,P0365,Maternity,7,8,1,attended
+A00792,P0365,Maternity,13,36,1,scheduled
+A00793,P0367,General Medicine,1,43,1,attended
+A00794,P0367,General Medicine,3,34,0,attended
+A00795,P0368,General Medicine,8,28,1,attended
+A00796,P0369,Oncology,7,8,1,attended
+A00797,P0369,Oncology,9,25,1,attended
+A00798,P0370,General Medicine,9,27,1,attended
+A00799,P0370,General Medicine,4,21,0,attended
+A00800,P0370,General Medicine,11,35,1,no_show
+A00801,P0370,General Medicine,13,23,1,scheduled
+A00802,P0372,Cardiology,6,35,1,attended
+A00803,P0372,Cardiology,8,16,0,attended
+A00804,P0373,Cardiology,9,25,1,no_show
+A00805,P0373,Cardiology,3,30,0,attended
+A00806,P0373,Cardiology,13,22,1,scheduled
+A00807,P0375,Maternity,5,32,1,no_show
+A00808,P0375,Maternity,7,13,1,attended
+A00809,P0376,Oncology,4,30,1,attended
+A00810,P0376,Oncology,13,28,1,scheduled
+A00811,P0377,Pediatrics,11,24,0,attended
+A00812,P0377,Pediatrics,4,11,1,attended
+A00813,P0377,Pediatrics,5,24,0,attended
+A00814,P0377,Pediatrics,6,16,1,attended
+A00815,P0377,Pediatrics,13,13,0,scheduled
+A00816,P0379,General Medicine,8,1,1,attended
+A00817,P0379,General Medicine,3,15,1,attended
+A00818,P0380,Maternity,8,31,1,attended
+A00819,P0381,Pediatrics,2,9,0,attended
+A00820,P0381,Pediatrics,2,33,0,no_show
+A00821,P0381,Pediatrics,9,39,1,attended
+A00822,P0381,Pediatrics,5,6,1,cancelled
+A00823,P0381,Pediatrics,13,10,0,scheduled
+A00824,P0382,Cardiology,3,44,1,no_show
+A00825,P0382,Cardiology,13,44,0,scheduled
+A00826,P0383,General Medicine,12,45,0,attended
+A00827,P0385,General Medicine,12,41,1,attended
+A00828,P0385,General Medicine,7,40,1,attended
+A00829,P0385,General Medicine,2,26,0,attended
+A00830,P0385,General Medicine,11,3,1,attended
+A00831,P0386,General Medicine,9,18,1,attended
+A00832,P0386,General Medicine,4,24,1,attended
+A00833,P0386,General Medicine,13,19,0,scheduled
+A00834,P0387,Pediatrics,7,30,1,attended
+A00835,P0387,Pediatrics,11,12,1,no_show
+A00836,P0387,Pediatrics,12,5,0,attended
+A00837,P0388,General Medicine,12,24,0,attended
+A00838,P0388,General Medicine,1,16,1,attended
+A00839,P0389,Maternity,8,38,1,attended
+A00840,P0390,General Medicine,1,7,1,attended
+A00841,P0391,Oncology,3,9,1,attended
+A00842,P0391,Oncology,7,14,0,attended
+A00843,P0391,Oncology,1,22,1,attended
+A00844,P0391,Oncology,1,14,1,attended
+A00845,P0392,Orthopedics,12,6,1,no_show
+A00846,P0392,Orthopedics,4,37,1,attended
+A00847,P0393,Oncology,5,27,0,attended
+A00848,P0393,Oncology,7,19,0,attended
+A00849,P0393,Oncology,4,10,1,attended
+A00850,P0393,Oncology,12,32,0,attended
+A00851,P0394,Cardiology,7,34,1,attended
+A00852,P0394,Cardiology,6,22,1,attended
+A00853,P0394,Cardiology,13,11,0,scheduled
+A00854,P0395,Orthopedics,11,3,0,attended
+A00855,P0395,Orthopedics,3,44,0,cancelled
+A00856,P0395,Orthopedics,13,26,0,scheduled
+A00857,P0397,General Medicine,7,2,1,attended
+A00858,P0397,General Medicine,1,14,0,attended
+A00859,P0397,General Medicine,6,8,1,attended
+A00860,P0397,General Medicine,13,4,0,scheduled
+A00861,P0398,Pediatrics,12,27,0,attended
+A00862,P0398,Pediatrics,4,25,1,attended
+A00863,P0398,Pediatrics,4,13,0,no_show
+A00864,P0399,General Medicine,13,3,1,scheduled
+A00865,P0400,General Medicine,10,36,1,no_show
+A00866,P0400,General Medicine,10,1,0,attended
+A00867,P0400,General Medicine,13,35,0,scheduled
+A00868,P0401,Orthopedics,9,15,1,attended
+A00869,P0403,Cardiology,3,40,0,cancelled
+A00870,P0403,Cardiology,10,17,0,attended
+A00871,P0404,General Medicine,7,27,1,attended
+A00872,P0404,General Medicine,2,42,1,attended
+A00873,P0404,General Medicine,13,6,1,scheduled
+A00874,P0405,General Medicine,11,34,1,attended
+A00875,P0406,Orthopedics,10,30,0,attended
+A00876,P0406,Orthopedics,5,15,1,attended
+A00877,P0406,Orthopedics,8,6,1,attended
+A00878,P0406,Orthopedics,12,36,0,attended
+A00879,P0407,General Medicine,4,13,1,attended
+A00880,P0407,General Medicine,1,19,0,no_show
+A00881,P0407,General Medicine,10,38,0,attended
+A00882,P0408,General Medicine,11,15,1,attended
+A00883,P0409,Maternity,6,32,1,attended
+A00884,P0409,Maternity,11,7,1,attended
+A00885,P0409,Maternity,1,9,0,attended
+A00886,P0409,Maternity,12,14,1,attended
+A00887,P0409,Maternity,13,35,1,scheduled
+A00888,P0410,Cardiology,11,42,1,attended
+A00889,P0410,Cardiology,6,41,1,attended
+A00890,P0410,Cardiology,1,12,1,attended
+A00891,P0410,Cardiology,13,28,1,scheduled
+A00892,P0411,Oncology,12,45,0,attended
+A00893,P0411,Oncology,9,26,1,attended
+A00894,P0411,Oncology,13,21,1,scheduled
+A00895,P0412,Oncology,11,35,0,cancelled
+A00896,P0412,Oncology,10,19,1,attended
+A00897,P0413,Orthopedics,10,9,1,attended
+A00898,P0414,Orthopedics,8,39,0,attended
+A00899,P0414,Orthopedics,3,2,1,attended
+A00900,P0415,General Medicine,6,21,1,no_show
+A00901,P0415,General Medicine,12,19,1,attended
+A00902,P0416,General Medicine,7,37,1,attended
+A00903,P0416,General Medicine,6,38,0,attended
+A00904,P0416,General Medicine,8,26,1,no_show
+A00905,P0416,General Medicine,9,35,1,attended
+A00906,P0417,General Medicine,5,42,1,cancelled
+A00907,P0417,General Medicine,9,39,1,attended
+A00908,P0417,General Medicine,7,41,1,attended
+A00909,P0417,General Medicine,1,36,0,attended
+A00910,P0417,General Medicine,13,41,1,scheduled
+A00911,P0419,Cardiology,1,8,1,attended
+A00912,P0419,Cardiology,3,22,1,cancelled
+A00913,P0419,Cardiology,10,33,1,attended
+A00914,P0419,Cardiology,13,32,1,scheduled
+A00915,P0420,General Medicine,1,39,1,attended
+A00916,P0420,General Medicine,7,11,1,attended
+A00917,P0421,Pediatrics,4,2,1,attended
+A00918,P0421,Pediatrics,2,1,0,attended
+A00919,P0422,Cardiology,1,17,0,attended
+A00920,P0423,Cardiology,12,37,1,attended
+A00921,P0423,Cardiology,7,41,1,cancelled
+A00922,P0423,Cardiology,3,21,1,attended
+A00923,P0423,Cardiology,13,6,0,scheduled
+A00924,P0424,Pediatrics,5,24,0,attended
+A00925,P0424,Pediatrics,5,32,1,attended
+A00926,P0424,Pediatrics,7,35,0,attended
+A00927,P0424,Pediatrics,11,24,1,attended
+A00928,P0425,Maternity,4,5,1,attended
+A00929,P0425,Maternity,13,36,0,scheduled
+A00930,P0426,General Medicine,7,18,1,attended
+A00931,P0426,General Medicine,6,36,0,no_show
+A00932,P0426,General Medicine,9,23,0,attended
+A00933,P0426,General Medicine,13,41,1,scheduled
+A00934,P0427,General Medicine,8,26,0,attended
+A00935,P0427,General Medicine,4,16,1,attended
+A00936,P0428,General Medicine,8,33,0,no_show
+A00937,P0428,General Medicine,8,11,0,attended
+A00938,P0428,General Medicine,6,40,1,attended
+A00939,P0428,General Medicine,9,42,1,no_show
+A00940,P0429,Cardiology,7,35,1,cancelled
+A00941,P0429,Cardiology,10,20,1,cancelled
+A00942,P0429,Cardiology,12,3,1,attended
+A00943,P0430,Cardiology,8,1,1,attended
+A00944,P0430,Cardiology,3,12,0,attended
+A00945,P0431,General Medicine,4,15,0,attended
+A00946,P0431,General Medicine,10,10,0,attended
+A00947,P0431,General Medicine,1,18,1,attended
+A00948,P0431,General Medicine,12,43,1,attended
+A00949,P0432,General Medicine,9,5,1,attended
+A00950,P0433,General Medicine,2,44,1,attended
+A00951,P0434,General Medicine,13,22,1,scheduled
+A00952,P0435,Orthopedics,9,14,1,attended
+A00953,P0435,Orthopedics,13,9,0,scheduled
+A00954,P0436,Orthopedics,5,44,1,no_show
+A00955,P0436,Orthopedics,11,32,1,attended
+A00956,P0437,Cardiology,4,7,1,attended
+A00957,P0437,Cardiology,13,23,1,scheduled
+A00958,P0438,Cardiology,3,12,0,attended
+A00959,P0439,General Medicine,9,44,1,no_show
+A00960,P0440,Oncology,6,24,1,attended
+A00961,P0440,Oncology,2,36,0,attended
+A00962,P0440,Oncology,12,19,1,no_show
+A00963,P0440,Oncology,13,41,0,scheduled
+A00964,P0442,General Medicine,11,6,1,attended
+A00965,P0442,General Medicine,2,20,1,attended
+A00966,P0442,General Medicine,10,44,1,attended
+A00967,P0442,General Medicine,4,3,0,attended
+A00968,P0443,General Medicine,3,27,1,attended
+A00969,P0443,General Medicine,9,17,1,attended
+A00970,P0444,Oncology,2,31,1,attended
+A00971,P0445,Cardiology,12,7,1,attended
+A00972,P0445,Cardiology,3,33,1,no_show
+A00973,P0445,Cardiology,7,42,1,no_show
+A00974,P0445,Cardiology,13,38,1,scheduled
+A00975,P0447,General Medicine,2,28,1,attended
+A00976,P0448,Cardiology,10,5,1,attended
+A00977,P0451,General Medicine,10,9,0,attended
+A00978,P0451,General Medicine,10,27,1,attended
+A00979,P0451,General Medicine,9,7,0,attended
+A00980,P0451,General Medicine,13,14,1,scheduled
+A00981,P0452,Orthopedics,9,34,0,attended
+A00982,P0453,Oncology,2,42,1,no_show
+A00983,P0454,General Medicine,4,3,0,no_show
+A00984,P0454,General Medicine,7,12,0,no_show
+A00985,P0454,General Medicine,13,16,1,scheduled
+A00986,P0455,General Medicine,6,30,1,attended
+A00987,P0455,General Medicine,6,8,0,attended
+A00988,P0457,Pediatrics,5,13,1,attended
+A00989,P0457,Pediatrics,4,40,1,attended
+A00990,P0457,Pediatrics,2,6,0,attended
+A00991,P0458,Maternity,3,44,1,attended
+A00992,P0458,Maternity,11,27,1,attended
+A00993,P0458,Maternity,10,44,0,attended
+A00994,P0458,Maternity,8,25,0,attended
+A00995,P0459,General Medicine,2,28,1,attended
+A00996,P0459,General Medicine,8,4,0,attended
+A00997,P0459,General Medicine,4,40,1,no_show
+A00998,P0459,General Medicine,3,36,1,attended
+A00999,P0461,Orthopedics,4,31,1,cancelled
+A01000,P0461,Orthopedics,11,9,1,attended
+A01001,P0462,General Medicine,1,23,0,attended
+A01002,P0462,General Medicine,8,6,1,attended
+A01003,P0463,Orthopedics,5,1,0,no_show
+A01004,P0464,Maternity,11,34,1,attended
+A01005,P0465,Maternity,1,20,1,attended
+A01006,P0465,Maternity,4,11,1,attended
+A01007,P0466,General Medicine,7,4,1,attended
+A01008,P0466,General Medicine,1,14,1,attended
+A01009,P0466,General Medicine,13,30,0,scheduled
+A01010,P0467,General Medicine,11,10,1,attended
+A01011,P0467,General Medicine,13,33,1,scheduled
+A01012,P0469,Maternity,9,4,0,attended
+A01013,P0469,Maternity,11,16,1,attended
+A01014,P0469,Maternity,3,7,1,attended
+A01015,P0469,Maternity,8,1,1,attended
+A01016,P0469,Maternity,13,36,1,scheduled
+A01017,P0470,Orthopedics,4,44,0,attended
+A01018,P0470,Orthopedics,3,44,1,no_show
+A01019,P0470,Orthopedics,1,41,1,attended
+A01020,P0470,Orthopedics,9,1,1,attended
+A01021,P0471,Pediatrics,11,31,0,attended
+A01022,P0471,Pediatrics,2,39,1,attended
+A01023,P0471,Pediatrics,11,38,0,attended
+A01024,P0472,Oncology,8,2,1,attended
+A01025,P0472,Oncology,3,45,0,attended
+A01026,P0472,Oncology,13,31,0,scheduled
+A01027,P0473,Orthopedics,2,36,1,attended
+A01028,P0473,Orthopedics,7,42,0,attended
+A01029,P0473,Orthopedics,13,21,1,scheduled
+A01030,P0474,Cardiology,8,24,1,no_show
+A01031,P0474,Cardiology,13,38,0,scheduled
+A01032,P0475,Maternity,5,17,0,attended
+A01033,P0475,Maternity,11,31,1,attended
+A01034,P0476,Orthopedics,7,39,1,attended
+A01035,P0477,Orthopedics,13,29,0,scheduled
+A01036,P0478,Maternity,2,10,0,attended
+A01037,P0478,Maternity,12,23,1,no_show
+A01038,P0478,Maternity,11,26,0,attended
+A01039,P0478,Maternity,9,29,1,attended
+A01040,P0479,Maternity,6,30,1,attended
+A01041,P0480,Maternity,9,3,1,attended
+A01042,P0480,Maternity,8,44,0,attended
+A01043,P0480,Maternity,12,19,0,attended
+A01044,P0480,Maternity,5,20,1,attended
+A01045,P0481,General Medicine,3,14,1,attended
+A01046,P0481,General Medicine,8,8,1,attended
+A01047,P0482,General Medicine,2,7,1,attended
+A01048,P0482,General Medicine,11,15,1,attended
+A01049,P0482,General Medicine,5,35,0,no_show
+A01050,P0482,General Medicine,3,27,1,cancelled
+A01051,P0483,General Medicine,7,35,0,attended
+A01052,P0484,Pediatrics,8,36,1,attended
+A01053,P0484,Pediatrics,1,1,1,attended
+A01054,P0484,Pediatrics,13,32,0,scheduled
+A01055,P0485,General Medicine,4,6,0,attended
+A01056,P0485,General Medicine,7,12,0,no_show
+A01057,P0485,General Medicine,12,39,1,attended
+A01058,P0485,General Medicine,13,31,0,scheduled
+A01059,P0486,General Medicine,6,5,1,attended
+A01060,P0486,General Medicine,10,25,0,attended
+A01061,P0486,General Medicine,13,38,1,scheduled
+A01062,P0487,General Medicine,8,11,1,no_show
+A01063,P0487,General Medicine,3,13,1,attended
+A01064,P0487,General Medicine,13,29,0,scheduled
+A01065,P0488,General Medicine,7,29,1,attended
+A01066,P0488,General Medicine,11,34,0,attended
+A01067,P0488,General Medicine,1,31,0,attended
+A01068,P0488,General Medicine,8,29,1,cancelled
+A01069,P0489,Oncology,3,8,1,attended
+A01070,P0489,Oncology,13,27,0,scheduled
+A01071,P0490,Maternity,6,36,1,attended
+A01072,P0490,Maternity,9,1,1,attended
+A01073,P0491,General Medicine,11,16,1,attended
+A01074,P0491,General Medicine,12,7,1,attended
+A01075,P0491,General Medicine,6,24,0,attended
+A01076,P0492,General Medicine,12,27,1,attended
+A01077,P0493,General Medicine,7,36,1,no_show
+A01078,P0493,General Medicine,4,14,1,attended
+A01079,P0494,General Medicine,11,4,1,attended
+A01080,P0494,General Medicine,10,11,0,no_show
+A01081,P0495,General Medicine,11,32,1,attended
+A01082,P0496,General Medicine,4,45,1,attended
+A01083,P0497,General Medicine,12,16,1,attended
+A01084,P0497,General Medicine,4,34,1,attended
+A01085,P0497,General Medicine,7,3,1,attended
+A01086,P0497,General Medicine,2,4,1,attended
+A01087,P0498,Cardiology,6,34,0,attended
+A01088,P0498,Cardiology,12,22,0,attended
+A01089,P0498,Cardiology,13,16,0,scheduled
+A01090,P0499,Pediatrics,9,18,0,no_show
+A01091,P0499,Pediatrics,2,41,1,attended
+A01092,P0499,Pediatrics,13,22,1,scheduled
+A01093,P0500,General Medicine,5,21,1,attended
+A01094,P0500,General Medicine,2,41,0,attended
+A01095,P0500,General Medicine,10,17,0,attended
+A01096,P0500,General Medicine,12,12,0,no_show
+A01097,P0501,Cardiology,3,3,1,attended
+A01098,P0501,Cardiology,12,15,1,attended
+A01099,P0501,Cardiology,4,17,1,attended
+A01100,P0502,General Medicine,9,25,1,cancelled
+A01101,P0502,General Medicine,5,16,1,attended
+A01102,P0502,General Medicine,6,31,1,attended
+A01103,P0502,General Medicine,4,22,0,attended
+A01104,P0502,General Medicine,13,42,1,scheduled
+A01105,P0503,General Medicine,11,38,1,no_show
+A01106,P0503,General Medicine,5,18,0,cancelled
+A01107,P0503,General Medicine,6,40,1,no_show
+A01108,P0505,General Medicine,4,6,1,attended
+A01109,P0505,General Medicine,6,5,0,attended
+A01110,P0505,General Medicine,11,40,1,attended
+A01111,P0506,General Medicine,1,8,1,attended
+A01112,P0506,General Medicine,8,19,0,attended
+A01113,P0507,Oncology,5,11,1,attended
+A01114,P0507,Oncology,13,18,1,scheduled
+A01115,P0508,Oncology,9,4,1,attended
+A01116,P0508,Oncology,12,12,0,attended
+A01117,P0508,Oncology,13,20,0,scheduled
+A01118,P0511,Cardiology,5,19,0,attended
+A01119,P0511,Cardiology,13,18,1,scheduled
+A01120,P0512,Maternity,1,24,1,attended
+A01121,P0512,Maternity,3,29,1,attended
+A01122,P0512,Maternity,12,6,1,attended
+A01123,P0512,Maternity,13,28,0,scheduled
+A01124,P0513,Oncology,7,1,1,attended
+A01125,P0515,General Medicine,4,40,0,attended
+A01126,P0516,General Medicine,1,41,1,attended
+A01127,P0516,General Medicine,6,6,0,attended
+A01128,P0517,General Medicine,3,43,0,attended
+A01129,P0517,General Medicine,7,2,1,attended
+A01130,P0518,Cardiology,10,37,1,no_show
+A01131,P0518,Cardiology,13,41,0,scheduled
+A01132,P0519,General Medicine,8,25,1,attended
+A01133,P0520,General Medicine,10,37,1,no_show
+A01134,P0520,General Medicine,3,25,1,attended
+A01135,P0521,Oncology,2,2,0,attended
+A01136,P0521,Oncology,11,20,1,attended
+A01137,P0521,Oncology,9,10,1,attended
+A01138,P0521,Oncology,4,44,1,attended
+A01139,P0522,General Medicine,7,20,0,attended
+A01140,P0522,General Medicine,13,15,0,scheduled
+A01141,P0523,Orthopedics,4,7,0,attended
+A01142,P0524,Orthopedics,7,3,1,attended
+A01143,P0524,Orthopedics,10,24,0,no_show
+A01144,P0524,Orthopedics,13,16,0,scheduled
+A01145,P0525,Maternity,7,9,1,attended
+A01146,P0526,Pediatrics,5,2,1,attended
+A01147,P0526,Pediatrics,4,36,1,attended
+A01148,P0527,General Medicine,10,31,0,attended
+A01149,P0527,General Medicine,6,16,1,attended
+A01150,P0527,General Medicine,10,39,0,attended
+A01151,P0527,General Medicine,5,21,1,attended
+A01152,P0528,General Medicine,8,8,0,attended
+A01153,P0528,General Medicine,7,1,1,attended
+A01154,P0528,General Medicine,6,38,1,no_show
+A01155,P0528,General Medicine,1,33,0,no_show
+A01156,P0528,General Medicine,13,18,0,scheduled
+A01157,P0529,Oncology,12,25,1,attended
+A01158,P0529,Oncology,10,29,1,attended
+A01159,P0529,Oncology,11,17,1,attended
+A01160,P0531,Oncology,11,17,1,attended
+A01161,P0531,Oncology,1,6,1,attended
+A01162,P0531,Oncology,7,34,1,attended
+A01163,P0531,Oncology,10,29,1,attended
+A01164,P0531,Oncology,13,23,1,scheduled
+A01165,P0532,Pediatrics,6,35,0,attended
+A01166,P0532,Pediatrics,1,2,0,attended
+A01167,P0532,Pediatrics,11,43,1,attended
+A01168,P0533,Pediatrics,11,14,0,attended
+A01169,P0533,Pediatrics,3,41,0,attended
+A01170,P0533,Pediatrics,4,21,1,attended
+A01171,P0533,Pediatrics,13,18,1,scheduled
+A01172,P0535,Oncology,7,15,1,attended
+A01173,P0535,Oncology,7,9,0,attended
+A01174,P0535,Oncology,12,17,0,attended
+A01175,P0535,Oncology,10,28,1,attended
+A01176,P0536,General Medicine,10,29,1,attended
+A01177,P0536,General Medicine,3,9,1,attended
+A01178,P0537,Orthopedics,4,32,1,no_show
+A01179,P0537,Orthopedics,9,25,0,attended
+A01180,P0537,Orthopedics,6,5,1,attended
+A01181,P0538,Cardiology,9,37,1,attended
+A01182,P0539,General Medicine,9,33,1,cancelled
+A01183,P0539,General Medicine,1,6,1,no_show
+A01184,P0539,General Medicine,11,10,1,attended
+A01185,P0539,General Medicine,7,39,1,attended
+A01186,P0539,General Medicine,13,40,1,scheduled
+A01187,P0541,Oncology,9,32,1,attended
+A01188,P0541,Oncology,6,31,1,attended
+A01189,P0541,Oncology,3,21,1,cancelled
+A01190,P0542,Cardiology,12,17,1,attended
+A01191,P0543,Pediatrics,10,39,1,attended
+A01192,P0543,Pediatrics,5,16,1,attended
+A01193,P0543,Pediatrics,7,44,0,no_show
+A01194,P0544,General Medicine,8,6,1,attended
+A01195,P0546,Maternity,2,20,1,attended
+A01196,P0547,Cardiology,7,9,1,attended
+A01197,P0547,Cardiology,3,29,1,attended
+A01198,P0548,Maternity,10,39,1,attended
+A01199,P0548,Maternity,9,32,0,attended
+A01200,P0549,General Medicine,5,16,0,attended
+A01201,P0549,General Medicine,11,22,1,attended
+A01202,P0549,General Medicine,13,13,1,scheduled
+A01203,P0550,Oncology,5,16,1,attended
+A01204,P0550,Oncology,1,36,1,cancelled
+A01205,P0551,Maternity,3,6,1,attended
+A01206,P0551,Maternity,1,13,1,no_show
+A01207,P0551,Maternity,8,31,0,attended
+A01208,P0551,Maternity,7,14,1,attended
+A01209,P0552,General Medicine,1,18,0,attended
+A01210,P0552,General Medicine,11,24,1,attended
+A01211,P0552,General Medicine,12,10,1,attended
+A01212,P0552,General Medicine,1,17,1,attended
+A01213,P0553,Cardiology,6,22,0,attended
+A01214,P0553,Cardiology,11,44,1,attended
+A01215,P0553,Cardiology,11,3,1,attended
+A01216,P0553,Cardiology,7,43,0,attended
+A01217,P0554,Oncology,13,2,0,scheduled
+A01218,P0555,Cardiology,12,16,0,attended
+A01219,P0555,Cardiology,2,43,1,attended
+A01220,P0555,Cardiology,13,6,1,scheduled
+A01221,P0556,Cardiology,10,21,0,no_show
+A01222,P0556,Cardiology,9,7,0,attended
+A01223,P0556,Cardiology,10,14,0,attended
+A01224,P0556,Cardiology,10,18,1,no_show
+A01225,P0557,Maternity,5,6,1,attended
+A01226,P0557,Maternity,8,27,1,attended
+A01227,P0557,Maternity,8,18,0,attended
+A01228,P0558,General Medicine,7,25,1,no_show
+A01229,P0558,General Medicine,11,40,1,attended
+A01230,P0559,Pediatrics,6,39,1,cancelled
+A01231,P0560,Orthopedics,10,45,1,no_show
+A01232,P0560,Orthopedics,2,12,1,attended
+A01233,P0560,Orthopedics,5,28,0,attended
+A01234,P0561,Orthopedics,5,44,1,attended
+A01235,P0562,Pediatrics,3,4,1,attended
+A01236,P0562,Pediatrics,13,6,1,scheduled
+A01237,P0563,General Medicine,1,29,0,no_show
+A01238,P0563,General Medicine,5,38,0,no_show
+A01239,P0564,Pediatrics,12,30,1,attended
+A01240,P0564,Pediatrics,9,9,1,attended
+A01241,P0564,Pediatrics,6,17,1,cancelled
+A01242,P0564,Pediatrics,13,44,1,scheduled
+A01243,P0565,Cardiology,4,23,0,attended
+A01244,P0565,Cardiology,9,44,0,attended
+A01245,P0565,Cardiology,8,27,1,attended
+A01246,P0566,General Medicine,8,6,0,attended
+A01247,P0566,General Medicine,5,5,1,attended
+A01248,P0566,General Medicine,13,10,1,scheduled
+A01249,P0567,Orthopedics,4,27,0,attended
+A01250,P0567,Orthopedics,13,6,1,scheduled
+A01251,P0568,Cardiology,9,11,0,attended
+A01252,P0568,Cardiology,9,39,1,attended
+A01253,P0569,General Medicine,10,44,0,no_show
+A01254,P0569,General Medicine,1,11,0,attended
+A01255,P0569,General Medicine,10,25,1,attended
+A01256,P0569,General Medicine,9,8,1,attended
+A01257,P0570,General Medicine,3,7,1,attended
+A01258,P0570,General Medicine,4,37,1,attended
+A01259,P0571,Maternity,1,5,0,attended
+A01260,P0571,Maternity,12,13,1,attended
+A01261,P0571,Maternity,1,12,1,no_show
+A01262,P0571,Maternity,4,45,1,attended
+A01263,P0572,Cardiology,12,4,0,attended
+A01264,P0572,Cardiology,4,7,1,attended
+A01265,P0573,Oncology,8,19,1,no_show
+A01266,P0574,Maternity,7,22,0,attended
+A01267,P0574,Maternity,2,13,0,attended
+A01268,P0574,Maternity,4,21,1,no_show
+A01269,P0574,Maternity,13,20,1,scheduled
+A01270,P0575,Cardiology,8,7,0,attended
+A01271,P0575,Cardiology,9,27,1,attended
+A01272,P0575,Cardiology,13,43,0,scheduled
+A01273,P0576,General Medicine,8,28,1,attended
+A01274,P0577,Orthopedics,5,36,0,no_show
+A01275,P0577,Orthopedics,13,38,1,scheduled
+A01276,P0578,Cardiology,10,10,1,attended
+A01277,P0578,Cardiology,10,6,0,attended
+A01278,P0578,Cardiology,13,7,1,scheduled
+A01279,P0580,General Medicine,7,6,1,attended
+A01280,P0580,General Medicine,11,45,0,attended
+A01281,P0580,General Medicine,7,11,0,no_show
+A01282,P0581,Oncology,2,33,0,no_show
+A01283,P0581,Oncology,7,6,1,attended
+A01284,P0581,Oncology,9,41,1,attended
+A01285,P0581,Oncology,13,25,0,scheduled
+A01286,P0582,Orthopedics,7,13,1,attended
+A01287,P0582,Orthopedics,3,6,0,cancelled
+A01288,P0582,Orthopedics,13,37,1,scheduled
+A01289,P0583,Oncology,11,9,0,attended
+A01290,P0583,Oncology,11,30,1,attended
+A01291,P0583,Oncology,11,10,1,attended
+A01292,P0584,Oncology,8,32,0,no_show
+A01293,P0584,Oncology,5,13,1,attended
+A01294,P0584,Oncology,9,10,1,no_show
+A01295,P0585,Maternity,3,3,1,attended
+A01296,P0586,Pediatrics,11,34,1,attended
+A01297,P0586,Pediatrics,1,3,1,cancelled
+A01298,P0586,Pediatrics,12,12,1,attended
+A01299,P0586,Pediatrics,3,23,0,attended
+A01300,P0587,Cardiology,8,26,0,attended
+A01301,P0588,Cardiology,1,2,1,no_show
+A01302,P0589,General Medicine,12,28,1,attended
+A01303,P0589,General Medicine,10,14,1,attended
+A01304,P0590,Orthopedics,11,28,0,no_show
+A01305,P0591,Maternity,8,33,1,attended
+A01306,P0591,Maternity,9,23,1,attended
+A01307,P0592,General Medicine,10,25,0,cancelled
+A01308,P0592,General Medicine,4,42,1,attended
+A01309,P0592,General Medicine,13,38,1,scheduled
+A01310,P0594,General Medicine,12,18,1,attended
+A01311,P0594,General Medicine,4,43,0,attended
+A01312,P0594,General Medicine,9,6,0,attended
+A01313,P0594,General Medicine,7,14,1,no_show
+A01314,P0594,General Medicine,13,8,0,scheduled
+A01315,P0595,General Medicine,5,21,0,attended
+A01316,P0595,General Medicine,9,37,1,no_show
+A01317,P0595,General Medicine,10,8,1,attended
+A01318,P0596,General Medicine,1,9,1,attended
+A01319,P0596,General Medicine,6,6,0,attended
+A01320,P0596,General Medicine,4,14,1,attended
+A01321,P0597,General Medicine,12,43,0,attended
+A01322,P0597,General Medicine,13,36,1,scheduled
+A01323,P0598,Oncology,9,34,0,attended
+A01324,P0598,Oncology,7,22,1,attended
+A01325,P0599,Maternity,3,43,1,no_show
+A01326,P0599,Maternity,6,11,1,attended
+A01327,P0600,Maternity,1,10,1,attended
+A01328,P0600,Maternity,2,28,0,attended
+A01329,P0601,General Medicine,9,28,1,attended
+A01330,P0601,General Medicine,12,32,1,attended
+A01331,P0601,General Medicine,13,26,1,scheduled
+A01332,P0602,Oncology,9,37,1,attended
+A01333,P0602,Oncology,4,22,1,attended
+A01334,P0602,Oncology,8,41,1,attended
+A01335,P0602,Oncology,5,21,0,attended
+A01336,P0603,Orthopedics,6,33,0,attended
+A01337,P0603,Orthopedics,10,35,0,attended
+A01338,P0603,Orthopedics,11,6,0,cancelled
+A01339,P0603,Orthopedics,13,41,1,scheduled
+A01340,P0604,General Medicine,7,11,1,attended
+A01341,P0604,General Medicine,11,8,0,attended
+A01342,P0605,Oncology,10,15,1,attended
+A01343,P0605,Oncology,10,21,1,attended
+A01344,P0605,Oncology,8,42,1,attended
+A01345,P0605,Oncology,7,40,1,attended
+A01346,P0605,Oncology,13,28,1,scheduled
+A01347,P0606,General Medicine,1,23,0,attended
+A01348,P0606,General Medicine,1,4,0,attended
+A01349,P0606,General Medicine,10,13,0,no_show
+A01350,P0607,Oncology,6,10,1,attended
+A01351,P0607,Oncology,10,9,1,attended
+A01352,P0607,Oncology,8,14,1,attended
+A01353,P0608,General Medicine,8,36,1,attended
+A01354,P0609,Oncology,5,6,0,attended
+A01355,P0609,Oncology,7,3,1,attended
+A01356,P0609,Oncology,11,13,0,attended
+A01357,P0609,Oncology,12,5,0,attended
+A01358,P0609,Oncology,13,15,1,scheduled
+A01359,P0610,Cardiology,6,34,1,attended
+A01360,P0611,General Medicine,2,18,1,cancelled
+A01361,P0611,General Medicine,6,16,1,attended
+A01362,P0613,Maternity,8,26,1,no_show
+A01363,P0613,Maternity,5,9,1,attended
+A01364,P0614,General Medicine,7,20,1,cancelled
+A01365,P0615,General Medicine,12,23,1,attended
+A01366,P0615,General Medicine,3,44,1,attended
+A01367,P0616,General Medicine,1,23,0,attended
+A01368,P0616,General Medicine,3,42,0,no_show
+A01369,P0616,General Medicine,2,16,0,attended
+A01370,P0617,General Medicine,6,6,0,attended
+A01371,P0617,General Medicine,6,27,1,attended
+A01372,P0618,Maternity,7,33,1,attended
+A01373,P0620,General Medicine,1,6,0,attended
+A01374,P0620,General Medicine,8,45,1,no_show
+A01375,P0621,Maternity,2,24,1,attended
+A01376,P0621,Maternity,8,45,1,no_show
+A01377,P0622,Pediatrics,10,22,1,no_show
+A01378,P0623,General Medicine,10,34,0,attended
+A01379,P0624,Oncology,11,31,1,attended
+A01380,P0624,Oncology,6,23,1,attended
+A01381,P0626,General Medicine,6,40,1,attended
+A01382,P0627,Pediatrics,11,15,0,attended
+A01383,P0628,General Medicine,11,27,0,no_show
+A01384,P0628,General Medicine,8,10,0,attended
+A01385,P0628,General Medicine,13,18,0,scheduled
+A01386,P0629,General Medicine,1,8,1,attended
+A01387,P0629,General Medicine,8,30,1,attended
+A01388,P0629,General Medicine,7,43,1,no_show
+A01389,P0629,General Medicine,12,22,1,attended
+A01390,P0629,General Medicine,13,15,0,scheduled
+A01391,P0630,Maternity,5,43,1,attended
+A01392,P0630,Maternity,4,9,1,attended
+A01393,P0631,Oncology,9,7,1,attended
+A01394,P0631,Oncology,6,41,1,no_show
+A01395,P0632,General Medicine,6,14,1,attended
+A01396,P0632,General Medicine,11,16,0,attended
+A01397,P0633,Maternity,6,44,0,attended
+A01398,P0634,General Medicine,6,32,1,attended
+A01399,P0634,General Medicine,8,42,1,cancelled
+A01400,P0634,General Medicine,12,34,0,no_show
+A01401,P0634,General Medicine,10,41,1,no_show
+A01402,P0635,Maternity,4,42,0,attended
+A01403,P0635,Maternity,13,29,1,scheduled
+A01404,P0637,Cardiology,7,29,1,no_show
+A01405,P0638,General Medicine,8,45,1,no_show
+A01406,P0638,General Medicine,11,36,1,attended
+A01407,P0638,General Medicine,10,22,0,attended
+A01408,P0639,General Medicine,8,24,0,attended
+A01409,P0641,General Medicine,10,7,1,attended
+A01410,P0642,General Medicine,11,3,0,attended
+A01411,P0642,General Medicine,1,3,0,attended
+A01412,P0643,Orthopedics,11,28,0,no_show
+A01413,P0643,Orthopedics,5,34,1,attended
+A01414,P0643,Orthopedics,10,26,0,no_show
+A01415,P0643,Orthopedics,1,24,1,attended
+A01416,P0644,General Medicine,9,44,1,attended
+A01417,P0644,General Medicine,10,28,1,no_show
+A01418,P0644,General Medicine,7,44,0,attended
+A01419,P0645,Oncology,7,30,1,attended
+A01420,P0645,Oncology,1,14,1,no_show
+A01421,P0646,Pediatrics,4,7,0,attended
+A01422,P0647,General Medicine,13,4,1,scheduled
+A01423,P0648,Orthopedics,5,40,1,attended
+A01424,P0648,Orthopedics,3,44,0,no_show
+A01425,P0648,Orthopedics,8,37,1,attended
+A01426,P0648,Orthopedics,11,5,0,attended
+A01427,P0649,Orthopedics,13,43,1,scheduled
+A01428,P0651,Cardiology,12,28,0,attended
+A01429,P0651,Cardiology,4,10,1,cancelled
+A01430,P0651,Cardiology,6,12,0,attended
+A01431,P0652,Orthopedics,7,38,0,attended
+A01432,P0652,Orthopedics,4,5,1,attended
+A01433,P0652,Orthopedics,12,34,1,attended
+A01434,P0653,Oncology,13,9,0,scheduled
+A01435,P0654,General Medicine,3,41,0,no_show
+A01436,P0654,General Medicine,13,11,0,scheduled
+A01437,P0656,Cardiology,8,10,0,attended
+A01438,P0656,Cardiology,11,20,1,attended
+A01439,P0657,Orthopedics,8,41,1,attended
+A01440,P0658,Maternity,12,24,0,attended
+A01441,P0658,Maternity,13,19,0,scheduled
+A01442,P0660,Orthopedics,12,14,1,attended
+A01443,P0660,Orthopedics,9,33,0,attended
+A01444,P0660,Orthopedics,11,10,1,attended
+A01445,P0660,Orthopedics,12,42,1,no_show
+A01446,P0661,General Medicine,4,28,1,attended
+A01447,P0661,General Medicine,8,35,0,no_show
+A01448,P0662,General Medicine,2,9,1,attended
+A01449,P0662,General Medicine,5,17,0,no_show
+A01450,P0663,General Medicine,6,4,0,no_show
+A01451,P0663,General Medicine,13,29,1,scheduled
+A01452,P0664,Orthopedics,7,1,1,attended
+A01453,P0664,Orthopedics,13,26,0,scheduled
+A01454,P0665,General Medicine,8,1,0,attended
+A01455,P0665,General Medicine,1,31,1,attended
+A01456,P0666,General Medicine,8,39,1,attended
+A01457,P0667,General Medicine,8,12,0,attended
+A01458,P0667,General Medicine,12,3,1,attended
+A01459,P0667,General Medicine,2,34,1,cancelled
+A01460,P0668,Oncology,2,37,1,attended
+A01461,P0669,General Medicine,11,26,1,attended
+A01462,P0669,General Medicine,3,20,1,attended
+A01463,P0669,General Medicine,7,26,1,attended
+A01464,P0669,General Medicine,5,44,0,attended
+A01465,P0671,General Medicine,10,37,0,attended
+A01466,P0671,General Medicine,13,42,1,scheduled
+A01467,P0672,General Medicine,3,43,0,attended
+A01468,P0673,General Medicine,8,36,1,attended
+A01469,P0673,General Medicine,11,36,1,no_show
+A01470,P0673,General Medicine,13,35,1,scheduled
+A01471,P0674,General Medicine,8,12,1,attended
+A01472,P0674,General Medicine,1,16,1,attended
+A01473,P0675,General Medicine,12,22,0,attended
+A01474,P0675,General Medicine,3,1,1,no_show
+A01475,P0676,General Medicine,12,33,1,attended
+A01476,P0676,General Medicine,1,33,1,attended
+A01477,P0677,Maternity,4,24,1,attended
+A01478,P0677,Maternity,4,20,1,attended
+A01479,P0678,Oncology,2,16,0,attended
+A01480,P0678,Oncology,1,6,1,attended
+A01481,P0678,Oncology,7,17,1,attended
+A01482,P0679,General Medicine,12,11,0,attended
+A01483,P0679,General Medicine,6,6,1,attended
+A01484,P0679,General Medicine,2,13,1,attended
+A01485,P0679,General Medicine,13,33,0,scheduled
+A01486,P0680,Orthopedics,12,1,0,attended
+A01487,P0680,Orthopedics,8,39,1,attended
+A01488,P0681,Oncology,2,13,1,attended
+A01489,P0681,Oncology,8,29,0,attended
+A01490,P0682,General Medicine,2,45,1,attended
+A01491,P0682,General Medicine,13,26,1,scheduled
+A01492,P0683,Maternity,4,14,1,attended
+A01493,P0683,Maternity,11,17,1,attended
+A01494,P0683,Maternity,11,26,1,attended
+A01495,P0683,Maternity,9,28,0,cancelled
+A01496,P0684,Maternity,4,42,0,attended
+A01497,P0685,General Medicine,12,15,0,attended
+A01498,P0685,General Medicine,8,31,0,cancelled
+A01499,P0685,General Medicine,11,15,1,attended
+A01500,P0685,General Medicine,11,27,0,attended
+A01501,P0686,General Medicine,6,17,0,attended
+A01502,P0686,General Medicine,8,1,1,attended
+A01503,P0687,Oncology,1,29,0,no_show
+A01504,P0687,Oncology,10,8,1,attended
+A01505,P0688,General Medicine,1,11,1,attended
+A01506,P0688,General Medicine,6,38,0,attended
+A01507,P0689,General Medicine,12,27,0,no_show
+A01508,P0689,General Medicine,5,4,1,attended
+A01509,P0690,General Medicine,7,24,1,attended
+A01510,P0690,General Medicine,5,27,1,no_show
+A01511,P0691,Oncology,8,44,1,attended
+A01512,P0691,Oncology,3,22,1,attended
+A01513,P0691,Oncology,13,2,0,scheduled
+A01514,P0692,Maternity,1,44,1,attended
+A01515,P0692,Maternity,10,27,1,attended
+A01516,P0693,General Medicine,10,42,0,attended
+A01517,P0693,General Medicine,12,14,1,attended
+A01518,P0693,General Medicine,10,36,1,attended
+A01519,P0693,General Medicine,13,29,0,scheduled
+A01520,P0694,Maternity,8,3,0,no_show
+A01521,P0694,Maternity,10,37,0,attended
+A01522,P0695,General Medicine,4,12,0,attended
+A01523,P0695,General Medicine,8,29,1,attended
+A01524,P0697,Pediatrics,4,27,1,attended
+A01525,P0697,Pediatrics,6,3,1,attended
+A01526,P0697,Pediatrics,2,42,0,no_show
+A01527,P0697,Pediatrics,3,11,1,attended
+A01528,P0698,Oncology,4,15,1,attended
+A01529,P0698,Oncology,1,26,0,attended
+A01530,P0698,Oncology,3,25,1,attended
+A01531,P0698,Oncology,4,15,0,cancelled
+A01532,P0699,General Medicine,6,22,1,attended
+A01533,P0699,General Medicine,11,21,0,attended
+A01534,P0699,General Medicine,13,6,1,scheduled
+A01535,P0700,Orthopedics,4,4,1,attended
+A01536,P0701,General Medicine,5,36,1,attended
+A01537,P0702,General Medicine,6,41,0,attended
+A01538,P0702,General Medicine,4,1,1,attended
+A01539,P0702,General Medicine,2,20,0,attended
+A01540,P0702,General Medicine,2,1,1,attended
+A01541,P0703,General Medicine,5,2,1,attended
+A01542,P0703,General Medicine,3,28,1,attended
+A01543,P0704,Cardiology,9,12,1,attended
+A01544,P0704,Cardiology,7,9,1,attended
+A01545,P0704,Cardiology,13,5,0,scheduled
+A01546,P0707,General Medicine,6,14,0,attended
+A01547,P0707,General Medicine,9,43,1,attended
+A01548,P0707,General Medicine,7,37,1,attended
+A01549,P0708,Orthopedics,8,45,1,attended
+A01550,P0708,Orthopedics,4,20,1,attended
+A01551,P0709,Maternity,10,31,0,attended
+A01552,P0710,Maternity,5,1,1,attended
+A01553,P0710,Maternity,13,35,1,scheduled
+A01554,P0713,General Medicine,1,22,0,no_show
+A01555,P0713,General Medicine,3,2,1,attended
+A01556,P0713,General Medicine,9,42,0,no_show
+A01557,P0714,Maternity,6,18,1,attended
+A01558,P0714,Maternity,5,32,1,attended
+A01559,P0715,General Medicine,2,9,0,attended
+A01560,P0715,General Medicine,1,2,0,attended
+A01561,P0715,General Medicine,5,26,0,attended
+A01562,P0716,General Medicine,5,4,1,attended
+A01563,P0716,General Medicine,13,4,1,scheduled
+A01564,P0717,General Medicine,6,13,1,attended
+A01565,P0717,General Medicine,5,24,1,attended
+A01566,P0717,General Medicine,12,16,0,no_show
+A01567,P0717,General Medicine,9,35,0,cancelled
+A01568,P0719,General Medicine,5,9,1,no_show
+A01569,P0719,General Medicine,6,43,1,attended
+A01570,P0719,General Medicine,8,7,1,attended
+A01571,P0719,General Medicine,10,7,1,attended
+A01572,P0719,General Medicine,13,37,1,scheduled
+A01573,P0720,General Medicine,8,40,1,no_show
+A01574,P0720,General Medicine,11,9,1,attended
+A01575,P0720,General Medicine,13,10,1,scheduled
+A01576,P0721,Cardiology,6,10,0,attended
+A01577,P0721,Cardiology,3,1,0,attended
+A01578,P0721,Cardiology,4,13,0,attended
+A01579,P0721,Cardiology,13,33,1,scheduled
+A01580,P0723,General Medicine,6,14,0,attended
+A01581,P0723,General Medicine,6,6,1,no_show
+A01582,P0723,General Medicine,2,2,0,attended
+A01583,P0723,General Medicine,13,30,1,scheduled
+A01584,P0724,General Medicine,2,30,0,attended
+A01585,P0724,General Medicine,5,11,1,attended
+A01586,P0724,General Medicine,3,6,1,attended
+A01587,P0724,General Medicine,5,45,1,attended
+A01588,P0725,Pediatrics,8,42,1,attended
+A01589,P0725,Pediatrics,12,31,1,attended
+A01590,P0726,General Medicine,4,13,1,attended
+A01591,P0727,Orthopedics,10,34,1,attended
+A01592,P0728,Cardiology,7,26,0,attended
+A01593,P0728,Cardiology,6,15,0,attended
+A01594,P0728,Cardiology,8,42,1,no_show
+A01595,P0728,Cardiology,2,37,1,attended
+A01596,P0729,General Medicine,9,42,1,attended
+A01597,P0730,General Medicine,7,4,1,cancelled
+A01598,P0730,General Medicine,1,5,1,attended
+A01599,P0731,Maternity,8,19,0,attended
+A01600,P0732,Maternity,12,39,1,cancelled
+A01601,P0732,Maternity,3,27,0,no_show
+A01602,P0732,Maternity,3,39,0,attended
+A01603,P0733,Orthopedics,11,7,0,no_show
+A01604,P0734,General Medicine,2,8,0,no_show
+A01605,P0735,Maternity,7,5,1,attended
+A01606,P0736,Cardiology,7,1,0,attended
+A01607,P0737,General Medicine,5,15,1,attended
+A01608,P0737,General Medicine,3,34,0,no_show
+A01609,P0738,Oncology,5,16,0,attended
+A01610,P0738,Oncology,3,42,0,attended
+A01611,P0738,Oncology,3,44,1,attended
+A01612,P0738,Oncology,10,31,0,no_show
+A01613,P0739,General Medicine,4,2,0,no_show
+A01614,P0740,Cardiology,3,16,1,cancelled
+A01615,P0740,Cardiology,12,13,1,attended
+A01616,P0740,Cardiology,5,37,1,attended
+A01617,P0740,Cardiology,8,4,1,attended
+A01618,P0741,Cardiology,2,10,1,attended
+A01619,P0741,Cardiology,11,21,1,attended
+A01620,P0743,Cardiology,3,8,1,attended
+A01621,P0744,Cardiology,12,4,0,attended
+A01622,P0745,Cardiology,5,15,1,attended
+A01623,P0746,Cardiology,11,38,1,attended
+A01624,P0747,Cardiology,12,38,0,attended
+A01625,P0748,General Medicine,6,45,1,attended
+A01626,P0748,General Medicine,3,16,0,attended
+A01627,P0748,General Medicine,9,7,0,attended
+A01628,P0749,General Medicine,4,41,0,attended
+A01629,P0749,General Medicine,5,4,1,attended
+A01630,P0750,General Medicine,2,10,1,attended
+A01631,P0751,General Medicine,1,35,1,attended
+A01632,P0752,Cardiology,3,23,1,attended
+A01633,P0752,Cardiology,1,26,1,attended
+A01634,P0752,Cardiology,13,9,1,scheduled
+A01635,P0753,General Medicine,1,23,1,attended
+A01636,P0753,General Medicine,8,4,0,attended
+A01637,P0753,General Medicine,12,18,1,attended
+A01638,P0753,General Medicine,2,18,1,attended
+A01639,P0754,General Medicine,11,5,1,attended
+A01640,P0754,General Medicine,11,24,0,attended
+A01641,P0754,General Medicine,5,9,1,attended
+A01642,P0754,General Medicine,6,3,0,attended
+A01643,P0756,Oncology,4,15,0,attended
+A01644,P0756,Oncology,12,17,0,attended
+A01645,P0756,Oncology,6,40,0,attended
+A01646,P0756,Oncology,1,22,0,attended
+A01647,P0757,General Medicine,6,8,0,attended
+A01648,P0758,Oncology,4,18,1,cancelled
+A01649,P0758,Oncology,3,28,1,attended
+A01650,P0758,Oncology,9,5,0,attended
+A01651,P0758,Oncology,11,43,1,attended
+A01652,P0759,Cardiology,4,1,1,attended
+A01653,P0759,Cardiology,6,21,1,no_show
+A01654,P0759,Cardiology,13,21,1,scheduled
+A01655,P0760,Maternity,7,27,1,attended
+A01656,P0760,Maternity,9,5,1,attended
+A01657,P0760,Maternity,6,45,0,cancelled
+A01658,P0761,General Medicine,1,3,1,no_show
+A01659,P0761,General Medicine,12,19,0,attended
+A01660,P0763,General Medicine,4,33,1,attended
+A01661,P0763,General Medicine,10,35,1,cancelled
+A01662,P0763,General Medicine,3,26,0,attended
+A01663,P0764,General Medicine,9,27,0,attended
+A01664,P0765,Cardiology,12,44,1,attended
+A01665,P0765,Cardiology,6,39,1,attended
+A01666,P0765,Cardiology,13,3,0,scheduled
+A01667,P0766,Cardiology,6,35,0,attended
+A01668,P0766,Cardiology,7,12,1,cancelled
+A01669,P0767,Maternity,12,1,0,attended
+A01670,P0769,Maternity,5,14,1,attended
+A01671,P0769,Maternity,8,30,1,attended
+A01672,P0769,Maternity,3,2,0,attended
+A01673,P0769,Maternity,11,26,1,attended
+A01674,P0769,Maternity,13,34,0,scheduled
+A01675,P0770,Orthopedics,11,42,1,attended
+A01676,P0770,Orthopedics,10,39,1,attended
+A01677,P0771,Orthopedics,13,31,1,scheduled
+A01678,P0773,Cardiology,9,29,1,attended
+A01679,P0773,Cardiology,9,22,0,attended
+A01680,P0775,Orthopedics,7,43,1,attended
+A01681,P0775,Orthopedics,13,26,1,scheduled
+A01682,P0776,Orthopedics,4,6,1,attended
+A01683,P0777,Maternity,8,2,0,no_show
+A01684,P0777,Maternity,4,34,0,attended
+A01685,P0777,Maternity,10,22,0,no_show
+A01686,P0778,Cardiology,8,2,0,no_show
+A01687,P0778,Cardiology,12,32,0,attended
+A01688,P0778,Cardiology,8,38,0,attended
+A01689,P0778,Cardiology,8,7,1,attended
+A01690,P0779,General Medicine,3,43,1,attended
+A01691,P0779,General Medicine,1,19,1,cancelled
+A01692,P0779,General Medicine,2,4,0,attended
+A01693,P0779,General Medicine,13,3,1,scheduled
+A01694,P0780,General Medicine,12,36,0,attended
+A01695,P0780,General Medicine,1,32,1,attended
+A01696,P0780,General Medicine,11,34,1,no_show
+A01697,P0781,General Medicine,2,13,0,attended
+A01698,P0781,General Medicine,7,16,1,attended
+A01699,P0781,General Medicine,13,4,1,scheduled
+A01700,P0782,Orthopedics,2,11,1,attended
+A01701,P0782,Orthopedics,5,15,0,attended
+A01702,P0782,Orthopedics,13,18,1,scheduled
+A01703,P0783,General Medicine,10,18,1,attended
+A01704,P0783,General Medicine,11,33,1,attended
+A01705,P0784,General Medicine,2,25,1,attended
+A01706,P0785,Oncology,6,1,1,attended
+A01707,P0785,Oncology,11,9,1,attended
+A01708,P0787,General Medicine,8,6,0,attended
+A01709,P0787,General Medicine,8,3,0,no_show
+A01710,P0787,General Medicine,2,34,0,no_show
+A01711,P0787,General Medicine,13,33,0,scheduled
+A01712,P0789,General Medicine,7,35,0,attended
+A01713,P0789,General Medicine,7,14,1,attended
+A01714,P0789,General Medicine,13,36,1,scheduled
+A01715,P0790,General Medicine,8,3,1,attended
+A01716,P0791,Cardiology,7,9,1,attended
+A01717,P0791,Cardiology,13,36,0,scheduled
+A01718,P0792,Pediatrics,5,11,0,attended
+A01719,P0792,Pediatrics,5,36,1,attended
+A01720,P0792,Pediatrics,5,26,1,no_show
+A01721,P0792,Pediatrics,3,30,1,no_show
+A01722,P0792,Pediatrics,13,24,1,scheduled
+A01723,P0794,Orthopedics,2,44,1,attended
+A01724,P0794,Orthopedics,9,8,0,attended
+A01725,P0794,Orthopedics,1,39,0,attended
+A01726,P0794,Orthopedics,12,27,1,no_show
+A01727,P0794,Orthopedics,13,17,1,scheduled
+A01728,P0795,Cardiology,2,7,0,attended
+A01729,P0795,Cardiology,9,40,1,attended
+A01730,P0795,Cardiology,10,25,0,attended
+A01731,P0795,Cardiology,12,10,0,attended
+A01732,P0795,Cardiology,13,27,1,scheduled
+A01733,P0796,General Medicine,4,15,1,attended
+A01734,P0796,General Medicine,5,13,0,attended
+A01735,P0796,General Medicine,2,8,0,attended
+A01736,P0797,Orthopedics,11,22,0,attended
+A01737,P0797,Orthopedics,2,15,1,attended
+A01738,P0798,General Medicine,10,20,1,attended
+A01739,P0798,General Medicine,11,27,1,attended
+A01740,P0798,General Medicine,13,4,0,scheduled
+A01741,P0799,General Medicine,8,33,1,no_show
+A01742,P0799,General Medicine,2,2,1,attended
+A01743,P0799,General Medicine,13,23,0,scheduled
+A01744,P0800,Oncology,5,10,1,attended
+A01745,P0800,Oncology,6,31,1,attended
+A01746,P0801,Cardiology,12,14,0,attended
+A01747,P0801,Cardiology,5,17,1,attended
+A01748,P0801,Cardiology,13,40,0,scheduled
+A01749,P0802,Orthopedics,8,15,1,no_show
+A01750,P0802,Orthopedics,1,15,1,attended
+A01751,P0803,General Medicine,5,41,1,attended
+A01752,P0803,General Medicine,2,1,0,cancelled
+A01753,P0803,General Medicine,13,11,1,scheduled
+A01754,P0804,General Medicine,8,36,1,attended
+A01755,P0804,General Medicine,6,26,1,attended
+A01756,P0804,General Medicine,4,3,1,attended
+A01757,P0804,General Medicine,2,39,1,attended
+A01758,P0805,General Medicine,2,26,1,attended
+A01759,P0805,General Medicine,3,2,1,attended
+A01760,P0806,General Medicine,7,36,1,attended
+A01761,P0806,General Medicine,8,38,0,attended
+A01762,P0807,Pediatrics,5,1,0,attended
+A01763,P0807,Pediatrics,9,7,1,cancelled
+A01764,P0807,Pediatrics,13,30,0,scheduled
+A01765,P0809,General Medicine,8,21,1,attended
+A01766,P0809,General Medicine,4,13,0,attended
+A01767,P0811,Oncology,13,5,1,scheduled
+A01768,P0812,Oncology,12,3,1,cancelled
+A01769,P0812,Oncology,7,6,1,attended
+A01770,P0813,General Medicine,6,15,1,attended
+A01771,P0813,General Medicine,6,34,1,attended
+A01772,P0813,General Medicine,10,27,0,attended
+A01773,P0813,General Medicine,7,24,0,no_show
+A01774,P0815,Maternity,1,16,0,attended
+A01775,P0815,Maternity,4,4,1,attended
+A01776,P0815,Maternity,12,38,1,attended
+A01777,P0815,Maternity,13,26,0,scheduled
+A01778,P0816,General Medicine,12,8,0,attended
+A01779,P0817,General Medicine,8,14,0,attended
+A01780,P0817,General Medicine,4,28,0,no_show
+A01781,P0817,General Medicine,2,33,1,attended
+A01782,P0818,Oncology,12,23,0,attended
+A01783,P0819,General Medicine,11,40,1,attended
+A01784,P0819,General Medicine,13,25,1,scheduled
+A01785,P0820,Orthopedics,2,16,1,attended
+A01786,P0820,Orthopedics,5,8,0,attended
+A01787,P0820,Orthopedics,12,39,1,attended
+A01788,P0820,Orthopedics,13,28,1,scheduled
+A01789,P0821,General Medicine,9,31,0,attended
+A01790,P0822,General Medicine,10,8,1,attended
+A01791,P0822,General Medicine,3,26,0,attended
+A01792,P0822,General Medicine,13,40,1,scheduled
+A01793,P0823,General Medicine,5,26,1,attended
+A01794,P0824,Pediatrics,10,19,0,attended
+A01795,P0824,Pediatrics,8,21,1,cancelled
+A01796,P0824,Pediatrics,1,15,1,attended
+A01797,P0824,Pediatrics,13,43,1,scheduled
+A01798,P0825,General Medicine,2,26,0,attended
+A01799,P0825,General Medicine,12,10,1,no_show
+A01800,P0825,General Medicine,9,42,1,cancelled
+A01801,P0826,Maternity,7,1,1,no_show
+A01802,P0827,Oncology,2,21,1,attended
+A01803,P0827,Oncology,11,38,1,attended
+A01804,P0827,Oncology,12,17,0,attended
+A01805,P0827,Oncology,1,41,1,no_show
+A01806,P0827,Oncology,13,6,0,scheduled
+A01807,P0828,Orthopedics,13,36,1,scheduled
+A01808,P0829,Orthopedics,4,25,0,attended
+A01809,P0829,Orthopedics,9,44,0,attended
+A01810,P0829,Orthopedics,5,36,0,attended
+A01811,P0830,General Medicine,11,5,1,attended
+A01812,P0831,General Medicine,2,30,0,no_show
+A01813,P0831,General Medicine,8,27,0,attended
+A01814,P0832,General Medicine,12,39,1,attended
+A01815,P0833,Oncology,9,14,0,attended
+A01816,P0833,Oncology,9,26,0,no_show
+A01817,P0833,Oncology,3,25,1,attended
+A01818,P0833,Oncology,3,15,0,no_show
+A01819,P0833,Oncology,13,27,1,scheduled
+A01820,P0835,General Medicine,10,13,1,attended
+A01821,P0835,General Medicine,4,38,1,attended
+A01822,P0836,General Medicine,5,10,1,attended
+A01823,P0836,General Medicine,1,5,0,attended
+A01824,P0837,Cardiology,3,35,1,attended
+A01825,P0837,Cardiology,6,26,0,attended
+A01826,P0837,Cardiology,3,12,1,attended
+A01827,P0838,General Medicine,10,40,1,attended
+A01828,P0838,General Medicine,5,11,0,attended
+A01829,P0839,General Medicine,7,44,1,attended
+A01830,P0839,General Medicine,5,16,0,attended
+A01831,P0839,General Medicine,13,28,0,scheduled
+A01832,P0840,Orthopedics,9,8,1,attended
+A01833,P0840,Orthopedics,7,15,1,attended
+A01834,P0840,Orthopedics,9,2,1,attended
+A01835,P0840,Orthopedics,13,21,1,scheduled
+A01836,P0841,General Medicine,2,23,1,attended
+A01837,P0841,General Medicine,6,45,1,attended
+A01838,P0842,Maternity,12,34,1,attended
+A01839,P0842,Maternity,3,11,0,attended
+A01840,P0843,General Medicine,3,25,0,attended
+A01841,P0843,General Medicine,1,8,1,attended
+A01842,P0843,General Medicine,12,26,1,cancelled
+A01843,P0844,Orthopedics,4,20,1,attended
+A01844,P0845,Pediatrics,10,43,1,attended
+A01845,P0846,General Medicine,8,37,1,attended
+A01846,P0846,General Medicine,4,32,0,attended
+A01847,P0847,Cardiology,2,42,0,no_show
+A01848,P0848,Maternity,5,5,1,attended
+A01849,P0848,Maternity,11,26,0,attended
+A01850,P0848,Maternity,13,14,0,scheduled
+A01851,P0849,General Medicine,3,42,1,attended
+A01852,P0849,General Medicine,6,7,1,attended
+A01853,P0850,Orthopedics,12,14,1,attended
+A01854,P0851,Maternity,1,16,1,attended
+A01855,P0851,Maternity,6,45,1,attended
+A01856,P0852,Cardiology,5,30,1,attended
+A01857,P0852,Cardiology,11,11,0,cancelled
+A01858,P0852,Cardiology,9,31,0,attended
+A01859,P0852,Cardiology,13,13,1,scheduled
+A01860,P0853,Oncology,8,23,0,attended
+A01861,P0853,Oncology,4,23,1,cancelled
+A01862,P0853,Oncology,12,9,1,attended
+A01863,P0854,Oncology,1,17,0,cancelled
+A01864,P0854,Oncology,9,44,0,attended
+A01865,P0854,Oncology,5,45,1,attended
+A01866,P0854,Oncology,3,41,1,cancelled
+A01867,P0855,General Medicine,12,22,1,attended
+A01868,P0855,General Medicine,12,2,0,attended
+A01869,P0857,General Medicine,5,17,0,no_show
+A01870,P0857,General Medicine,12,12,1,cancelled
+A01871,P0858,Pediatrics,7,29,1,attended
+A01872,P0858,Pediatrics,13,3,1,scheduled
+A01873,P0859,Cardiology,9,13,0,attended
+A01874,P0859,Cardiology,4,41,1,attended
+A01875,P0859,Cardiology,1,22,0,attended
+A01876,P0860,General Medicine,10,36,1,attended
+A01877,P0860,General Medicine,3,27,0,no_show
+A01878,P0861,Cardiology,7,36,1,attended
+A01879,P0861,Cardiology,10,1,1,attended
+A01880,P0862,Maternity,6,17,1,cancelled
+A01881,P0862,Maternity,13,7,1,scheduled
+A01882,P0863,Cardiology,10,2,0,attended
+A01883,P0864,Cardiology,12,42,1,attended
+A01884,P0864,Cardiology,6,10,1,attended
+A01885,P0864,Cardiology,9,45,1,cancelled
+A01886,P0864,Cardiology,1,9,1,no_show
+A01887,P0864,Cardiology,13,1,1,scheduled
+A01888,P0866,General Medicine,7,13,1,attended
+A01889,P0866,General Medicine,10,22,1,attended
+A01890,P0866,General Medicine,10,45,1,attended
+A01891,P0866,General Medicine,12,36,0,attended
+A01892,P0867,Maternity,9,20,1,attended
+A01893,P0867,Maternity,4,4,0,attended
+A01894,P0867,Maternity,8,20,1,attended
+A01895,P0867,Maternity,11,22,0,attended
+A01896,P0868,General Medicine,6,6,1,attended
+A01897,P0868,General Medicine,1,11,0,attended
+A01898,P0869,Orthopedics,7,35,1,no_show
+A01899,P0869,Orthopedics,3,3,1,attended
+A01900,P0869,Orthopedics,8,18,1,cancelled
+A01901,P0870,Cardiology,1,23,0,attended
+A01902,P0870,Cardiology,13,33,1,scheduled
+A01903,P0871,Maternity,10,20,0,no_show
+A01904,P0871,Maternity,8,39,0,no_show
+A01905,P0871,Maternity,2,45,1,attended
+A01906,P0871,Maternity,9,19,0,attended
+A01907,P0872,Oncology,1,23,1,attended
+A01908,P0873,Cardiology,8,6,1,attended
+A01909,P0873,Cardiology,10,29,0,attended
+A01910,P0874,Orthopedics,1,22,1,attended
+A01911,P0875,General Medicine,5,44,1,attended
+A01912,P0875,General Medicine,6,1,1,attended
+A01913,P0876,General Medicine,6,3,0,no_show
+A01914,P0876,General Medicine,9,23,0,attended
+A01915,P0876,General Medicine,10,12,1,attended
+A01916,P0876,General Medicine,8,25,0,attended
+A01917,P0877,Orthopedics,1,13,1,attended
+A01918,P0877,Orthopedics,1,5,1,attended
+A01919,P0878,General Medicine,9,15,1,attended
+A01920,P0878,General Medicine,10,32,1,attended
+A01921,P0879,General Medicine,2,37,1,attended
+A01922,P0879,General Medicine,12,37,0,attended
+A01923,P0879,General Medicine,4,9,1,attended
+A01924,P0880,General Medicine,12,4,0,attended
+A01925,P0881,Oncology,4,32,0,attended
+A01926,P0882,Cardiology,6,42,0,attended
+A01927,P0882,Cardiology,3,40,1,attended
+A01928,P0882,Cardiology,9,7,1,attended
+A01929,P0883,Cardiology,4,4,0,attended
+A01930,P0883,Cardiology,10,1,1,attended
+A01931,P0883,Cardiology,8,32,1,attended
+A01932,P0883,Cardiology,7,40,0,attended
+A01933,P0884,Pediatrics,5,42,0,attended
+A01934,P0884,Pediatrics,5,20,1,attended
+A01935,P0884,Pediatrics,6,3,1,attended
+A01936,P0885,Cardiology,3,22,1,attended
+A01937,P0885,Cardiology,12,29,0,attended
+A01938,P0885,Cardiology,7,7,0,cancelled
+A01939,P0885,Cardiology,3,17,1,attended
+A01940,P0886,Oncology,4,41,1,attended
+A01941,P0886,Oncology,10,4,1,attended
+A01942,P0887,General Medicine,10,29,1,attended
+A01943,P0887,General Medicine,7,44,1,attended
+A01944,P0887,General Medicine,6,36,1,attended
+A01945,P0887,General Medicine,9,20,0,no_show
+A01946,P0888,Pediatrics,11,45,1,attended
+A01947,P0888,Pediatrics,13,42,0,scheduled
+A01948,P0889,General Medicine,11,44,1,no_show
+A01949,P0889,General Medicine,8,43,1,attended
+A01950,P0889,General Medicine,8,32,1,no_show
+A01951,P0889,General Medicine,7,38,1,no_show
+A01952,P0889,General Medicine,13,33,1,scheduled
+A01953,P0890,Cardiology,13,13,1,scheduled
+A01954,P0891,General Medicine,10,36,1,attended
+A01955,P0891,General Medicine,6,12,1,attended
+A01956,P0891,General Medicine,13,9,0,scheduled
+A01957,P0892,Oncology,7,16,1,attended
+A01958,P0892,Oncology,6,22,0,attended
+A01959,P0892,Oncology,4,29,1,attended
+A01960,P0892,Oncology,13,4,1,scheduled
+A01961,P0893,General Medicine,4,32,1,attended
+A01962,P0893,General Medicine,13,40,1,scheduled
+A01963,P0895,General Medicine,6,29,0,cancelled
+A01964,P0895,General Medicine,6,10,1,attended
+A01965,P0895,General Medicine,6,31,1,no_show
+A01966,P0896,General Medicine,5,24,1,attended
+A01967,P0897,Pediatrics,7,16,0,attended
+A01968,P0897,Pediatrics,2,41,1,attended
+A01969,P0897,Pediatrics,3,1,0,attended
+A01970,P0897,Pediatrics,2,29,0,no_show
+A01971,P0898,Maternity,3,35,1,attended
+A01972,P0899,Orthopedics,1,27,1,attended
+A01973,P0899,Orthopedics,6,43,1,no_show
+A01974,P0899,Orthopedics,7,24,1,attended
+A01975,P0899,Orthopedics,13,38,1,scheduled
+A01976,P0900,General Medicine,7,22,1,attended
+A01977,P0900,General Medicine,13,32,0,scheduled
+A01978,P0901,General Medicine,11,14,1,no_show
+A01979,P0901,General Medicine,5,27,0,no_show
+A01980,P0902,General Medicine,10,27,1,attended
+A01981,P0902,General Medicine,1,45,0,no_show
+A01982,P0902,General Medicine,5,37,1,attended
+A01983,P0903,Cardiology,3,44,1,cancelled
+A01984,P0903,Cardiology,7,29,1,attended
+A01985,P0903,Cardiology,10,2,1,attended
+A01986,P0903,Cardiology,1,39,1,attended
+A01987,P0903,Cardiology,13,30,1,scheduled
+A01988,P0904,Pediatrics,2,3,1,attended
+A01989,P0904,Pediatrics,6,14,1,attended
+A01990,P0904,Pediatrics,11,30,1,attended
+A01991,P0904,Pediatrics,13,11,0,scheduled
+A01992,P0905,General Medicine,3,42,1,no_show
+A01993,P0905,General Medicine,12,44,0,attended
+A01994,P0905,General Medicine,13,41,0,scheduled
+A01995,P0907,Cardiology,10,42,1,no_show
+A01996,P0908,General Medicine,6,12,0,cancelled
+A01997,P0908,General Medicine,4,4,0,no_show
+A01998,P0908,General Medicine,1,10,1,attended
+A01999,P0908,General Medicine,8,29,0,no_show
+A02000,P0908,General Medicine,13,4,1,scheduled
+A02001,P0909,Cardiology,9,35,1,attended
+A02002,P0909,Cardiology,6,11,0,attended
+A02003,P0911,General Medicine,3,34,0,attended
+A02004,P0913,Cardiology,7,36,1,attended
+A02005,P0914,General Medicine,12,38,1,attended
+A02006,P0914,General Medicine,7,18,1,cancelled
+A02007,P0915,General Medicine,7,42,1,attended
+A02008,P0915,General Medicine,12,17,1,attended
+A02009,P0916,Oncology,6,30,1,attended
+A02010,P0916,Oncology,13,45,1,scheduled
+A02011,P0917,Cardiology,9,29,1,attended
+A02012,P0917,Cardiology,9,39,1,attended
+A02013,P0917,Cardiology,13,30,1,scheduled
+A02014,P0918,General Medicine,1,33,1,attended
+A02015,P0918,General Medicine,7,10,1,no_show
+A02016,P0918,General Medicine,2,34,1,attended
+A02017,P0918,General Medicine,3,33,0,no_show
+A02018,P0919,Oncology,11,42,0,no_show
+A02019,P0919,Oncology,12,29,1,attended
+A02020,P0919,Oncology,13,32,1,scheduled
+A02021,P0920,Maternity,7,26,1,cancelled
+A02022,P0920,Maternity,1,13,1,attended
+A02023,P0921,General Medicine,7,37,0,attended
+A02024,P0921,General Medicine,7,10,1,attended
+A02025,P0921,General Medicine,5,8,0,attended
+A02026,P0922,Pediatrics,3,24,1,attended
+A02027,P0923,Maternity,5,6,1,no_show
+A02028,P0923,Maternity,2,40,1,attended
+A02029,P0923,Maternity,7,2,1,cancelled
+A02030,P0924,Pediatrics,2,44,1,attended
+A02031,P0924,Pediatrics,8,7,1,cancelled
+A02032,P0924,Pediatrics,1,30,1,attended
+A02033,P0926,General Medicine,1,15,1,attended
+A02034,P0926,General Medicine,13,24,0,scheduled
+A02035,P0927,General Medicine,7,42,0,attended
+A02036,P0927,General Medicine,8,43,1,attended
+A02037,P0928,Oncology,13,37,0,scheduled
+A02038,P0931,Pediatrics,9,12,1,cancelled
+A02039,P0931,Pediatrics,12,23,0,attended
+A02040,P0932,Cardiology,11,41,1,attended
+A02041,P0933,General Medicine,1,44,1,attended
+A02042,P0933,General Medicine,13,31,1,scheduled
+A02043,P0934,Oncology,10,30,0,attended
+A02044,P0934,Oncology,8,22,1,attended
+A02045,P0934,Oncology,13,28,1,scheduled
+A02046,P0935,General Medicine,12,11,1,attended
+A02047,P0935,General Medicine,8,44,0,attended
+A02048,P0935,General Medicine,12,17,0,no_show
+A02049,P0935,General Medicine,5,19,1,attended
+A02050,P0935,General Medicine,13,23,0,scheduled
+A02051,P0936,Orthopedics,8,44,0,no_show
+A02052,P0936,Orthopedics,13,13,1,scheduled
+A02053,P0937,General Medicine,10,26,0,attended
+A02054,P0937,General Medicine,4,44,1,attended
+A02055,P0937,General Medicine,8,8,0,attended
+A02056,P0937,General Medicine,7,1,0,attended
+A02057,P0938,Cardiology,2,43,1,attended
+A02058,P0938,Cardiology,8,20,1,attended
+A02059,P0939,Orthopedics,2,40,1,cancelled
+A02060,P0939,Orthopedics,5,22,1,no_show
+A02061,P0939,Orthopedics,13,3,0,scheduled
+A02062,P0940,Oncology,5,37,1,attended
+A02063,P0940,Oncology,5,14,1,attended
+A02064,P0941,Pediatrics,6,29,0,no_show
+A02065,P0941,Pediatrics,13,8,1,scheduled
+A02066,P0943,General Medicine,6,35,1,attended
+A02067,P0943,General Medicine,12,33,1,attended
+A02068,P0944,Pediatrics,6,5,1,attended
+A02069,P0944,Pediatrics,10,27,1,attended
+A02070,P0944,Pediatrics,4,4,0,attended
+A02071,P0945,Maternity,4,35,1,attended
+A02072,P0945,Maternity,11,10,1,attended
+A02073,P0945,Maternity,5,17,1,attended
+A02074,P0946,Maternity,11,22,1,attended
+A02075,P0946,Maternity,3,37,1,attended
+A02076,P0946,Maternity,13,31,0,scheduled
+A02077,P0947,General Medicine,2,5,0,attended
+A02078,P0947,General Medicine,12,31,0,no_show
+A02079,P0948,General Medicine,9,1,1,attended
+A02080,P0948,General Medicine,5,30,0,attended
+A02081,P0948,General Medicine,8,36,0,attended
+A02082,P0949,Cardiology,3,12,1,attended
+A02083,P0949,Cardiology,2,18,1,no_show
+A02084,P0949,Cardiology,5,12,1,attended
+A02085,P0949,Cardiology,7,28,1,attended
+A02086,P0949,Cardiology,13,42,1,scheduled
+A02087,P0950,Cardiology,9,31,1,attended
+A02088,P0950,Cardiology,9,33,1,attended
+A02089,P0951,Orthopedics,2,1,1,attended
+A02090,P0951,Orthopedics,13,9,0,scheduled
+A02091,P0952,Cardiology,12,1,0,attended
+A02092,P0952,Cardiology,4,28,1,attended
+A02093,P0953,General Medicine,2,25,0,attended
+A02094,P0953,General Medicine,12,2,1,attended
+A02095,P0953,General Medicine,10,34,1,attended
+A02096,P0953,General Medicine,13,39,1,scheduled
+A02097,P0954,Cardiology,11,5,0,attended
+A02098,P0954,Cardiology,6,26,1,no_show
+A02099,P0954,Cardiology,7,16,0,cancelled
+A02100,P0954,Cardiology,13,30,1,scheduled
+A02101,P0955,Oncology,6,2,0,attended
+A02102,P0955,Oncology,10,7,1,attended
+A02103,P0955,Oncology,13,9,1,scheduled
+A02104,P0956,Orthopedics,4,14,0,attended
+A02105,P0956,Orthopedics,13,12,0,scheduled
+A02106,P0957,General Medicine,12,41,1,attended
+A02107,P0957,General Medicine,8,30,0,attended
+A02108,P0957,General Medicine,2,13,0,attended
+A02109,P0958,Cardiology,13,5,1,scheduled
+A02110,P0959,General Medicine,1,36,0,attended
+A02111,P0959,General Medicine,8,4,0,attended
+A02112,P0959,General Medicine,9,21,0,attended
+A02113,P0960,Orthopedics,9,25,1,attended
+A02114,P0960,Orthopedics,6,19,1,attended
+A02115,P0961,General Medicine,11,44,1,attended
+A02116,P0963,Cardiology,9,38,1,attended
+A02117,P0963,Cardiology,12,40,1,attended
+A02118,P0963,Cardiology,9,39,1,attended
+A02119,P0964,Orthopedics,9,35,0,attended
+A02120,P0964,Orthopedics,3,3,1,cancelled
+A02121,P0966,Oncology,11,30,1,attended
+A02122,P0966,Oncology,3,11,1,attended
+A02123,P0966,Oncology,10,2,1,attended
+A02124,P0966,Oncology,9,25,1,attended
+A02125,P0967,Orthopedics,8,31,1,no_show
+A02126,P0968,Orthopedics,12,12,1,attended
+A02127,P0968,Orthopedics,11,25,0,attended
+A02128,P0969,General Medicine,1,31,1,no_show
+A02129,P0970,General Medicine,8,1,1,attended
+A02130,P0971,Cardiology,4,41,1,attended
+A02131,P0971,Cardiology,13,41,0,scheduled
+A02132,P0972,General Medicine,4,12,1,attended
+A02133,P0972,General Medicine,6,29,1,attended
+A02134,P0973,Pediatrics,13,22,1,scheduled
+A02135,P0974,General Medicine,6,14,1,no_show
+A02136,P0974,General Medicine,12,30,1,attended
+A02137,P0975,Pediatrics,3,29,0,cancelled
+A02138,P0975,Pediatrics,3,11,0,cancelled
+A02139,P0975,Pediatrics,9,10,1,attended
+A02140,P0975,Pediatrics,6,27,1,attended
+A02141,P0976,General Medicine,11,30,1,attended
+A02142,P0976,General Medicine,4,7,1,attended
+A02143,P0976,General Medicine,10,35,0,cancelled
+A02144,P0977,General Medicine,10,42,1,attended
+A02145,P0977,General Medicine,7,22,1,cancelled
+A02146,P0977,General Medicine,11,18,1,attended
+A02147,P0977,General Medicine,5,17,0,attended
+A02148,P0978,General Medicine,4,40,0,attended
+A02149,P0978,General Medicine,4,11,1,attended
+A02150,P0978,General Medicine,3,23,1,attended
+A02151,P0979,General Medicine,1,28,0,no_show
+A02152,P0979,General Medicine,1,40,1,attended
+A02153,P0980,General Medicine,10,3,1,cancelled
+A02154,P0980,General Medicine,11,36,1,no_show
+A02155,P0980,General Medicine,5,6,1,attended
+A02156,P0980,General Medicine,3,15,0,no_show
+A02157,P0981,General Medicine,1,33,1,attended
+A02158,P0981,General Medicine,12,25,1,attended
+A02159,P0981,General Medicine,13,23,1,scheduled
+A02160,P0982,General Medicine,1,36,0,no_show
+A02161,P0982,General Medicine,6,35,0,attended
+A02162,P0983,General Medicine,4,18,0,no_show
+A02163,P0983,General Medicine,13,26,1,scheduled
+A02164,P0984,Cardiology,11,32,1,attended
+A02165,P0986,General Medicine,6,40,1,attended
+A02166,P0986,General Medicine,10,38,0,no_show
+A02167,P0987,Oncology,6,37,1,attended
+A02168,P0987,Oncology,10,22,1,attended
+A02169,P0988,General Medicine,11,41,1,no_show
+A02170,P0988,General Medicine,7,33,1,attended
+A02171,P0988,General Medicine,3,19,0,attended
+A02172,P0989,Maternity,6,9,0,attended
+A02173,P0989,Maternity,3,24,1,attended
+A02174,P0990,General Medicine,11,33,1,attended
+A02175,P0990,General Medicine,9,26,0,no_show
+A02176,P0992,General Medicine,3,24,1,attended
+A02177,P0992,General Medicine,2,21,1,attended
+A02178,P0992,General Medicine,5,3,0,attended
+A02179,P0993,Maternity,11,17,1,cancelled
+A02180,P0993,Maternity,7,36,1,attended
+A02181,P0994,General Medicine,12,16,1,attended
+A02182,P0995,Orthopedics,3,45,1,no_show
+A02183,P0995,Orthopedics,12,28,1,attended
+A02184,P0995,Orthopedics,5,2,1,no_show
+A02185,P0995,Orthopedics,5,6,0,attended
+A02186,P0995,Orthopedics,13,24,0,scheduled
+A02187,P0996,General Medicine,3,38,1,attended
+A02188,P0996,General Medicine,6,19,0,attended
+A02189,P0996,General Medicine,8,17,1,attended
+A02190,P0997,General Medicine,4,1,1,attended
+A02191,P0997,General Medicine,3,6,0,attended
+A02192,P0997,General Medicine,6,14,0,attended
+A02193,P0998,General Medicine,4,31,1,no_show
+A02194,P0998,General Medicine,5,44,1,attended
+A02195,P0998,General Medicine,9,30,1,attended
+A02196,P0999,Cardiology,8,9,1,no_show
+A02197,P0999,Cardiology,13,2,0,scheduled
+A02198,P1000,Orthopedics,2,33,1,no_show
+A02199,P1000,Orthopedics,12,6,1,attended
+A02200,P1001,Cardiology,1,39,1,attended
+A02201,P1001,Cardiology,3,34,0,attended
+A02202,P1002,General Medicine,7,8,0,no_show
+A02203,P1002,General Medicine,5,37,0,cancelled
+A02204,P1002,General Medicine,6,10,1,attended
+A02205,P1002,General Medicine,13,21,1,scheduled
+A02206,P1003,Orthopedics,12,29,0,no_show
+A02207,P1003,Orthopedics,12,28,0,attended
+A02208,P1003,Orthopedics,13,32,1,scheduled
+A02209,P1004,Maternity,12,5,0,no_show
+A02210,P1005,Oncology,11,6,1,attended
+A02211,P1005,Oncology,4,31,1,attended
+A02212,P1005,Oncology,12,2,1,attended
+A02213,P1005,Oncology,9,11,1,attended
+A02214,P1006,General Medicine,5,17,1,attended
+A02215,P1007,Maternity,2,31,0,attended
+A02216,P1007,Maternity,5,32,1,attended
+A02217,P1008,General Medicine,6,42,1,no_show
+A02218,P1009,General Medicine,7,13,0,attended
+A02219,P1009,General Medicine,12,33,0,no_show
+A02220,P1009,General Medicine,4,43,0,attended
+A02221,P1009,General Medicine,2,21,0,attended
+A02222,P1010,Pediatrics,1,37,1,attended
+A02223,P1010,Pediatrics,4,14,1,attended
+A02224,P1011,Maternity,1,39,1,attended
+A02225,P1011,Maternity,1,26,1,attended
+A02226,P1012,Maternity,12,4,1,no_show
+A02227,P1012,Maternity,3,44,1,attended
+A02228,P1012,Maternity,4,2,1,attended
+A02229,P1012,Maternity,4,5,1,cancelled
+A02230,P1013,General Medicine,4,20,1,cancelled
+A02231,P1013,General Medicine,4,26,1,attended
+A02232,P1013,General Medicine,13,32,1,scheduled
+A02233,P1014,Cardiology,9,40,0,no_show
+A02234,P1014,Cardiology,12,30,1,attended
+A02235,P1014,Cardiology,9,37,1,no_show
+A02236,P1015,General Medicine,6,36,0,attended
+A02237,P1015,General Medicine,9,23,1,attended
+A02238,P1015,General Medicine,12,14,1,no_show
+A02239,P1015,General Medicine,3,37,0,attended
+A02240,P1016,Maternity,5,11,0,attended
+A02241,P1017,Cardiology,9,36,0,no_show
+A02242,P1017,Cardiology,9,37,0,no_show
+A02243,P1018,General Medicine,9,17,0,attended
+A02244,P1018,General Medicine,13,29,1,scheduled
+A02245,P1019,Oncology,7,18,1,attended
+A02246,P1020,General Medicine,5,6,1,attended
+A02247,P1020,General Medicine,2,7,1,attended
+A02248,P1020,General Medicine,7,11,1,attended
+A02249,P1020,General Medicine,13,3,1,scheduled
+A02250,P1021,Maternity,9,33,1,attended
+A02251,P1022,Oncology,5,24,1,attended
+A02252,P1023,General Medicine,5,5,1,attended
+A02253,P1023,General Medicine,12,8,1,attended
+A02254,P1023,General Medicine,4,2,0,attended
+A02255,P1024,General Medicine,13,39,1,scheduled
+A02256,P1025,Pediatrics,12,41,1,attended
+A02257,P1025,Pediatrics,1,17,1,attended
+A02258,P1025,Pediatrics,6,16,1,attended
+A02259,P1026,Oncology,4,2,1,attended
+A02260,P1026,Oncology,8,44,1,attended
+A02261,P1026,Oncology,8,18,0,attended
+A02262,P1026,Oncology,2,23,0,attended
+A02263,P1027,General Medicine,13,1,0,scheduled
+A02264,P1029,General Medicine,11,10,0,attended
+A02265,P1029,General Medicine,3,25,0,attended
+A02266,P1029,General Medicine,13,18,0,scheduled
+A02267,P1030,Pediatrics,2,29,0,attended
+A02268,P1030,Pediatrics,11,25,0,no_show
+A02269,P1030,Pediatrics,12,24,0,attended
+A02270,P1031,General Medicine,6,2,0,attended
+A02271,P1031,General Medicine,11,17,1,attended
+A02272,P1032,General Medicine,2,24,1,no_show
+A02273,P1032,General Medicine,7,13,1,attended
+A02274,P1033,General Medicine,1,34,1,attended
+A02275,P1033,General Medicine,13,13,0,scheduled
+A02276,P1034,Cardiology,8,27,1,attended
+A02277,P1034,Cardiology,1,37,1,attended
+A02278,P1034,Cardiology,13,22,0,scheduled
+A02279,P1036,General Medicine,10,17,1,attended
+A02280,P1037,Cardiology,10,6,0,attended
+A02281,P1037,Cardiology,6,31,0,attended
+A02282,P1037,Cardiology,13,23,0,scheduled
+A02283,P1038,Cardiology,8,33,1,cancelled
+A02284,P1039,General Medicine,12,42,0,no_show
+A02285,P1039,General Medicine,12,20,1,attended
+A02286,P1040,Cardiology,12,38,1,attended
+A02287,P1042,General Medicine,4,28,1,attended
+A02288,P1042,General Medicine,9,39,1,no_show
+A02289,P1042,General Medicine,4,44,0,cancelled
+A02290,P1043,Cardiology,1,7,1,attended
+A02291,P1043,Cardiology,8,19,1,attended
+A02292,P1044,Maternity,2,3,0,attended
+A02293,P1044,Maternity,12,37,1,attended
+A02294,P1045,Maternity,5,41,0,attended
+A02295,P1045,Maternity,3,21,0,attended
+A02296,P1045,Maternity,11,35,1,attended
+A02297,P1046,Orthopedics,11,31,0,attended
+A02298,P1047,General Medicine,8,14,1,no_show
+A02299,P1047,General Medicine,10,21,1,attended
+A02300,P1047,General Medicine,9,31,1,no_show
+A02301,P1047,General Medicine,13,34,1,scheduled
+A02302,P1048,Cardiology,12,30,0,attended
+A02303,P1048,Cardiology,2,34,0,attended
+A02304,P1048,Cardiology,9,1,1,attended
+A02305,P1050,Oncology,13,26,1,scheduled
+A02306,P1051,General Medicine,12,7,0,attended
+A02307,P1051,General Medicine,11,16,1,attended
+A02308,P1051,General Medicine,13,24,0,scheduled
+A02309,P1052,Orthopedics,12,32,1,attended
+A02310,P1053,Orthopedics,11,12,1,attended
+A02311,P1053,Orthopedics,9,43,1,attended
+A02312,P1053,Orthopedics,9,44,0,attended
+A02313,P1053,Orthopedics,11,30,1,attended
+A02314,P1054,Orthopedics,2,16,1,attended
+A02315,P1054,Orthopedics,11,11,1,attended
+A02316,P1054,Orthopedics,13,36,0,scheduled
+A02317,P1055,General Medicine,3,37,0,cancelled
+A02318,P1055,General Medicine,3,27,0,attended
+A02319,P1056,General Medicine,13,28,1,scheduled
+A02320,P1057,General Medicine,4,42,0,attended
+A02321,P1057,General Medicine,9,27,1,attended
+A02322,P1057,General Medicine,4,43,1,attended
+A02323,P1058,Oncology,12,31,1,attended
+A02324,P1058,Oncology,1,38,0,cancelled
+A02325,P1058,Oncology,1,3,0,attended
+A02326,P1058,Oncology,4,4,1,attended
+A02327,P1059,General Medicine,7,38,1,cancelled
+A02328,P1059,General Medicine,12,3,1,attended
+A02329,P1059,General Medicine,12,33,1,attended
+A02330,P1060,Orthopedics,3,28,1,attended
+A02331,P1060,Orthopedics,11,29,0,attended
+A02332,P1061,General Medicine,10,4,0,attended
+A02333,P1062,General Medicine,5,9,1,attended
+A02334,P1062,General Medicine,6,44,1,attended
+A02335,P1062,General Medicine,7,33,1,no_show
+A02336,P1063,General Medicine,5,23,1,attended
+A02337,P1063,General Medicine,8,3,1,attended
+A02338,P1064,General Medicine,3,28,0,attended
+A02339,P1064,General Medicine,13,15,1,scheduled
+A02340,P1065,Pediatrics,12,17,1,attended
+A02341,P1066,General Medicine,8,1,1,attended
+A02342,P1066,General Medicine,13,3,0,scheduled
+A02343,P1067,Oncology,5,15,1,attended
+A02344,P1067,Oncology,1,22,1,attended
+A02345,P1068,General Medicine,7,8,1,attended
+A02346,P1068,General Medicine,12,13,1,attended
+A02347,P1069,General Medicine,1,23,0,attended
+A02348,P1069,General Medicine,1,26,0,attended
+A02349,P1070,General Medicine,4,28,1,attended
+A02350,P1070,General Medicine,4,9,1,attended
+A02351,P1070,General Medicine,13,45,1,scheduled
+A02352,P1071,Maternity,9,15,1,attended
+A02353,P1071,Maternity,4,22,0,no_show
+A02354,P1071,Maternity,8,3,1,attended
+A02355,P1071,Maternity,3,31,0,attended
+A02356,P1072,Orthopedics,1,20,1,attended
+A02357,P1072,Orthopedics,1,3,1,attended
+A02358,P1072,Orthopedics,9,18,1,attended
+A02359,P1073,General Medicine,4,33,1,attended
+A02360,P1073,General Medicine,11,26,1,attended
+A02361,P1073,General Medicine,2,9,1,attended
+A02362,P1073,General Medicine,11,36,1,cancelled
+A02363,P1074,Pediatrics,4,34,0,attended
+A02364,P1074,Pediatrics,8,24,0,attended
+A02365,P1074,Pediatrics,13,8,1,scheduled
+A02366,P1075,Pediatrics,10,2,0,attended
+A02367,P1075,Pediatrics,11,25,1,attended
+A02368,P1076,Oncology,5,45,1,attended
+A02369,P1077,Pediatrics,12,43,1,attended
+A02370,P1077,Pediatrics,9,21,1,no_show
+A02371,P1077,Pediatrics,4,29,1,attended
+A02372,P1078,General Medicine,7,40,1,attended
+A02373,P1078,General Medicine,9,9,1,attended
+A02374,P1079,Cardiology,10,40,0,attended
+A02375,P1079,Cardiology,1,44,0,attended
+A02376,P1079,Cardiology,4,44,1,attended
+A02377,P1080,General Medicine,13,7,1,scheduled
+A02378,P1081,General Medicine,10,27,0,attended
+A02379,P1082,General Medicine,2,22,1,attended
+A02380,P1082,General Medicine,11,42,1,attended
+A02381,P1082,General Medicine,11,3,1,attended
+A02382,P1082,General Medicine,12,20,1,attended
+A02383,P1082,General Medicine,13,20,0,scheduled
+A02384,P1083,Orthopedics,11,10,1,attended
+A02385,P1083,Orthopedics,9,40,1,attended
+A02386,P1084,Orthopedics,9,20,1,attended
+A02387,P1085,Orthopedics,3,23,1,attended
+A02388,P1085,Orthopedics,13,44,1,scheduled
+A02389,P1086,Orthopedics,10,27,1,attended
+A02390,P1087,General Medicine,6,13,1,attended
+A02391,P1087,General Medicine,10,19,1,attended
+A02392,P1087,General Medicine,13,43,0,scheduled
+A02393,P1088,Oncology,2,33,1,cancelled
+A02394,P1089,Cardiology,12,2,0,attended
+A02395,P1090,Orthopedics,4,15,0,attended
+A02396,P1090,Orthopedics,7,23,0,attended
+A02397,P1091,General Medicine,4,12,1,attended
+A02398,P1091,General Medicine,12,19,0,attended
+A02399,P1092,Pediatrics,4,28,0,cancelled
+A02400,P1092,Pediatrics,10,7,1,cancelled
+A02401,P1094,Cardiology,7,2,0,attended
+A02402,P1094,Cardiology,7,10,1,attended
+A02403,P1095,Pediatrics,8,43,1,attended
+A02404,P1095,Pediatrics,9,24,1,attended
+A02405,P1095,Pediatrics,10,31,0,attended
+A02406,P1095,Pediatrics,11,40,0,attended
+A02407,P1096,General Medicine,2,43,0,attended
+A02408,P1096,General Medicine,7,36,1,attended
+A02409,P1096,General Medicine,13,32,0,scheduled
+A02410,P1097,General Medicine,5,20,1,attended
+A02411,P1097,General Medicine,7,14,0,attended
+A02412,P1097,General Medicine,7,35,1,attended
+A02413,P1099,Cardiology,12,2,0,attended
+A02414,P1099,Cardiology,6,23,0,no_show
+A02415,P1099,Cardiology,3,13,1,attended
+A02416,P1099,Cardiology,9,20,0,attended
+A02417,P1100,General Medicine,9,29,1,attended
+A02418,P1100,General Medicine,9,23,1,attended
+A02419,P1101,Cardiology,6,3,1,attended
+A02420,P1101,Cardiology,10,4,1,cancelled
+A02421,P1101,Cardiology,13,37,1,scheduled
+A02422,P1102,General Medicine,11,41,1,attended
+A02423,P1102,General Medicine,7,20,0,no_show
+A02424,P1102,General Medicine,5,17,1,attended
+A02425,P1102,General Medicine,7,12,0,no_show
+A02426,P1104,Cardiology,1,5,1,attended
+A02427,P1104,Cardiology,4,14,1,attended
+A02428,P1105,Cardiology,5,20,1,cancelled
+A02429,P1105,Cardiology,7,31,1,attended
+A02430,P1106,Cardiology,7,8,0,attended
+A02431,P1106,Cardiology,12,28,1,no_show
+A02432,P1107,General Medicine,6,44,1,attended
+A02433,P1107,General Medicine,1,23,1,attended
+A02434,P1107,General Medicine,4,33,0,attended
+A02435,P1107,General Medicine,12,41,1,attended
+A02436,P1109,Orthopedics,2,39,1,no_show
+A02437,P1110,Orthopedics,9,43,1,no_show
+A02438,P1111,General Medicine,9,1,0,cancelled
+A02439,P1112,Pediatrics,6,34,1,attended
+A02440,P1112,Pediatrics,8,2,1,attended
+A02441,P1112,Pediatrics,13,23,0,scheduled
+A02442,P1115,General Medicine,1,42,0,attended
+A02443,P1115,General Medicine,7,39,1,attended
+A02444,P1116,General Medicine,7,24,1,attended
+A02445,P1118,General Medicine,12,37,1,attended
+A02446,P1118,General Medicine,10,33,1,attended
+A02447,P1118,General Medicine,4,5,1,attended
+A02448,P1119,General Medicine,5,14,0,attended
+A02449,P1119,General Medicine,10,36,0,attended
+A02450,P1119,General Medicine,3,24,1,attended
+A02451,P1120,Oncology,2,38,1,attended
+A02452,P1120,Oncology,10,5,0,attended
+A02453,P1120,Oncology,7,23,1,no_show
+A02454,P1120,Oncology,13,37,0,scheduled
+A02455,P1121,General Medicine,5,14,1,attended
+A02456,P1121,General Medicine,1,31,1,attended
+A02457,P1121,General Medicine,11,23,1,attended
+A02458,P1121,General Medicine,1,17,1,attended
+A02459,P1122,Cardiology,13,12,0,scheduled
+A02460,P1123,General Medicine,12,4,0,attended
+A02461,P1123,General Medicine,3,24,0,attended
+A02462,P1123,General Medicine,12,32,0,no_show
+A02463,P1123,General Medicine,1,8,1,cancelled
+A02464,P1124,General Medicine,2,43,0,attended
+A02465,P1124,General Medicine,9,42,0,attended
+A02466,P1124,General Medicine,2,40,0,attended
+A02467,P1125,Orthopedics,1,23,1,attended
+A02468,P1125,Orthopedics,13,32,1,scheduled
+A02469,P1126,General Medicine,1,10,1,attended
+A02470,P1127,General Medicine,11,45,1,attended
+A02471,P1127,General Medicine,6,7,0,attended
+A02472,P1127,General Medicine,10,25,1,attended
+A02473,P1127,General Medicine,7,26,0,cancelled
+A02474,P1128,Orthopedics,6,11,1,no_show
+A02475,P1128,Orthopedics,13,4,0,scheduled
+A02476,P1129,General Medicine,7,18,0,attended
+A02477,P1129,General Medicine,1,36,0,no_show
+A02478,P1129,General Medicine,9,27,0,attended
+A02479,P1129,General Medicine,2,45,1,attended
+A02480,P1130,General Medicine,13,36,0,scheduled
+A02481,P1131,Maternity,7,17,1,attended
+A02482,P1134,Orthopedics,12,9,0,attended
+A02483,P1134,Orthopedics,6,22,1,attended
+A02484,P1134,Orthopedics,9,15,0,attended
+A02485,P1134,Orthopedics,1,23,1,cancelled
+A02486,P1135,General Medicine,3,18,1,no_show
+A02487,P1136,Maternity,11,23,1,attended
+A02488,P1136,Maternity,1,42,1,attended
+A02489,P1136,Maternity,13,21,0,scheduled
+A02490,P1137,Oncology,11,25,1,attended
+A02491,P1137,Oncology,9,23,1,no_show
+A02492,P1137,Oncology,5,19,1,attended
+A02493,P1138,General Medicine,7,44,0,attended
+A02494,P1138,General Medicine,2,21,1,cancelled
+A02495,P1138,General Medicine,8,44,1,attended
+A02496,P1139,Pediatrics,7,25,1,attended
+A02497,P1139,Pediatrics,2,35,1,cancelled
+A02498,P1139,Pediatrics,13,13,1,scheduled
+A02499,P1140,Maternity,3,26,0,attended
+A02500,P1140,Maternity,5,41,0,attended
+A02501,P1141,General Medicine,11,24,1,attended
+A02502,P1141,General Medicine,1,32,0,no_show
+A02503,P1141,General Medicine,13,11,1,scheduled
+A02504,P1142,General Medicine,8,14,1,attended
+A02505,P1143,General Medicine,3,13,1,attended
+A02506,P1143,General Medicine,13,25,0,scheduled
+A02507,P1145,Maternity,9,5,1,no_show
+A02508,P1145,Maternity,10,4,1,attended
+A02509,P1145,Maternity,5,41,1,attended
+A02510,P1146,Pediatrics,6,6,1,no_show
+A02511,P1146,Pediatrics,13,18,1,scheduled
+A02512,P1147,Orthopedics,1,40,1,attended
+A02513,P1147,Orthopedics,6,16,1,attended
+A02514,P1148,Orthopedics,2,10,0,attended
+A02515,P1148,Orthopedics,1,17,0,no_show
+A02516,P1148,Orthopedics,10,7,0,attended
+A02517,P1148,Orthopedics,13,45,1,scheduled
+A02518,P1149,General Medicine,13,2,0,scheduled
+A02519,P1150,Orthopedics,8,45,0,attended
+A02520,P1150,Orthopedics,9,44,0,attended
+A02521,P1150,Orthopedics,13,31,1,scheduled
+A02522,P1151,General Medicine,3,3,0,no_show
+A02523,P1151,General Medicine,12,8,1,attended
+A02524,P1152,General Medicine,2,40,0,attended
+A02525,P1152,General Medicine,13,34,1,scheduled
+A02526,P1155,General Medicine,7,11,0,attended
+A02527,P1155,General Medicine,3,30,1,attended
+A02528,P1156,General Medicine,7,31,1,attended
+A02529,P1156,General Medicine,4,23,0,attended
+A02530,P1156,General Medicine,11,45,1,attended
+A02531,P1156,General Medicine,6,35,1,attended
+A02532,P1157,Oncology,11,19,0,no_show
+A02533,P1157,Oncology,3,21,1,no_show
+A02534,P1158,General Medicine,9,12,1,attended
+A02535,P1158,General Medicine,11,16,1,attended
+A02536,P1159,General Medicine,12,31,1,attended
+A02537,P1159,General Medicine,9,29,1,attended
+A02538,P1159,General Medicine,13,25,0,scheduled
+A02539,P1160,General Medicine,3,32,1,attended
+A02540,P1160,General Medicine,9,33,1,attended
+A02541,P1161,Cardiology,1,21,1,attended
+A02542,P1162,General Medicine,4,13,1,attended
+A02543,P1162,General Medicine,12,9,1,no_show
+A02544,P1162,General Medicine,7,42,1,attended
+A02545,P1162,General Medicine,9,6,1,attended
+A02546,P1163,General Medicine,1,8,1,attended
+A02547,P1164,Oncology,5,38,0,attended
+A02548,P1165,Cardiology,6,20,1,attended
+A02549,P1167,Pediatrics,8,44,0,no_show
+A02550,P1167,Pediatrics,2,16,0,attended
+A02551,P1168,Cardiology,3,40,1,no_show
+A02552,P1168,Cardiology,10,3,0,attended
+A02553,P1169,Cardiology,4,39,1,attended
+A02554,P1169,Cardiology,13,35,0,scheduled
+A02555,P1170,General Medicine,9,34,1,no_show
+A02556,P1170,General Medicine,12,31,1,cancelled
+A02557,P1170,General Medicine,7,9,1,attended
+A02558,P1170,General Medicine,11,10,1,attended
+A02559,P1170,General Medicine,13,30,1,scheduled
+A02560,P1171,General Medicine,9,19,1,cancelled
+A02561,P1171,General Medicine,13,14,1,scheduled
+A02562,P1172,Cardiology,3,39,1,attended
+A02563,P1172,Cardiology,13,29,1,scheduled
+A02564,P1173,General Medicine,4,20,0,attended
+A02565,P1173,General Medicine,11,34,1,attended
+A02566,P1173,General Medicine,13,30,1,scheduled
+A02567,P1174,General Medicine,12,30,1,attended
+A02568,P1174,General Medicine,8,27,0,attended
+A02569,P1174,General Medicine,13,23,1,scheduled
+A02570,P1176,Cardiology,7,36,0,no_show
+A02571,P1176,Cardiology,12,12,0,attended
+A02572,P1176,Cardiology,13,9,1,scheduled
+A02573,P1177,General Medicine,4,36,0,attended
+A02574,P1177,General Medicine,9,9,1,attended
+A02575,P1177,General Medicine,7,14,1,attended
+A02576,P1177,General Medicine,9,1,0,attended
+A02577,P1177,General Medicine,13,24,1,scheduled
+A02578,P1178,Oncology,7,26,1,attended
+A02579,P1178,Oncology,10,3,0,attended
+A02580,P1178,Oncology,3,15,1,attended
+A02581,P1178,Oncology,11,42,0,no_show
+A02582,P1179,General Medicine,9,18,1,attended
+A02583,P1180,Maternity,13,34,0,scheduled
+A02584,P1181,Oncology,7,12,1,attended
+A02585,P1181,Oncology,6,16,1,attended
+A02586,P1181,Oncology,2,31,0,cancelled
+A02587,P1181,Oncology,3,36,0,attended
+A02588,P1182,Oncology,7,45,1,attended
+A02589,P1182,Oncology,5,23,0,attended
+A02590,P1182,Oncology,11,36,0,attended
+A02591,P1182,Oncology,9,37,0,no_show
+A02592,P1182,Oncology,13,40,1,scheduled
+A02593,P1183,Cardiology,4,27,1,attended
+A02594,P1183,Cardiology,2,22,1,attended
+A02595,P1183,Cardiology,13,26,1,scheduled
+A02596,P1184,General Medicine,8,37,1,attended
+A02597,P1184,General Medicine,8,28,1,attended
+A02598,P1185,Maternity,2,39,1,attended
+A02599,P1186,Cardiology,9,20,1,attended
+A02600,P1186,Cardiology,1,9,1,attended
+A02601,P1186,Cardiology,9,1,0,attended
+A02602,P1186,Cardiology,11,26,1,attended
+A02603,P1187,Cardiology,13,6,1,scheduled
+A02604,P1189,Orthopedics,1,13,1,attended
+A02605,P1189,Orthopedics,5,40,1,no_show
+A02606,P1189,Orthopedics,13,38,1,scheduled
+A02607,P1190,Pediatrics,13,34,0,scheduled
+A02608,P1192,General Medicine,5,2,1,attended
+A02609,P1192,General Medicine,8,43,1,attended
+A02610,P1193,General Medicine,8,43,0,attended
+A02611,P1193,General Medicine,13,40,0,scheduled
+A02612,P1194,Oncology,8,29,1,cancelled
+A02613,P1194,Oncology,11,44,1,cancelled
+A02614,P1194,Oncology,13,12,0,scheduled
+A02615,P1195,Maternity,3,44,1,attended
+A02616,P1195,Maternity,7,25,1,attended
+A02617,P1196,Maternity,5,40,0,no_show
+A02618,P1197,Oncology,11,13,1,attended
+A02619,P1197,Oncology,6,30,1,no_show
+A02620,P1197,Oncology,6,22,1,attended
+A02621,P1197,Oncology,11,30,0,no_show
+A02622,P1198,Pediatrics,3,38,1,attended
+A02623,P1198,Pediatrics,12,33,1,attended
+A02624,P1198,Pediatrics,7,42,0,attended
+A02625,P1198,Pediatrics,1,5,1,attended
+A02626,P1199,General Medicine,11,13,0,attended
+A02627,P1200,General Medicine,10,45,0,attended
+A02628,P1200,General Medicine,5,27,1,attended

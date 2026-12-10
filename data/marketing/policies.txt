@@ -1,0 +1,28 @@
+# Budget Reallocation Rules
+- Budget reallocation: a channel with ROAS below the minimum of 1.5 over the last three months may give up to 15 percent of its monthly budget to channels with ROAS of 3.0 or higher.
+- Reallocation approval: moves of up to 10,000 dollars are approved by the channel manager; larger moves need the CMO, and increases above 50,000 dollars a month also need finance. Money moves only between channels, never out of brand-safety reserves.
+- Scaling rule: a channel with ROAS of 3.0 or more, CAC below the portfolio median and spend within budget may increase its monthly budget by 20 percent.
+
+# Minimum ROAS Thresholds
+- Minimum ROAS: an active campaign that has spent at least 2,000 dollars and returns less than 1.5 dollars of revenue per dollar spent must be paused or restructured.
+- Critical ROAS: a campaign below 1.0 ROAS loses money on every dollar and is paused immediately by its channel manager or agency.
+- Regional review: a region and product-line combination whose blended ROAS is below 2.0 is reviewed for targeting and offer fit.
+- CAC outlier rule: a campaign whose customer acquisition cost is more than twice the channel median is reviewed for targeting, creative and bids within one week.
+
+# Brand Safety Rules
+- Brand safety: any active campaign with a brand-safety score below 70 is paused pending a placement review. Influencer, affiliate and display campaigns are audited monthly.
+- Brand safety escalation: three or more campaigns below 70 in one channel are escalated to the CMO and the channel partner contract is reviewed.
+
+# Test and Learn Rules
+- Test and learn: an A/B test needs at least 1,000 visitors per arm before a decision.
+- Significance rule: roll out the variant only if the two-proportion z-test gives p below 0.05 and the relative lift is at least 5 percent. A significant loss keeps the control.
+- Inconclusive tests are closed or extended once; never roll out a variant on a non-significant difference.
+
+# Approval Limits
+- Overspend approval: a campaign that spends more than 10 percent over its budget needs written approval. Overage up to 10,000 dollars is approved by the channel manager, above that by the CMO.
+- Forecast overrun: a channel forecast to exceed next month's plan by more than 10 percent must cap its spend or request an increase from the CMO.
+- Agency rule: agencies may only act on campaigns assigned to them and must not exceed the campaign budget without written approval.
+
+# Retention Rules
+- Retention: a customer segment whose 90-day churn is above 25 percent receives a retention offer through lifecycle marketing. Churn above 35 percent is critical.
+- Cohort review: cohorts with churn above 30 percent are reviewed for acquisition channel quality before more budget is spent on that channel.

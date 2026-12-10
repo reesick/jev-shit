@@ -1,0 +1,34 @@
+# Triage Levels
+- Triage levels: level 1 is immediate, level 2 must be seen within 10 minutes, level 3 within 30 minutes, level 4 within 60 minutes and level 5 within 120 minutes of arrival.
+- Triage escalation: a patient who waits beyond the target for their level is escalated to the emergency charge nurse, and two breaches in one shift are escalated to the medical director.
+
+# Readmission Risk Follow-up Rule
+- Readmission follow-up: a patient discharged within the last 30 days with a readmission risk score of 0.6 or higher needs a follow-up call within 48 hours of discharge and a clinic visit within 7 days.
+- Medium risk: a risk score from 0.4 to 0.6 needs a follow-up call within 7 days of discharge. Calls are made by the ward nurse and recorded in the patient record.
+- Social support: an uninsured or self-pay patient with a risk score of 0.4 or higher is referred to the social worker for coverage and transport support before discharge.
+
+# Bed Occupancy Thresholds
+- Occupancy escalation: a ward at 85 percent occupancy or more is amber and prepares a surge plan. At 92 percent or more it is red: the medical director is told, elective admissions are paused and discharges due within 24 hours are accelerated.
+- Full capacity: at 100 percent occupancy or more the ward activates the full-capacity protocol, opens overflow beds and diverts non-urgent admissions.
+
+# Stock Reorder Rule
+- Stock reorder: reorder a medication when stock is at or below its reorder level. If days of cover are below the supplier lead time the order is critical and placed the same day.
+- Order quantity: order enough to cover the lead time plus 14 days of average daily usage.
+- Expiry rule: stock with fewer than 30 days to expiry is pulled and used first-expiry-first-out or returned to the supplier.
+- Polypharmacy: a patient with 5 or more active prescriptions gets a pharmacist medication review.
+
+# Clinician Workload Limits
+- Workload limits: a clinician may carry at most 6 patients in ICU, 7 in Oncology, 8 in Cardiology, Pediatrics, Maternity, Orthopedics and Emergency, and 9 in General Medicine.
+- Hours limit: a clinician working more than 52 hours a week is overloaded. The medical director rebalances patients and shifts within the same ward first.
+
+# Appointment No-show Targets
+- No-show target: every clinic should keep its no-show rate at or below 12 percent. Clinics above target send a reminder to every upcoming appointment that has none and may overbook by up to 10 percent.
+- Repeat no-shows: a patient with two or more missed appointments gets a call to find and remove barriers.
+
+# Length of Stay and Labs
+- Length of stay: an inpatient who stays more than 1.5 times the expected length for their diagnosis group is reviewed for discharge planning within one day.
+- Pending labs: a laboratory result pending for more than 24 hours is chased by the ward nurse; three or more pending results are reviewed on the next ward round.
+- Readmission quality: a ward whose 30-day readmission rate is above 12 percent reviews its discharge process.
+
+# Use of This Output
+- These outputs are operational decision support on synthetic data. They are not medical advice, not a diagnosis and not a substitute for clinical judgement. A qualified person reviews every recommendation before anyone acts on it.

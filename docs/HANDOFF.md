@@ -4,7 +4,7 @@
 > decisions, how to run and verify everything, and what is still open. Every agent that changes the
 > system updates the relevant section **before** it finishes (see [Agent protocol](#9-agent-protocol)).
 
-Last updated: 2026-12-11 · main session (Claude) · last pushed commit `f9539ba`
+Last updated: 2026-12-11 · agent C (marketing, healthcare) after main session (Claude) · last pushed commit `f9539ba`
 
 ---
 
@@ -31,14 +31,14 @@ with an explanation. The current work adds:
 | Laya gate and domain router | ✅ done, pushed | main | `src/jev_cot/lab/laya_gate.py` |
 | Laya edge-case tests (modular) | ✅ done, pushed | main | `tests/laya/` |
 | JEV vs Laya benchmark | ✅ done, pushed | main | `scripts/laya_vs_jev.py`, `artifacts/lab/laya_vs_jev.json` |
-| `trace_only` mode (controller runs without an LLM) | ✅ done, not pushed | main | `src/jev_cot/lab/ask.py` |
-| Laya Lab page (live JEV vs Laya on any question) | ✅ done, verified, not pushed | main | `web/src/pages/LayaLab.tsx`, `POST /api/laya/compare` |
-| Prompt Layer page (the extension flow, in the UI) | ✅ done, verified, not pushed | main | `web/src/pages/PromptLayer.tsx` |
-| Security fixes in the dashboard route | ✅ done, tested, not pushed | main | `server.py`, `tests/server/` |
+| `trace_only` mode (controller runs without an LLM) | ✅ done, pushed | main | `src/jev_cot/lab/ask.py` |
+| Laya Lab page (live JEV vs Laya on any question) | ✅ done, verified, pushed | main | `web/src/pages/LayaLab.tsx`, `POST /api/laya/compare` |
+| Prompt Layer page (the extension flow, in the UI) | ✅ done, verified, pushed | main | `web/src/pages/PromptLayer.tsx` |
+| Security fixes in the dashboard route | ✅ done, tested, pushed | main | `server.py`, `tests/server/` |
 | Whole-system check | ✅ done | main | `scripts/verify_system.py` |
-| Prompt API and Chrome extension | ✅ done by agent B, **independently verified by main**, not pushed | agent B | `src/jev_cot/lab/prompt_api.py`, `extension/`, `tests/prompt/` |
-| Institution use case | ✅ done, verified, not pushed | agent A | `usecases/{base,institution,gates,evaluate,api,__init__}.py`, `web/src/pages/UseCases.tsx` (generic over every registered use case), `tests/usecases/` (116 tests), `data/institution/*.csv`, `artifacts/lab/usecase_institution.json`, `docs/USE-CASES.md` |
-| Marketing and healthcare use cases | 🔄 in progress | agent C (Sonnet) | `src/jev_cot/lab/usecases/{marketing,healthcare}.py`, `tests/usecases_more/` |
+| Prompt API and Chrome extension | ✅ done by agent B, **independently verified by main**, pushed | agent B | `src/jev_cot/lab/prompt_api.py`, `extension/`, `tests/prompt/` |
+| Institution use case | ✅ done, **independently verified by main**, pushed | agent A | `usecases/{base,institution,gates,evaluate,api,__init__}.py`, `web/src/pages/UseCases.tsx` (generic over every registered use case), `tests/usecases/` (116 tests), `data/institution/*.csv`, `artifacts/lab/usecase_institution.json`, `docs/USE-CASES.md` |
+| Marketing and healthcare use cases | ✅ done by agent C, **independently verified by main**, pushed (registered by the existing `__init__.py` loop) | agent C (Sonnet) | `src/jev_cot/lab/usecases/{marketing,healthcare}.py`, `tests/usecases_more/` |
 | Static Stronger-style report page | ⚠️ superseded by the real dashboard | main | `artifacts/lab/laya-dashboard/index.html` |
 
 ## 3. Repository and remotes
@@ -119,6 +119,8 @@ Newest first. Each entry gives what was decided and why.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-11 | `.gitattributes` forces LF for `data/**/*.csv` and `data/**/*.txt`, and the CSV determinism tests compare with line endings normalised | A clean checkout on Windows (`core.autocrlf=true`) rewrote the CSVs with CRLF and failed `test_committed_csvs_match_generator`; caught by main's clean-worktree check |
+| 2026-12-11 | A refused department (`scope_note` starting "Ignored") is shown as an amber banner in the Use Cases result, not a subtitle | A CSE professor asking about ECE got CSE numbers with only a small note: no data leaked, but the answer read as if it were about ECE |
 | 2026-12-11 | Use-case routes are generic: `/api/usecases/{id}/overview|questions|evaluation|ask`; the UI reads roles, groups and sample users from `GET /api/usecases`. Per-use-case metadata lives in the overview payload (`meta`, `groups`, `sample_users`, `chart`), not in `base.py` | Marketing and healthcare plug in without touching `base.py`, `api.py` or `web/`; the public interface of `base.py` stayed unchanged |
 | 2026-12-11 | `usecases/__init__.py` imports `institution`, `marketing`, `healthcare` (skips a module that does not exist yet, raises if one is broken) | Registration happens at server start, and a broken module fails loudly instead of silently disappearing |
 | 2026-12-11 | `institution.scope()` fails closed: unknown role raises `UseCaseError`; the director view is an explicit `elif` | Coordinator hardening request; before this an unknown role with no dept fell through to the full dataset |
@@ -132,6 +134,15 @@ Newest first. Each entry gives what was decided and why.
 | 2026-12-11 | Data schema: 6 departments, 1,000 students, 60 faculty, 15 admins, 3 directors, 40 courses, 2 semesters of results, 6 policy documents; seed 42; names are "Sample ..."; some students deliberately eligible-but-not-receiving a scholarship | Obviously fake data (no PII), deterministic CSV export checked by a test, and enough signal for every intent to return something |
 | 2026-12-11 | Confidence shown per run is the minimum gate confidence over its steps, not a per-decision probability | Decisions are rule outputs; only the controller's choices have a calibrated probability |
 | 2026-12-11 | Optional LLM phrasing (`phrase: true`) is a no-op unless Ollama is up | Spec asked for it; everything else works without an LLM |
+| 2026-12-11 | Marketing and healthcare: roles map onto `Ctx` as `dept` = channel or ward and `user_id` = agency or patient id | `Ctx` has only role, dept, user_id; no change to `base.py` needed (agent C) |
+| 2026-12-11 | Analyst scope drops `owner` and `agency` columns and sees no campaign passages | Spec: aggregates only, no individual owner performance (agent C) |
+| 2026-12-11 | Pharmacist scope has no patients, clinicians or appointments; prescription passages carry patient id and drug only | Spec: no clinical notes; diagnoses never reach the pharmacist (agent C) |
+| 2026-12-11 | Healthcare note is added by one wrapper (`_with_note`) to every decision detail, headline and stats | Guarantees the "not medical advice" note cannot be forgotten by a new intent (agent C) |
+| 2026-12-11 | Healthcare thresholds live in the policy text and constants (occupancy 85/92/100%, no-show 12%, readmission 12%, risk 0.4/0.6) | Decisions must be traceable to a policy passage (agent C) |
+| 2026-12-11 | Per-ward `dept_views` for BRANCH; pharmacist groups drugs by `primary_ward` | One view type for every role (agent C) |
+| 2026-12-11 | A/B test uses a pooled two-proportion z-test with `math.erfc`, 1,000 per arm minimum, lift 5% | Deterministic, no SciPy, matches the test-and-learn policy (agent C) |
+| 2026-12-11 | Forecast is a six-month least-squares trend vs next-month plan (+10% tolerance) | Simple, auditable, deterministic (agent C) |
+| 2026-12-11 | `eval_usecases_more.py` counts a question as full match only if decisions equal the reference and, when needed, BRANCH rows equal the reference rows | Honest: JEV that skips BRANCH is incomplete (agent C) |
 | 2026-12-11 | Subagents are **Sonnet only**: non-fork Agent calls with `model: "sonnet"` | User instruction. Forks inherit the parent model and ignore overrides |
 | 2026-12-11 | Prompt context keeps passages at 0.4 × the top score per sub-question, and tied domain routing follows the whole prompt's domain | A cut-off across the whole prompt drops good context; a routing tie (education vs finance at 3.704) caused the irrelevant passage (agent B) |
 | 2026-12-11 | Extension shortcut is Alt+Shift+J | Chrome reserves Ctrl+Shift+J for DevTools |
@@ -151,6 +162,14 @@ Newest first. Each entry gives what was decided and why.
 
 | Date | Check | Result |
 |---|---|---|
+| 2026-12-11 | **Main, independent cross-check of decisions against the raw CSVs** (live API on port 8000) | Institution attendance: API 309 warn + 150 escalate, CSV 309 + 150 ✅. Marketing pause (active, spend ≥ 2,000, ROAS < 1.5): API 21 + 21, CSV 42 ✅. Healthcare occupancy: API 1 / 2 / 2 wards, computed from inpatients ÷ beds 1 / 2 / 2 ✅ (Emergency 106%) |
+| 2026-12-11 | Main, access control probed through the live API | Professor CSE asking about ECE: only CSE rows (63 / 22 = CSE counts, not ECE 61 / 20), scope note returned ✅; student asking fee defaulters: refused ✅; unknown role: 422 ✅; student without id: 422 ✅ |
+| 2026-12-11 | Main, clean checkout of pushed commit `d359da7` in a separate worktree | 451 passed, **1 failed** (CRLF checkout broke the CSV byte comparison) → fixed with `.gitattributes` and normalised digests |
+| 2026-12-11 | Main, full suite after all three agents and the fixes | 658 passed, 15 skipped, 0 failed |
+| 2026-12-11 | Data realism note (main) | 459 of 1,000 synthetic students (46%) are under 75% attendance: fine for a demo of the mechanism, high for a real college |
+| 2026-12-11 | Agent C: `tests/usecases_more` (data determinism, access control, intents, engine with baseline and jev) | 206 passed; full suite 658 passed, 15 skipped, 0 failed |
+| 2026-12-11 | Agent C: `scripts/eval_usecases_more.py`, marketing (22 questions, `artifacts/lab/usecase_marketing.json`) | JEV: 22/22 reached COMPUTE and equal the reference, BRANCH 3 of 10 needed, full match 15/22 (68.2%), 3.32 steps, 1.79 ms per run of decisions. Baseline: 0/22. Laya: 0/22, 1,519 ms. Router 22/22 preset, 29/29 paraphrases |
+| 2026-12-11 | Agent C: same script, healthcare (21 questions, `artifacts/lab/usecase_healthcare.json`) | JEV: 21/21 reached COMPUTE and equal the reference, BRANCH 0 of 8 needed, full match 13/21 (61.9%), 3.10 steps, 2.62 ms. Baseline: 0/21. Laya: 0/21, 1,166 ms. Router 21/21 preset, 26/26 paraphrases |
 | 2026-12-11 | Main re-verified agent B independently, with the server restarted on the latest code | `tests/prompt` + `tests/server`: 56 passed, 3 skipped; extension end-to-end in headless Edge: 3/3; JS: 12/12; `verify_system.py`: **21/21** (prompt routes now live) |
 | 2026-12-11 | Full pytest, after agent B finished | 452 passed, 15 skipped, 0 failed (agent B's report; one earlier failure did not repeat, probably in-progress work from another agent) |
 | 2026-12-11 | `verify_system.py --laya` against the live server | 18/22 before the prompt and use-case routes existed; the 4 failures were those routes. **Re-run after all agents finish.** |
@@ -182,8 +201,10 @@ Newest first. Each entry gives what was decided and why.
 | # | Item | Owner | Notes |
 |---|---|---|---|
 | 1 | ~~Institution use case, generic routes, use-case switcher, fail-closed `scope()`~~ | agent A | **Done.** `base.py` public interface unchanged |
-| 2 | Marketing and healthcare use cases with access-control tests and a measured eval | agent C | Needs `usecases/__init__.py` to import the modules (agent A or main) |
-| 3 | Verify everything from agents A, B and C, run the full suite, `verify_system.py`, the web build and screenshots, then commit and push | main | Then update §2 and §8 |
+| 2 | ~~Marketing and healthcare registration~~ **Done**: `usecases/__init__.py` already imports all three modules in a loop; verified live (`GET /api/usecases` lists all three) | main | `data/marketing/`, `data/healthcare/` are generated by `python -m jev_cot.lab.usecases.marketing` (and `.healthcare`) |
+| 2a | JEV did not BRANCH in 7 of 10 marketing and 8 of 8 healthcare questions that need a group comparison; consider retraining or adding a feature | open | Real numbers in the two `usecase_*.json` files |
+| 2b | `base.py` gaps worked around: `Ctx` has no channel or agency field (used `dept`/`user_id`); `Engine.ask` narrows only for roles named `director`/`admin`, so `cmo` and `medical_director` are not narrowed by a named channel or ward; BRANCH for a use case with one group per role returns nothing to compare | agent A | Optional: make the narrowing role list a `UseCase` field |
+| 3 | ~~Verify agents A, B, C; full suite; commit and push~~ **Done** (see §8) | main | |
 | 4 | Try the extension on real chatgpt.com (needs the user's login) | user | Selectors live in `extension/content/selectors.js` |
 | 5 | Optional: install Ollama (`ollama pull llama3.2:3b`) to enable answer writing in Ask JEV and the Decision Lab | user | Everything else works without it |
 | 6 | Known JEV limit: `LabJEV.decide({})` raises `KeyError` on missing feature keys | open | Recorded by a test; not changed |

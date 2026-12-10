@@ -1,0 +1,17 @@
+owner_id,name,channel,skill
+OWN01,Owner Sample 01,search,1.055
+OWN02,Owner Sample 02,search,0.896
+OWN03,Owner Sample 03,social,1.318
+OWN04,Owner Sample 04,social,0.97
+OWN05,Owner Sample 05,email,0.807
+OWN06,Owner Sample 06,email,1.132
+OWN07,Owner Sample 07,influencer,0.773
+OWN08,Owner Sample 08,influencer,1.466
+OWN09,Owner Sample 09,display,0.931
+OWN10,Owner Sample 10,display,1.297
+OWN11,Owner Sample 11,video,1.392
+OWN12,Owner Sample 12,video,1.536
+OWN13,Owner Sample 13,affiliate,1.663
+OWN14,Owner Sample 14,affiliate,0.903
+OWN15,Owner Sample 15,offline,1.385
+OWN16,Owner Sample 16,offline,1.381

@@ -1,0 +1,15 @@
+test_id,name,channel,control_n,control_conv,variant_n,variant_conv
+T01,Sample Test 01: Subject line B,search,6500,513,6475,431
+T02,Sample Test 02: Hero image B,social,6500,167,6734,213
+T03,Sample Test 03: Short form,email,4000,230,4170,328
+T04,Sample Test 04: Free shipping banner,influencer,6500,313,6745,315
+T05,Sample Test 05: Bid strategy B,display,2400,84,2518,83
+T06,Sample Test 06: CTA colour,video,1500,142,1558,148
+T07,Sample Test 07: Landing layout B,affiliate,900,78,951,81
+T08,Sample Test 08: Urgency copy,offline,4000,310,4023,347
+T09,Sample Test 09: Creator brief B,search,6500,180,6951,224
+T10,Sample Test 10: Video hook B,social,2400,211,2212,200
+T11,Sample Test 11: Coupon wording,email,9000,598,8595,573
+T12,Sample Test 12: Retarget window,influencer,6500,492,6863,460
+T13,Sample Test 13: Audience lookalike,display,6500,554,6108,616
+T14,Sample Test 14: Offer bundle,video,900,75,899,70

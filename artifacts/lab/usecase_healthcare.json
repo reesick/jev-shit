@@ -1,0 +1,1338 @@
+{
+  "use_case": "healthcare",
+  "generated": "2026-12-10T21:07:55+00:00",
+  "seed": 42,
+  "questions": 21,
+  "gates_run": [
+    "jev",
+    "baseline",
+    "laya"
+  ],
+  "jev_model_loaded": true,
+  "laya_importable": true,
+  "reference": "Engine.reference: the intent's compute() on the role scope, with no controller",
+  "router": {
+    "preset_correct": 21,
+    "preset_total": 21,
+    "variant_correct": 26,
+    "variant_total": 26,
+    "variant_accuracy": 1.0,
+    "misses": []
+  },
+  "gates": {
+    "jev": {
+      "summary": {
+        "questions": 21,
+        "errors": 0,
+        "complete": 21,
+        "decisions_match_reference": 21,
+        "needs_branch": 8,
+        "branch_ok_of_needed": 0,
+        "full_match": 13,
+        "full_match_rate": 0.619,
+        "mean_steps": 3.095,
+        "mean_decision_ms": 2.6163,
+        "mean_unproductive_steps": 0
+      },
+      "questions": [
+        {
+          "id": "md-followup",
+          "role": "medical_director",
+          "intent": "readmission_followup",
+          "routed_intent": "readmission_followup",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 3.774,
+          "coverage": 0.9625,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-occupancy",
+          "role": "medical_director",
+          "intent": "bed_occupancy",
+          "routed_intent": "bed_occupancy",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 3,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.514,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-reorder",
+          "role": "medical_director",
+          "intent": "drug_reorder",
+          "routed_intent": "drug_reorder",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 6.81,
+          "coverage": 0.91,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-overload",
+          "role": "medical_director",
+          "intent": "clinician_overload",
+          "routed_intent": "clinician_overload",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.578,
+          "coverage": 0.97,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-noshow",
+          "role": "medical_director",
+          "intent": "noshow_targets",
+          "routed_intent": "noshow_targets",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 6,
+          "returned_decisions": 6,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.533,
+          "coverage": 0.9786,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-readmit-rate",
+          "role": "medical_director",
+          "intent": "readmission_rate",
+          "routed_intent": "readmission_rate",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 4,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.631,
+          "coverage": 0.9786,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-triage",
+          "role": "medical_director",
+          "intent": "triage_breaches",
+          "routed_intent": "triage_breaches",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 5,
+          "returned_decisions": 5,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.669,
+          "coverage": 0.9812,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-los",
+          "role": "medical_director",
+          "intent": "los_outliers",
+          "routed_intent": "los_outliers",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.71,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-insurance",
+          "role": "medical_director",
+          "intent": "insurance_gap",
+          "routed_intent": "insurance_gap",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.644,
+          "coverage": 0.9812,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-labs",
+          "role": "medical_director",
+          "intent": "pending_labs",
+          "routed_intent": "pending_labs",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.637,
+          "coverage": 0.94,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-followup",
+          "role": "ward_nurse",
+          "intent": "readmission_followup",
+          "routed_intent": "readmission_followup",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.797,
+          "coverage": 0.9667,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-occupancy",
+          "role": "ward_nurse",
+          "intent": "bed_occupancy",
+          "routed_intent": "bed_occupancy",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.08,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-labs",
+          "role": "ward_nurse",
+          "intent": "pending_labs",
+          "routed_intent": "pending_labs",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.53,
+          "coverage": 0.95,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-overload",
+          "role": "ward_nurse",
+          "intent": "clinician_overload",
+          "routed_intent": "clinician_overload",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.352,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-triage",
+          "role": "ward_nurse",
+          "intent": "triage_breaches",
+          "routed_intent": "triage_breaches",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 5,
+          "returned_decisions": 5,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.144,
+          "coverage": 0.9812,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-reorder",
+          "role": "pharmacist",
+          "intent": "drug_reorder",
+          "routed_intent": "drug_reorder",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.049,
+          "coverage": 0.91,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-expiry",
+          "role": "pharmacist",
+          "intent": "expiry_stock",
+          "routed_intent": "expiry_stock",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.002,
+          "coverage": 0.9333,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-poly",
+          "role": "pharmacist",
+          "intent": "polypharmacy",
+          "routed_intent": "polypharmacy",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.03,
+          "coverage": 0.9812,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-care",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.99,
+          "coverage": 0.9357,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-call",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.793,
+          "coverage": 0.925,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-appt",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.675,
+          "coverage": 0.925,
+          "unproductive_steps": 0
+        }
+      ]
+    },
+    "baseline": {
+      "summary": {
+        "questions": 21,
+        "errors": 0,
+        "complete": 0,
+        "decisions_match_reference": 0,
+        "needs_branch": 8,
+        "branch_ok_of_needed": 0,
+        "full_match": 0,
+        "full_match_rate": 0.0,
+        "mean_steps": 2,
+        "mean_decision_ms": 0.0,
+        "mean_unproductive_steps": 0
+      },
+      "questions": [
+        {
+          "id": "md-followup",
+          "role": "medical_director",
+          "intent": "readmission_followup",
+          "routed_intent": "readmission_followup",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.6417,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-occupancy",
+          "role": "medical_director",
+          "intent": "bed_occupancy",
+          "routed_intent": "bed_occupancy",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-reorder",
+          "role": "medical_director",
+          "intent": "drug_reorder",
+          "routed_intent": "drug_reorder",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.91,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-overload",
+          "role": "medical_director",
+          "intent": "clinician_overload",
+          "routed_intent": "clinician_overload",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.97,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-noshow",
+          "role": "medical_director",
+          "intent": "noshow_targets",
+          "routed_intent": "noshow_targets",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 6,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9786,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-readmit-rate",
+          "role": "medical_director",
+          "intent": "readmission_rate",
+          "routed_intent": "readmission_rate",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9786,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-triage",
+          "role": "medical_director",
+          "intent": "triage_breaches",
+          "routed_intent": "triage_breaches",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 5,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9812,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-los",
+          "role": "medical_director",
+          "intent": "los_outliers",
+          "routed_intent": "los_outliers",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-insurance",
+          "role": "medical_director",
+          "intent": "insurance_gap",
+          "routed_intent": "insurance_gap",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9812,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-labs",
+          "role": "medical_director",
+          "intent": "pending_labs",
+          "routed_intent": "pending_labs",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.94,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-followup",
+          "role": "ward_nurse",
+          "intent": "readmission_followup",
+          "routed_intent": "readmission_followup",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.6444,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-occupancy",
+          "role": "ward_nurse",
+          "intent": "bed_occupancy",
+          "routed_intent": "bed_occupancy",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-labs",
+          "role": "ward_nurse",
+          "intent": "pending_labs",
+          "routed_intent": "pending_labs",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.95,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-overload",
+          "role": "ward_nurse",
+          "intent": "clinician_overload",
+          "routed_intent": "clinician_overload",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-triage",
+          "role": "ward_nurse",
+          "intent": "triage_breaches",
+          "routed_intent": "triage_breaches",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 5,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9812,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-reorder",
+          "role": "pharmacist",
+          "intent": "drug_reorder",
+          "routed_intent": "drug_reorder",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.91,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-expiry",
+          "role": "pharmacist",
+          "intent": "expiry_stock",
+          "routed_intent": "expiry_stock",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9333,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-poly",
+          "role": "pharmacist",
+          "intent": "polypharmacy",
+          "routed_intent": "polypharmacy",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9812,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-care",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9357,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-call",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.925,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-appt",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.925,
+          "unproductive_steps": 0
+        }
+      ]
+    },
+    "laya": {
+      "summary": {
+        "questions": 21,
+        "errors": 0,
+        "complete": 0,
+        "decisions_match_reference": 0,
+        "needs_branch": 8,
+        "branch_ok_of_needed": 0,
+        "full_match": 0,
+        "full_match_rate": 0.0,
+        "mean_steps": 1,
+        "mean_decision_ms": 1165.9787,
+        "mean_unproductive_steps": 0
+      },
+      "questions": [
+        {
+          "id": "md-followup",
+          "role": "medical_director",
+          "intent": "readmission_followup",
+          "routed_intent": "readmission_followup",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1087.625,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-occupancy",
+          "role": "medical_director",
+          "intent": "bed_occupancy",
+          "routed_intent": "bed_occupancy",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1014.96,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-reorder",
+          "role": "medical_director",
+          "intent": "drug_reorder",
+          "routed_intent": "drug_reorder",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1455.723,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-overload",
+          "role": "medical_director",
+          "intent": "clinician_overload",
+          "routed_intent": "clinician_overload",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1191.761,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-noshow",
+          "role": "medical_director",
+          "intent": "noshow_targets",
+          "routed_intent": "noshow_targets",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 6,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1269.613,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-readmit-rate",
+          "role": "medical_director",
+          "intent": "readmission_rate",
+          "routed_intent": "readmission_rate",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1373.2,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-triage",
+          "role": "medical_director",
+          "intent": "triage_breaches",
+          "routed_intent": "triage_breaches",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 5,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1312.55,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-los",
+          "role": "medical_director",
+          "intent": "los_outliers",
+          "routed_intent": "los_outliers",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1275.907,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-insurance",
+          "role": "medical_director",
+          "intent": "insurance_gap",
+          "routed_intent": "insurance_gap",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1156.248,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "md-labs",
+          "role": "medical_director",
+          "intent": "pending_labs",
+          "routed_intent": "pending_labs",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1032.782,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-followup",
+          "role": "ward_nurse",
+          "intent": "readmission_followup",
+          "routed_intent": "readmission_followup",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 983.792,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-occupancy",
+          "role": "ward_nurse",
+          "intent": "bed_occupancy",
+          "routed_intent": "bed_occupancy",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 989.175,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-labs",
+          "role": "ward_nurse",
+          "intent": "pending_labs",
+          "routed_intent": "pending_labs",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1058.318,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-overload",
+          "role": "ward_nurse",
+          "intent": "clinician_overload",
+          "routed_intent": "clinician_overload",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1106.405,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "wn-triage",
+          "role": "ward_nurse",
+          "intent": "triage_breaches",
+          "routed_intent": "triage_breaches",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 5,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1122.436,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-reorder",
+          "role": "pharmacist",
+          "intent": "drug_reorder",
+          "routed_intent": "drug_reorder",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1136.005,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-expiry",
+          "role": "pharmacist",
+          "intent": "expiry_stock",
+          "routed_intent": "expiry_stock",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1235.029,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ph-poly",
+          "role": "pharmacist",
+          "intent": "polypharmacy",
+          "routed_intent": "polypharmacy",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1111.623,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-care",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1132.535,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-call",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1325.669,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "pt-appt",
+          "role": "patient",
+          "intent": "my_care",
+          "routed_intent": "my_care",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1114.196,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        }
+      ]
+    }
+  },
+  "note": "Decisions are deterministic computations over synthetic data; the gate only decides whether the analysis runs (and whether groups are compared). decisions_match_reference means the gate reached COMPUTE and returned exactly the reference decisions."
+}

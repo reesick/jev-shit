@@ -61,7 +61,8 @@ def test_results_two_semesters_per_student(data) -> None:
 
 
 def _digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Line endings are a checkout detail (core.autocrlf), not data: compare with LF.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def test_csv_export_is_deterministic(data, tmp_path: Path) -> None:

@@ -1,0 +1,41 @@
+clinician_id,name,dept,weekly_hours,shifts_per_week,patients_assigned
+CL01,Dr. Sample CL01,ICU,45.1,5,10
+CL02,Dr. Sample CL02,ICU,45.0,4,4
+CL03,Dr. Sample CL03,ICU,47.6,6,9
+CL04,Dr. Sample CL04,ICU,55.7,6,0
+CL05,Dr. Sample CL05,Cardiology,48.0,5,3
+CL06,Dr. Sample CL06,Cardiology,44.4,4,13
+CL07,Dr. Sample CL07,Cardiology,50.1,6,6
+CL08,Dr. Sample CL08,Cardiology,46.8,6,8
+CL09,Dr. Sample CL09,Cardiology,49.9,6,6
+CL10,Dr. Sample CL10,Oncology,46.7,6,8
+CL11,Dr. Sample CL11,Oncology,41.9,6,6
+CL12,Dr. Sample CL12,Oncology,44.8,5,7
+CL13,Dr. Sample CL13,Oncology,46.2,4,7
+CL14,Dr. Sample CL14,Oncology,45.4,6,2
+CL15,Dr. Sample CL15,Pediatrics,41.7,4,7
+CL16,Dr. Sample CL16,Pediatrics,48.3,5,5
+CL17,Dr. Sample CL17,Pediatrics,50.7,5,5
+CL18,Dr. Sample CL18,Pediatrics,49.5,5,5
+CL19,Dr. Sample CL19,Maternity,37.3,6,7
+CL20,Dr. Sample CL20,Maternity,39.4,5,3
+CL21,Dr. Sample CL21,Maternity,30.3,5,8
+CL22,Dr. Sample CL22,Maternity,42.4,4,7
+CL23,Dr. Sample CL23,Orthopedics,35.3,6,3
+CL24,Dr. Sample CL24,Orthopedics,42.4,5,4
+CL25,Dr. Sample CL25,Orthopedics,37.7,4,5
+CL26,Dr. Sample CL26,Orthopedics,41.6,6,13
+CL27,Dr. Sample CL27,Emergency,46.7,4,12
+CL28,Dr. Sample CL28,Emergency,50.9,4,6
+CL29,Dr. Sample CL29,Emergency,49.9,5,5
+CL30,Dr. Sample CL30,Emergency,41.6,6,2
+CL31,Dr. Sample CL31,Emergency,47.8,5,10
+CL32,Dr. Sample CL32,Emergency,42.9,4,3
+CL33,Dr. Sample CL33,General Medicine,41.5,6,13
+CL34,Dr. Sample CL34,General Medicine,37.8,6,7
+CL35,Dr. Sample CL35,General Medicine,53.7,6,5
+CL36,Dr. Sample CL36,General Medicine,49.7,6,5
+CL37,Dr. Sample CL37,General Medicine,46.2,5,10
+CL38,Dr. Sample CL38,General Medicine,52.7,6,4
+CL39,Dr. Sample CL39,General Medicine,44.4,5,3
+CL40,Dr. Sample CL40,General Medicine,42.1,4,9

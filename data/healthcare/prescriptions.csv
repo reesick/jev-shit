@@ -1,0 +1,2108 @@
+rx_id,patient_id,ward,drug_id,daily_doses,status
+RX00001,P0002,General Medicine,D06,2,completed
+RX00002,P0002,General Medicine,D12,3,completed
+RX00003,P0003,Cardiology,D23,3,active
+RX00004,P0003,Cardiology,D14,1,active
+RX00005,P0003,Cardiology,D20,2,active
+RX00006,P0003,Cardiology,D09,1,active
+RX00007,P0005,Cardiology,D07,2,completed
+RX00008,P0006,Cardiology,D06,3,active
+RX00009,P0006,Cardiology,D27,2,active
+RX00010,P0006,Cardiology,D26,3,active
+RX00011,P0006,Cardiology,D30,3,active
+RX00012,P0007,Pediatrics,D27,1,active
+RX00013,P0007,Pediatrics,D05,2,active
+RX00014,P0007,Pediatrics,D03,2,active
+RX00015,P0007,Pediatrics,D12,3,active
+RX00016,P0011,General Medicine,D13,2,active
+RX00017,P0011,General Medicine,D14,2,active
+RX00018,P0011,General Medicine,D04,1,active
+RX00019,P0015,General Medicine,D19,2,active
+RX00020,P0015,General Medicine,D16,1,active
+RX00021,P0015,General Medicine,D22,1,active
+RX00022,P0015,General Medicine,D15,2,active
+RX00023,P0015,General Medicine,D04,2,active
+RX00024,P0017,Oncology,D19,2,active
+RX00025,P0017,Oncology,D01,1,active
+RX00026,P0017,Oncology,D11,2,active
+RX00027,P0018,Orthopedics,D02,1,active
+RX00028,P0018,Orthopedics,D09,2,active
+RX00029,P0019,Cardiology,D30,3,completed
+RX00030,P0019,Cardiology,D13,2,completed
+RX00031,P0020,ICU,D07,3,active
+RX00032,P0021,Emergency,D22,3,completed
+RX00033,P0021,Emergency,D04,3,completed
+RX00034,P0022,Oncology,D04,3,completed
+RX00035,P0023,General Medicine,D04,2,completed
+RX00036,P0023,General Medicine,D05,3,completed
+RX00037,P0024,Oncology,D02,3,completed
+RX00038,P0025,Cardiology,D19,2,completed
+RX00039,P0025,Cardiology,D09,2,completed
+RX00040,P0026,ICU,D25,3,active
+RX00041,P0026,ICU,D11,2,active
+RX00042,P0027,General Medicine,D24,2,active
+RX00043,P0027,General Medicine,D23,1,active
+RX00044,P0028,Orthopedics,D26,1,completed
+RX00045,P0028,Orthopedics,D01,2,completed
+RX00046,P0029,Cardiology,D29,2,active
+RX00047,P0029,Cardiology,D14,1,active
+RX00048,P0031,Orthopedics,D02,3,completed
+RX00049,P0031,Orthopedics,D17,2,completed
+RX00050,P0032,Oncology,D03,3,active
+RX00051,P0036,Cardiology,D04,1,completed
+RX00052,P0037,Cardiology,D12,3,active
+RX00053,P0037,Cardiology,D22,2,active
+RX00054,P0038,Maternity,D03,3,active
+RX00055,P0040,Oncology,D30,1,completed
+RX00056,P0041,ICU,D18,3,active
+RX00057,P0042,Orthopedics,D10,2,completed
+RX00058,P0045,Orthopedics,D29,2,active
+RX00059,P0045,Orthopedics,D12,3,active
+RX00060,P0045,Orthopedics,D17,2,active
+RX00061,P0045,Orthopedics,D24,3,active
+RX00062,P0045,Orthopedics,D30,1,active
+RX00063,P0049,Oncology,D18,1,completed
+RX00064,P0050,General Medicine,D16,2,active
+RX00065,P0050,General Medicine,D11,2,active
+RX00066,P0050,General Medicine,D22,3,active
+RX00067,P0050,General Medicine,D03,1,active
+RX00068,P0051,General Medicine,D20,1,active
+RX00069,P0051,General Medicine,D13,2,active
+RX00070,P0051,General Medicine,D03,3,active
+RX00071,P0052,General Medicine,D26,2,completed
+RX00072,P0053,Pediatrics,D18,3,active
+RX00073,P0053,Pediatrics,D29,3,active
+RX00074,P0053,Pediatrics,D17,3,active
+RX00075,P0053,Pediatrics,D05,1,active
+RX00076,P0054,General Medicine,D02,2,completed
+RX00077,P0055,Orthopedics,D23,2,active
+RX00078,P0055,Orthopedics,D04,1,active
+RX00079,P0056,Orthopedics,D04,3,completed
+RX00080,P0056,Orthopedics,D12,1,completed
+RX00081,P0057,Emergency,D29,3,active
+RX00082,P0057,Emergency,D18,2,active
+RX00083,P0057,Emergency,D21,2,active
+RX00084,P0057,Emergency,D08,2,active
+RX00085,P0057,Emergency,D06,3,active
+RX00086,P0058,Cardiology,D04,3,active
+RX00087,P0058,Cardiology,D25,3,active
+RX00088,P0058,Cardiology,D30,2,active
+RX00089,P0059,ICU,D21,3,active
+RX00090,P0059,ICU,D02,2,active
+RX00091,P0059,ICU,D29,3,active
+RX00092,P0060,General Medicine,D18,3,active
+RX00093,P0060,General Medicine,D08,1,active
+RX00094,P0060,General Medicine,D24,2,active
+RX00095,P0060,General Medicine,D09,3,active
+RX00096,P0061,ICU,D10,2,active
+RX00097,P0061,ICU,D05,1,active
+RX00098,P0061,ICU,D03,3,active
+RX00099,P0061,ICU,D15,2,active
+RX00100,P0061,ICU,D01,2,active
+RX00101,P0061,ICU,D29,2,active
+RX00102,P0062,ICU,D27,3,active
+RX00103,P0062,ICU,D21,2,active
+RX00104,P0065,Emergency,D19,3,active
+RX00105,P0065,Emergency,D26,2,active
+RX00106,P0065,Emergency,D25,1,active
+RX00107,P0065,Emergency,D08,3,active
+RX00108,P0065,Emergency,D09,2,active
+RX00109,P0065,Emergency,D18,2,active
+RX00110,P0066,Orthopedics,D16,3,active
+RX00111,P0066,Orthopedics,D05,1,active
+RX00112,P0066,Orthopedics,D25,3,active
+RX00113,P0066,Orthopedics,D17,1,active
+RX00114,P0067,General Medicine,D03,2,active
+RX00115,P0071,Maternity,D12,2,active
+RX00116,P0071,Maternity,D22,2,active
+RX00117,P0072,Cardiology,D04,2,completed
+RX00118,P0072,Cardiology,D08,3,completed
+RX00119,P0073,General Medicine,D29,2,completed
+RX00120,P0073,General Medicine,D01,2,completed
+RX00121,P0074,ICU,D02,2,active
+RX00122,P0074,ICU,D30,2,active
+RX00123,P0076,Emergency,D11,1,active
+RX00124,P0076,Emergency,D25,2,active
+RX00125,P0076,Emergency,D27,2,active
+RX00126,P0076,Emergency,D23,2,active
+RX00127,P0077,Oncology,D16,2,completed
+RX00128,P0078,Maternity,D04,2,active
+RX00129,P0078,Maternity,D20,1,active
+RX00130,P0078,Maternity,D14,2,active
+RX00131,P0079,General Medicine,D09,3,active
+RX00132,P0079,General Medicine,D01,3,active
+RX00133,P0079,General Medicine,D26,1,active
+RX00134,P0080,Pediatrics,D25,1,active
+RX00135,P0080,Pediatrics,D24,2,active
+RX00136,P0080,Pediatrics,D16,2,active
+RX00137,P0080,Pediatrics,D29,1,active
+RX00138,P0080,Pediatrics,D30,1,active
+RX00139,P0081,General Medicine,D15,2,completed
+RX00140,P0081,General Medicine,D27,1,completed
+RX00141,P0082,ICU,D03,3,completed
+RX00142,P0083,General Medicine,D14,1,completed
+RX00143,P0085,Oncology,D20,3,active
+RX00144,P0085,Oncology,D06,3,active
+RX00145,P0085,Oncology,D30,2,active
+RX00146,P0086,Emergency,D14,3,active
+RX00147,P0086,Emergency,D20,3,active
+RX00148,P0086,Emergency,D22,2,active
+RX00149,P0086,Emergency,D18,3,active
+RX00150,P0086,Emergency,D29,2,active
+RX00151,P0086,Emergency,D08,1,active
+RX00152,P0087,Emergency,D11,2,active
+RX00153,P0087,Emergency,D19,1,active
+RX00154,P0087,Emergency,D09,1,active
+RX00155,P0088,Cardiology,D20,2,active
+RX00156,P0089,Emergency,D02,3,active
+RX00157,P0089,Emergency,D28,2,active
+RX00158,P0090,Maternity,D23,3,active
+RX00159,P0090,Maternity,D30,1,active
+RX00160,P0091,Pediatrics,D04,1,completed
+RX00161,P0092,Cardiology,D03,2,active
+RX00162,P0092,Cardiology,D14,3,active
+RX00163,P0092,Cardiology,D22,2,active
+RX00164,P0092,Cardiology,D24,3,active
+RX00165,P0092,Cardiology,D02,2,active
+RX00166,P0093,Emergency,D14,2,active
+RX00167,P0093,Emergency,D23,1,active
+RX00168,P0094,Maternity,D11,2,completed
+RX00169,P0096,ICU,D16,2,active
+RX00170,P0096,ICU,D01,2,active
+RX00171,P0096,ICU,D02,2,active
+RX00172,P0096,ICU,D20,2,active
+RX00173,P0099,Cardiology,D30,2,active
+RX00174,P0099,Cardiology,D13,3,active
+RX00175,P0099,Cardiology,D22,3,active
+RX00176,P0100,General Medicine,D14,2,active
+RX00177,P0100,General Medicine,D02,1,active
+RX00178,P0100,General Medicine,D11,2,active
+RX00179,P0100,General Medicine,D26,2,active
+RX00180,P0100,General Medicine,D09,3,active
+RX00181,P0101,Pediatrics,D16,3,completed
+RX00182,P0102,Cardiology,D18,1,completed
+RX00183,P0103,Oncology,D26,2,active
+RX00184,P0103,Oncology,D10,1,active
+RX00185,P0103,Oncology,D25,3,active
+RX00186,P0103,Oncology,D11,2,active
+RX00187,P0103,Oncology,D08,2,active
+RX00188,P0104,Maternity,D09,3,active
+RX00189,P0104,Maternity,D26,2,active
+RX00190,P0104,Maternity,D13,2,active
+RX00191,P0105,Cardiology,D11,1,active
+RX00192,P0105,Cardiology,D23,3,active
+RX00193,P0105,Cardiology,D10,2,active
+RX00194,P0105,Cardiology,D02,2,active
+RX00195,P0109,Orthopedics,D06,2,completed
+RX00196,P0109,Orthopedics,D28,1,completed
+RX00197,P0110,Orthopedics,D05,2,active
+RX00198,P0110,Orthopedics,D10,3,active
+RX00199,P0111,Pediatrics,D29,3,active
+RX00200,P0111,Pediatrics,D16,2,active
+RX00201,P0111,Pediatrics,D23,3,active
+RX00202,P0111,Pediatrics,D22,2,active
+RX00203,P0112,ICU,D20,1,active
+RX00204,P0112,ICU,D03,1,active
+RX00205,P0112,ICU,D13,1,active
+RX00206,P0114,General Medicine,D23,1,completed
+RX00207,P0115,Emergency,D12,2,active
+RX00208,P0116,Oncology,D26,1,active
+RX00209,P0116,Oncology,D17,1,active
+RX00210,P0116,Oncology,D21,3,active
+RX00211,P0116,Oncology,D13,3,active
+RX00212,P0116,Oncology,D02,3,active
+RX00213,P0116,Oncology,D01,3,active
+RX00214,P0117,Maternity,D05,2,active
+RX00215,P0117,Maternity,D07,3,active
+RX00216,P0117,Maternity,D28,1,active
+RX00217,P0117,Maternity,D03,2,active
+RX00218,P0117,Maternity,D06,3,active
+RX00219,P0117,Maternity,D19,2,active
+RX00220,P0118,Cardiology,D26,3,active
+RX00221,P0118,Cardiology,D09,1,active
+RX00222,P0118,Cardiology,D28,2,active
+RX00223,P0118,Cardiology,D06,1,active
+RX00224,P0119,General Medicine,D02,2,active
+RX00225,P0119,General Medicine,D07,2,active
+RX00226,P0120,Maternity,D11,3,active
+RX00227,P0120,Maternity,D08,1,active
+RX00228,P0120,Maternity,D14,3,active
+RX00229,P0120,Maternity,D12,2,active
+RX00230,P0120,Maternity,D23,2,active
+RX00231,P0121,Oncology,D09,2,completed
+RX00232,P0122,Emergency,D05,2,active
+RX00233,P0122,Emergency,D04,2,active
+RX00234,P0122,Emergency,D22,2,active
+RX00235,P0123,Maternity,D26,1,active
+RX00236,P0123,Maternity,D25,1,active
+RX00237,P0123,Maternity,D09,3,active
+RX00238,P0124,General Medicine,D10,2,active
+RX00239,P0124,General Medicine,D21,3,active
+RX00240,P0124,General Medicine,D12,2,active
+RX00241,P0125,Oncology,D28,1,active
+RX00242,P0125,Oncology,D07,1,active
+RX00243,P0129,Emergency,D10,3,active
+RX00244,P0129,Emergency,D25,1,active
+RX00245,P0129,Emergency,D18,3,active
+RX00246,P0129,Emergency,D20,3,active
+RX00247,P0129,Emergency,D24,3,active
+RX00248,P0130,Orthopedics,D08,2,active
+RX00249,P0130,Orthopedics,D22,2,active
+RX00250,P0131,General Medicine,D06,2,completed
+RX00251,P0131,General Medicine,D01,3,completed
+RX00252,P0134,Orthopedics,D12,1,active
+RX00253,P0134,Orthopedics,D23,1,active
+RX00254,P0134,Orthopedics,D01,3,active
+RX00255,P0134,Orthopedics,D21,2,active
+RX00256,P0134,Orthopedics,D18,1,active
+RX00257,P0135,Cardiology,D11,2,completed
+RX00258,P0137,General Medicine,D20,2,active
+RX00259,P0137,General Medicine,D26,2,active
+RX00260,P0137,General Medicine,D08,2,active
+RX00261,P0137,General Medicine,D11,2,active
+RX00262,P0139,ICU,D01,1,active
+RX00263,P0139,ICU,D02,1,active
+RX00264,P0139,ICU,D28,3,active
+RX00265,P0140,General Medicine,D16,2,completed
+RX00266,P0140,General Medicine,D17,1,completed
+RX00267,P0141,Cardiology,D12,2,completed
+RX00268,P0141,Cardiology,D06,2,completed
+RX00269,P0142,Cardiology,D30,2,completed
+RX00270,P0143,Oncology,D09,3,completed
+RX00271,P0146,Maternity,D29,2,active
+RX00272,P0146,Maternity,D12,3,active
+RX00273,P0146,Maternity,D23,1,active
+RX00274,P0146,Maternity,D03,1,active
+RX00275,P0146,Maternity,D16,2,active
+RX00276,P0146,Maternity,D20,2,active
+RX00277,P0147,Cardiology,D05,3,active
+RX00278,P0148,General Medicine,D28,3,completed
+RX00279,P0149,Cardiology,D19,2,completed
+RX00280,P0149,Cardiology,D17,1,completed
+RX00281,P0150,General Medicine,D11,2,active
+RX00282,P0150,General Medicine,D16,3,active
+RX00283,P0150,General Medicine,D19,1,active
+RX00284,P0151,Emergency,D27,2,active
+RX00285,P0151,Emergency,D15,2,active
+RX00286,P0151,Emergency,D22,3,active
+RX00287,P0152,Oncology,D02,1,active
+RX00288,P0152,Oncology,D26,3,active
+RX00289,P0153,General Medicine,D06,2,completed
+RX00290,P0155,General Medicine,D27,2,active
+RX00291,P0155,General Medicine,D18,3,active
+RX00292,P0157,General Medicine,D08,1,active
+RX00293,P0157,General Medicine,D30,3,active
+RX00294,P0157,General Medicine,D19,1,active
+RX00295,P0157,General Medicine,D26,3,active
+RX00296,P0157,General Medicine,D04,2,active
+RX00297,P0157,General Medicine,D05,2,active
+RX00298,P0159,General Medicine,D28,2,active
+RX00299,P0159,General Medicine,D17,2,active
+RX00300,P0159,General Medicine,D02,2,active
+RX00301,P0159,General Medicine,D23,1,active
+RX00302,P0159,General Medicine,D19,1,active
+RX00303,P0159,General Medicine,D18,1,active
+RX00304,P0163,Oncology,D29,1,active
+RX00305,P0163,Oncology,D01,1,active
+RX00306,P0164,General Medicine,D15,3,completed
+RX00307,P0164,General Medicine,D14,1,completed
+RX00308,P0167,General Medicine,D27,3,active
+RX00309,P0167,General Medicine,D21,3,active
+RX00310,P0167,General Medicine,D20,1,active
+RX00311,P0167,General Medicine,D22,1,active
+RX00312,P0167,General Medicine,D18,1,active
+RX00313,P0167,General Medicine,D30,2,active
+RX00314,P0169,Emergency,D13,2,active
+RX00315,P0169,Emergency,D26,1,active
+RX00316,P0169,Emergency,D03,2,active
+RX00317,P0170,Oncology,D30,2,completed
+RX00318,P0171,Pediatrics,D21,1,active
+RX00319,P0171,Pediatrics,D03,3,active
+RX00320,P0172,Cardiology,D14,2,active
+RX00321,P0172,Cardiology,D26,2,active
+RX00322,P0172,Cardiology,D25,2,active
+RX00323,P0173,Oncology,D14,2,active
+RX00324,P0173,Oncology,D28,1,active
+RX00325,P0173,Oncology,D19,1,active
+RX00326,P0177,Pediatrics,D27,3,completed
+RX00327,P0177,Pediatrics,D25,2,completed
+RX00328,P0179,Cardiology,D27,2,completed
+RX00329,P0180,Maternity,D24,3,completed
+RX00330,P0181,ICU,D27,1,active
+RX00331,P0181,ICU,D03,3,active
+RX00332,P0181,ICU,D11,3,active
+RX00333,P0181,ICU,D01,3,active
+RX00334,P0181,ICU,D29,3,active
+RX00335,P0182,Oncology,D03,3,active
+RX00336,P0182,Oncology,D01,2,active
+RX00337,P0182,Oncology,D29,2,active
+RX00338,P0184,Maternity,D23,2,active
+RX00339,P0185,ICU,D01,3,completed
+RX00340,P0186,ICU,D11,3,active
+RX00341,P0186,ICU,D04,1,active
+RX00342,P0186,ICU,D13,1,active
+RX00343,P0186,ICU,D20,2,active
+RX00344,P0186,ICU,D19,2,active
+RX00345,P0186,ICU,D09,3,active
+RX00346,P0187,General Medicine,D18,3,active
+RX00347,P0187,General Medicine,D07,3,active
+RX00348,P0187,General Medicine,D10,2,active
+RX00349,P0187,General Medicine,D05,3,active
+RX00350,P0188,Cardiology,D26,2,completed
+RX00351,P0188,Cardiology,D01,3,completed
+RX00352,P0189,Cardiology,D18,3,active
+RX00353,P0189,Cardiology,D17,1,active
+RX00354,P0189,Cardiology,D21,2,active
+RX00355,P0189,Cardiology,D19,1,active
+RX00356,P0189,Cardiology,D04,2,active
+RX00357,P0189,Cardiology,D16,3,active
+RX00358,P0191,Emergency,D15,3,active
+RX00359,P0191,Emergency,D28,3,active
+RX00360,P0191,Emergency,D03,1,active
+RX00361,P0193,General Medicine,D01,2,active
+RX00362,P0193,General Medicine,D03,3,active
+RX00363,P0194,Cardiology,D15,2,active
+RX00364,P0194,Cardiology,D28,3,active
+RX00365,P0194,Cardiology,D21,1,active
+RX00366,P0195,Pediatrics,D03,1,completed
+RX00367,P0196,Pediatrics,D30,2,completed
+RX00368,P0198,General Medicine,D12,2,completed
+RX00369,P0198,General Medicine,D11,1,completed
+RX00370,P0199,Maternity,D16,2,completed
+RX00371,P0199,Maternity,D15,1,completed
+RX00372,P0201,ICU,D10,1,active
+RX00373,P0201,ICU,D13,1,active
+RX00374,P0201,ICU,D20,2,active
+RX00375,P0201,ICU,D06,2,active
+RX00376,P0201,ICU,D26,1,active
+RX00377,P0202,Oncology,D05,2,completed
+RX00378,P0202,Oncology,D14,2,completed
+RX00379,P0203,Emergency,D05,3,active
+RX00380,P0203,Emergency,D20,2,active
+RX00381,P0205,General Medicine,D02,2,active
+RX00382,P0205,General Medicine,D26,2,active
+RX00383,P0205,General Medicine,D23,2,active
+RX00384,P0205,General Medicine,D29,2,active
+RX00385,P0205,General Medicine,D30,1,active
+RX00386,P0206,Orthopedics,D22,2,completed
+RX00387,P0207,Cardiology,D16,1,completed
+RX00388,P0208,Cardiology,D14,2,completed
+RX00389,P0210,Maternity,D05,2,active
+RX00390,P0210,Maternity,D28,3,active
+RX00391,P0214,Cardiology,D21,3,active
+RX00392,P0215,Emergency,D30,2,active
+RX00393,P0215,Emergency,D23,3,active
+RX00394,P0216,Cardiology,D02,3,completed
+RX00395,P0220,Oncology,D28,3,completed
+RX00396,P0222,Pediatrics,D06,1,active
+RX00397,P0222,Pediatrics,D18,1,active
+RX00398,P0222,Pediatrics,D20,1,active
+RX00399,P0222,Pediatrics,D11,3,active
+RX00400,P0222,Pediatrics,D24,2,active
+RX00401,P0222,Pediatrics,D09,2,active
+RX00402,P0223,Orthopedics,D23,1,active
+RX00403,P0223,Orthopedics,D15,2,active
+RX00404,P0223,Orthopedics,D08,3,active
+RX00405,P0224,Maternity,D13,2,active
+RX00406,P0226,Maternity,D03,1,active
+RX00407,P0226,Maternity,D02,1,active
+RX00408,P0226,Maternity,D26,1,active
+RX00409,P0226,Maternity,D12,2,active
+RX00410,P0226,Maternity,D18,1,active
+RX00411,P0227,Emergency,D28,1,active
+RX00412,P0227,Emergency,D15,1,active
+RX00413,P0228,Cardiology,D06,3,completed
+RX00414,P0231,ICU,D08,3,active
+RX00415,P0231,ICU,D27,1,active
+RX00416,P0231,ICU,D28,2,active
+RX00417,P0235,Emergency,D03,3,completed
+RX00418,P0235,Emergency,D26,2,completed
+RX00419,P0238,Orthopedics,D09,1,completed
+RX00420,P0238,Orthopedics,D29,2,completed
+RX00421,P0239,General Medicine,D23,2,completed
+RX00422,P0240,Cardiology,D26,2,active
+RX00423,P0240,Cardiology,D21,3,active
+RX00424,P0241,Cardiology,D19,3,active
+RX00425,P0241,Cardiology,D18,2,active
+RX00426,P0241,Cardiology,D07,2,active
+RX00427,P0241,Cardiology,D28,2,active
+RX00428,P0242,General Medicine,D16,3,active
+RX00429,P0242,General Medicine,D25,1,active
+RX00430,P0242,General Medicine,D04,2,active
+RX00431,P0243,General Medicine,D07,2,active
+RX00432,P0243,General Medicine,D26,1,active
+RX00433,P0243,General Medicine,D10,1,active
+RX00434,P0243,General Medicine,D18,2,active
+RX00435,P0243,General Medicine,D03,2,active
+RX00436,P0246,ICU,D25,3,active
+RX00437,P0246,ICU,D18,2,active
+RX00438,P0246,ICU,D22,2,active
+RX00439,P0248,General Medicine,D29,2,active
+RX00440,P0248,General Medicine,D10,3,active
+RX00441,P0248,General Medicine,D07,2,active
+RX00442,P0248,General Medicine,D26,2,active
+RX00443,P0248,General Medicine,D24,2,active
+RX00444,P0249,General Medicine,D14,1,active
+RX00445,P0249,General Medicine,D17,3,active
+RX00446,P0250,Cardiology,D18,3,active
+RX00447,P0250,Cardiology,D14,3,active
+RX00448,P0250,Cardiology,D02,2,active
+RX00449,P0252,Orthopedics,D29,2,active
+RX00450,P0252,Orthopedics,D10,2,active
+RX00451,P0252,Orthopedics,D30,2,active
+RX00452,P0253,Maternity,D26,2,completed
+RX00453,P0254,Orthopedics,D30,2,active
+RX00454,P0254,Orthopedics,D26,3,active
+RX00455,P0254,Orthopedics,D21,2,active
+RX00456,P0254,Orthopedics,D28,1,active
+RX00457,P0255,Emergency,D11,3,active
+RX00458,P0255,Emergency,D02,2,active
+RX00459,P0255,Emergency,D15,1,active
+RX00460,P0256,Oncology,D12,2,completed
+RX00461,P0256,Oncology,D15,2,completed
+RX00462,P0257,ICU,D12,3,active
+RX00463,P0258,General Medicine,D07,2,active
+RX00464,P0258,General Medicine,D19,1,active
+RX00465,P0260,General Medicine,D29,2,completed
+RX00466,P0263,Orthopedics,D21,1,active
+RX00467,P0263,Orthopedics,D23,2,active
+RX00468,P0263,Orthopedics,D10,1,active
+RX00469,P0263,Orthopedics,D24,1,active
+RX00470,P0263,Orthopedics,D01,1,active
+RX00471,P0264,Cardiology,D25,3,completed
+RX00472,P0264,Cardiology,D17,1,completed
+RX00473,P0267,General Medicine,D26,3,active
+RX00474,P0267,General Medicine,D10,3,active
+RX00475,P0267,General Medicine,D23,1,active
+RX00476,P0271,General Medicine,D23,2,active
+RX00477,P0271,General Medicine,D20,2,active
+RX00478,P0271,General Medicine,D12,2,active
+RX00479,P0271,General Medicine,D30,1,active
+RX00480,P0275,Emergency,D06,2,active
+RX00481,P0275,Emergency,D15,2,active
+RX00482,P0278,General Medicine,D28,1,active
+RX00483,P0278,General Medicine,D14,1,active
+RX00484,P0279,Pediatrics,D04,2,completed
+RX00485,P0282,General Medicine,D26,2,completed
+RX00486,P0283,Maternity,D21,2,completed
+RX00487,P0283,Maternity,D29,1,completed
+RX00488,P0284,General Medicine,D10,3,active
+RX00489,P0284,General Medicine,D02,2,active
+RX00490,P0284,General Medicine,D27,2,active
+RX00491,P0284,General Medicine,D16,3,active
+RX00492,P0284,General Medicine,D04,1,active
+RX00493,P0285,Cardiology,D23,2,active
+RX00494,P0285,Cardiology,D24,1,active
+RX00495,P0285,Cardiology,D19,2,active
+RX00496,P0289,Oncology,D10,2,active
+RX00497,P0289,Oncology,D22,1,active
+RX00498,P0289,Oncology,D20,2,active
+RX00499,P0289,Oncology,D07,1,active
+RX00500,P0291,General Medicine,D12,2,active
+RX00501,P0291,General Medicine,D05,3,active
+RX00502,P0291,General Medicine,D02,1,active
+RX00503,P0292,Emergency,D03,1,completed
+RX00504,P0293,Cardiology,D21,1,completed
+RX00505,P0295,Orthopedics,D29,2,completed
+RX00506,P0296,Oncology,D12,2,active
+RX00507,P0296,Oncology,D30,2,active
+RX00508,P0296,Oncology,D25,1,active
+RX00509,P0296,Oncology,D28,2,active
+RX00510,P0296,Oncology,D08,3,active
+RX00511,P0296,Oncology,D29,1,active
+RX00512,P0299,Orthopedics,D16,1,completed
+RX00513,P0299,Orthopedics,D19,1,completed
+RX00514,P0300,Oncology,D19,1,completed
+RX00515,P0300,Oncology,D14,1,completed
+RX00516,P0301,Oncology,D23,3,completed
+RX00517,P0301,Oncology,D15,2,completed
+RX00518,P0304,General Medicine,D17,2,completed
+RX00519,P0304,General Medicine,D09,2,completed
+RX00520,P0305,Pediatrics,D19,2,active
+RX00521,P0305,Pediatrics,D28,2,active
+RX00522,P0306,Cardiology,D28,2,completed
+RX00523,P0309,General Medicine,D16,3,completed
+RX00524,P0309,General Medicine,D15,2,completed
+RX00525,P0310,Orthopedics,D11,1,completed
+RX00526,P0311,Oncology,D06,2,active
+RX00527,P0311,Oncology,D21,1,active
+RX00528,P0312,Oncology,D16,2,active
+RX00529,P0313,Cardiology,D11,2,completed
+RX00530,P0313,Cardiology,D09,3,completed
+RX00531,P0314,Orthopedics,D10,3,active
+RX00532,P0314,Orthopedics,D04,2,active
+RX00533,P0315,Emergency,D19,2,active
+RX00534,P0315,Emergency,D02,2,active
+RX00535,P0318,General Medicine,D11,1,completed
+RX00536,P0319,General Medicine,D01,1,active
+RX00537,P0321,Cardiology,D27,2,active
+RX00538,P0321,Cardiology,D22,1,active
+RX00539,P0321,Cardiology,D02,3,active
+RX00540,P0321,Cardiology,D12,2,active
+RX00541,P0325,Oncology,D03,3,active
+RX00542,P0326,ICU,D15,1,active
+RX00543,P0326,ICU,D08,2,active
+RX00544,P0326,ICU,D26,2,active
+RX00545,P0326,ICU,D05,3,active
+RX00546,P0327,Emergency,D25,3,active
+RX00547,P0327,Emergency,D29,2,active
+RX00548,P0327,Emergency,D19,2,active
+RX00549,P0330,Emergency,D10,2,active
+RX00550,P0330,Emergency,D06,2,active
+RX00551,P0330,Emergency,D13,3,active
+RX00552,P0330,Emergency,D02,2,active
+RX00553,P0333,Orthopedics,D12,2,completed
+RX00554,P0333,Orthopedics,D17,1,completed
+RX00555,P0334,General Medicine,D15,3,completed
+RX00556,P0336,ICU,D01,3,active
+RX00557,P0336,ICU,D30,1,active
+RX00558,P0338,ICU,D27,2,completed
+RX00559,P0339,General Medicine,D23,1,active
+RX00560,P0339,General Medicine,D25,2,active
+RX00561,P0341,Oncology,D23,1,completed
+RX00562,P0341,Oncology,D06,2,completed
+RX00563,P0342,Oncology,D12,1,active
+RX00564,P0343,General Medicine,D24,2,completed
+RX00565,P0343,General Medicine,D01,1,completed
+RX00566,P0344,Oncology,D04,2,active
+RX00567,P0344,Oncology,D25,2,active
+RX00568,P0344,Oncology,D17,2,active
+RX00569,P0344,Oncology,D14,1,active
+RX00570,P0345,Cardiology,D19,3,active
+RX00571,P0345,Cardiology,D24,2,active
+RX00572,P0345,Cardiology,D15,1,active
+RX00573,P0346,General Medicine,D18,1,completed
+RX00574,P0346,General Medicine,D17,1,completed
+RX00575,P0347,General Medicine,D30,2,completed
+RX00576,P0348,Pediatrics,D18,2,active
+RX00577,P0348,Pediatrics,D25,1,active
+RX00578,P0348,Pediatrics,D26,3,active
+RX00579,P0348,Pediatrics,D23,2,active
+RX00580,P0348,Pediatrics,D20,3,active
+RX00581,P0350,Oncology,D11,2,completed
+RX00582,P0352,General Medicine,D17,2,active
+RX00583,P0353,Cardiology,D24,3,active
+RX00584,P0353,Cardiology,D25,2,active
+RX00585,P0356,Maternity,D18,2,active
+RX00586,P0356,Maternity,D07,2,active
+RX00587,P0358,Oncology,D22,1,active
+RX00588,P0358,Oncology,D05,2,active
+RX00589,P0360,Cardiology,D09,2,active
+RX00590,P0360,Cardiology,D16,2,active
+RX00591,P0360,Cardiology,D21,1,active
+RX00592,P0361,Maternity,D14,2,active
+RX00593,P0362,Pediatrics,D23,2,active
+RX00594,P0362,Pediatrics,D01,1,active
+RX00595,P0365,Maternity,D02,2,active
+RX00596,P0365,Maternity,D09,2,active
+RX00597,P0367,General Medicine,D23,3,active
+RX00598,P0367,General Medicine,D15,2,active
+RX00599,P0368,General Medicine,D23,1,active
+RX00600,P0368,General Medicine,D29,2,active
+RX00601,P0369,Oncology,D23,2,completed
+RX00602,P0372,Cardiology,D03,3,active
+RX00603,P0372,Cardiology,D14,2,active
+RX00604,P0372,Cardiology,D11,1,active
+RX00605,P0372,Cardiology,D02,1,active
+RX00606,P0372,Cardiology,D29,2,active
+RX00607,P0372,Cardiology,D09,2,active
+RX00608,P0373,Cardiology,D15,1,active
+RX00609,P0373,Cardiology,D12,2,active
+RX00610,P0373,Cardiology,D13,2,active
+RX00611,P0373,Cardiology,D29,1,active
+RX00612,P0373,Cardiology,D19,1,active
+RX00613,P0374,Oncology,D20,3,active
+RX00614,P0374,Oncology,D03,1,active
+RX00615,P0375,Maternity,D10,2,active
+RX00616,P0375,Maternity,D13,2,active
+RX00617,P0375,Maternity,D28,1,active
+RX00618,P0375,Maternity,D20,1,active
+RX00619,P0375,Maternity,D02,2,active
+RX00620,P0377,Pediatrics,D03,3,completed
+RX00621,P0378,Maternity,D06,2,active
+RX00622,P0378,Maternity,D05,1,active
+RX00623,P0378,Maternity,D19,3,active
+RX00624,P0378,Maternity,D03,3,active
+RX00625,P0380,Maternity,D02,3,active
+RX00626,P0380,Maternity,D12,3,active
+RX00627,P0380,Maternity,D13,1,active
+RX00628,P0380,Maternity,D18,3,active
+RX00629,P0380,Maternity,D29,2,active
+RX00630,P0380,Maternity,D14,3,active
+RX00631,P0383,General Medicine,D12,2,completed
+RX00632,P0383,General Medicine,D02,2,completed
+RX00633,P0384,General Medicine,D10,1,completed
+RX00634,P0385,Emergency,D14,2,active
+RX00635,P0385,Emergency,D13,2,active
+RX00636,P0385,Emergency,D07,3,active
+RX00637,P0385,Emergency,D22,2,active
+RX00638,P0385,Emergency,D10,1,active
+RX00639,P0386,General Medicine,D21,3,completed
+RX00640,P0387,Pediatrics,D15,2,active
+RX00641,P0387,Pediatrics,D07,2,active
+RX00642,P0388,General Medicine,D05,1,completed
+RX00643,P0388,General Medicine,D14,1,completed
+RX00644,P0389,Maternity,D05,3,active
+RX00645,P0389,Maternity,D09,2,active
+RX00646,P0389,Maternity,D07,2,active
+RX00647,P0390,ICU,D23,1,active
+RX00648,P0390,ICU,D11,3,active
+RX00649,P0390,ICU,D09,1,active
+RX00650,P0390,ICU,D22,3,active
+RX00651,P0390,ICU,D05,2,active
+RX00652,P0390,ICU,D04,2,active
+RX00653,P0391,Oncology,D30,1,active
+RX00654,P0391,Oncology,D27,3,active
+RX00655,P0391,Oncology,D23,2,active
+RX00656,P0392,Orthopedics,D07,2,active
+RX00657,P0392,Orthopedics,D18,2,active
+RX00658,P0393,Oncology,D24,3,active
+RX00659,P0393,Oncology,D10,2,active
+RX00660,P0394,Cardiology,D22,2,active
+RX00661,P0394,Cardiology,D02,2,active
+RX00662,P0394,Cardiology,D12,2,active
+RX00663,P0395,Orthopedics,D07,1,completed
+RX00664,P0396,Pediatrics,D03,2,active
+RX00665,P0396,Pediatrics,D23,3,active
+RX00666,P0397,General Medicine,D01,2,active
+RX00667,P0397,General Medicine,D12,3,active
+RX00668,P0397,General Medicine,D24,3,active
+RX00669,P0397,General Medicine,D09,2,active
+RX00670,P0398,Pediatrics,D11,2,active
+RX00671,P0398,Pediatrics,D26,2,active
+RX00672,P0398,Pediatrics,D15,2,active
+RX00673,P0398,Pediatrics,D13,2,active
+RX00674,P0398,Pediatrics,D19,2,active
+RX00675,P0399,Emergency,D12,3,completed
+RX00676,P0399,Emergency,D19,2,completed
+RX00677,P0400,General Medicine,D13,3,active
+RX00678,P0400,General Medicine,D30,1,active
+RX00679,P0400,General Medicine,D24,3,active
+RX00680,P0400,General Medicine,D20,2,active
+RX00681,P0401,Orthopedics,D05,1,completed
+RX00682,P0402,Cardiology,D11,2,active
+RX00683,P0402,Cardiology,D10,1,active
+RX00684,P0404,General Medicine,D30,2,completed
+RX00685,P0405,General Medicine,D03,2,active
+RX00686,P0405,General Medicine,D27,2,active
+RX00687,P0405,General Medicine,D11,2,active
+RX00688,P0405,General Medicine,D06,3,active
+RX00689,P0405,General Medicine,D25,3,active
+RX00690,P0405,General Medicine,D13,2,active
+RX00691,P0406,Orthopedics,D06,1,active
+RX00692,P0406,Orthopedics,D04,3,active
+RX00693,P0406,Orthopedics,D28,2,active
+RX00694,P0406,Orthopedics,D30,2,active
+RX00695,P0406,Orthopedics,D08,2,active
+RX00696,P0407,General Medicine,D25,1,active
+RX00697,P0407,General Medicine,D23,2,active
+RX00698,P0407,General Medicine,D19,2,active
+RX00699,P0408,General Medicine,D04,2,completed
+RX00700,P0408,General Medicine,D30,1,completed
+RX00701,P0409,Maternity,D21,2,active
+RX00702,P0409,Maternity,D18,2,active
+RX00703,P0409,Maternity,D19,2,active
+RX00704,P0410,Cardiology,D27,2,completed
+RX00705,P0410,Cardiology,D04,2,completed
+RX00706,P0411,Oncology,D07,1,active
+RX00707,P0411,Oncology,D23,3,active
+RX00708,P0411,Oncology,D26,3,active
+RX00709,P0413,Orthopedics,D08,1,active
+RX00710,P0413,Orthopedics,D04,1,active
+RX00711,P0413,Orthopedics,D30,1,active
+RX00712,P0413,Orthopedics,D22,3,active
+RX00713,P0413,Orthopedics,D29,2,active
+RX00714,P0415,Emergency,D30,1,active
+RX00715,P0415,Emergency,D04,2,active
+RX00716,P0416,General Medicine,D15,2,active
+RX00717,P0416,General Medicine,D03,2,active
+RX00718,P0416,General Medicine,D18,2,active
+RX00719,P0416,General Medicine,D09,2,active
+RX00720,P0416,General Medicine,D11,3,active
+RX00721,P0416,General Medicine,D06,3,active
+RX00722,P0417,General Medicine,D09,3,active
+RX00723,P0417,General Medicine,D28,1,active
+RX00724,P0417,General Medicine,D22,1,active
+RX00725,P0418,General Medicine,D07,2,completed
+RX00726,P0418,General Medicine,D21,1,completed
+RX00727,P0419,Cardiology,D14,3,active
+RX00728,P0419,Cardiology,D26,3,active
+RX00729,P0419,Cardiology,D11,3,active
+RX00730,P0419,Cardiology,D24,2,active
+RX00731,P0419,Cardiology,D05,3,active
+RX00732,P0419,Cardiology,D08,3,active
+RX00733,P0420,General Medicine,D14,1,active
+RX00734,P0420,General Medicine,D07,1,active
+RX00735,P0420,General Medicine,D15,2,active
+RX00736,P0423,Cardiology,D27,2,completed
+RX00737,P0424,Pediatrics,D30,1,completed
+RX00738,P0424,Pediatrics,D18,1,completed
+RX00739,P0425,Maternity,D11,1,active
+RX00740,P0425,Maternity,D21,1,active
+RX00741,P0425,Maternity,D17,1,active
+RX00742,P0427,Emergency,D28,2,completed
+RX00743,P0427,Emergency,D22,2,completed
+RX00744,P0429,Cardiology,D06,2,active
+RX00745,P0429,Cardiology,D11,1,active
+RX00746,P0429,Cardiology,D15,3,active
+RX00747,P0431,ICU,D08,1,active
+RX00748,P0431,ICU,D19,2,active
+RX00749,P0431,ICU,D23,3,active
+RX00750,P0433,ICU,D06,2,active
+RX00751,P0433,ICU,D30,3,active
+RX00752,P0433,ICU,D02,2,active
+RX00753,P0433,ICU,D07,2,active
+RX00754,P0433,ICU,D04,2,active
+RX00755,P0434,General Medicine,D06,1,completed
+RX00756,P0434,General Medicine,D30,2,completed
+RX00757,P0435,Orthopedics,D26,2,completed
+RX00758,P0435,Orthopedics,D08,2,completed
+RX00759,P0436,Orthopedics,D20,2,completed
+RX00760,P0439,General Medicine,D06,3,active
+RX00761,P0439,General Medicine,D05,2,active
+RX00762,P0443,Emergency,D12,3,completed
+RX00763,P0445,Cardiology,D08,3,active
+RX00764,P0445,Cardiology,D05,1,active
+RX00765,P0445,Cardiology,D14,2,active
+RX00766,P0447,General Medicine,D13,1,completed
+RX00767,P0447,General Medicine,D03,3,completed
+RX00768,P0449,Orthopedics,D06,2,active
+RX00769,P0449,Orthopedics,D13,2,active
+RX00770,P0449,Orthopedics,D20,3,active
+RX00771,P0449,Orthopedics,D16,1,active
+RX00772,P0449,Orthopedics,D26,1,active
+RX00773,P0449,Orthopedics,D04,1,active
+RX00774,P0450,Cardiology,D04,2,active
+RX00775,P0450,Cardiology,D05,2,active
+RX00776,P0450,Cardiology,D13,1,active
+RX00777,P0450,Cardiology,D12,3,active
+RX00778,P0450,Cardiology,D21,3,active
+RX00779,P0451,General Medicine,D18,2,completed
+RX00780,P0452,Orthopedics,D16,2,completed
+RX00781,P0452,Orthopedics,D07,3,completed
+RX00782,P0453,Oncology,D05,2,active
+RX00783,P0453,Oncology,D07,2,active
+RX00784,P0453,Oncology,D23,2,active
+RX00785,P0454,Emergency,D01,2,active
+RX00786,P0454,Emergency,D21,2,active
+RX00787,P0454,Emergency,D04,2,active
+RX00788,P0454,Emergency,D25,2,active
+RX00789,P0454,Emergency,D20,2,active
+RX00790,P0454,Emergency,D10,2,active
+RX00791,P0455,General Medicine,D13,1,completed
+RX00792,P0456,Cardiology,D06,2,active
+RX00793,P0456,Cardiology,D27,2,active
+RX00794,P0456,Cardiology,D29,2,active
+RX00795,P0456,Cardiology,D20,1,active
+RX00796,P0457,Pediatrics,D08,3,active
+RX00797,P0457,Pediatrics,D27,2,active
+RX00798,P0457,Pediatrics,D29,1,active
+RX00799,P0457,Pediatrics,D21,1,active
+RX00800,P0458,Maternity,D02,2,active
+RX00801,P0458,Maternity,D09,1,active
+RX00802,P0458,Maternity,D13,2,active
+RX00803,P0458,Maternity,D22,1,active
+RX00804,P0458,Maternity,D26,3,active
+RX00805,P0458,Maternity,D16,2,active
+RX00806,P0460,Orthopedics,D25,1,completed
+RX00807,P0461,Orthopedics,D11,3,active
+RX00808,P0461,Orthopedics,D05,2,active
+RX00809,P0461,Orthopedics,D01,3,active
+RX00810,P0461,Orthopedics,D22,1,active
+RX00811,P0461,Orthopedics,D03,2,active
+RX00812,P0461,Orthopedics,D08,3,active
+RX00813,P0462,General Medicine,D19,3,active
+RX00814,P0462,General Medicine,D27,2,active
+RX00815,P0463,Orthopedics,D03,2,completed
+RX00816,P0463,Orthopedics,D11,3,completed
+RX00817,P0465,Maternity,D11,1,active
+RX00818,P0465,Maternity,D09,2,active
+RX00819,P0465,Maternity,D19,1,active
+RX00820,P0466,General Medicine,D03,3,completed
+RX00821,P0467,Emergency,D03,1,completed
+RX00822,P0468,Oncology,D11,1,active
+RX00823,P0468,Oncology,D14,1,active
+RX00824,P0468,Oncology,D09,3,active
+RX00825,P0470,Orthopedics,D15,2,active
+RX00826,P0470,Orthopedics,D18,2,active
+RX00827,P0470,Orthopedics,D16,1,active
+RX00828,P0471,Pediatrics,D26,3,active
+RX00829,P0471,Pediatrics,D01,2,active
+RX00830,P0471,Pediatrics,D05,1,active
+RX00831,P0471,Pediatrics,D09,1,active
+RX00832,P0471,Pediatrics,D06,3,active
+RX00833,P0473,Orthopedics,D24,1,active
+RX00834,P0473,Orthopedics,D22,2,active
+RX00835,P0474,Cardiology,D03,2,completed
+RX00836,P0476,Orthopedics,D29,3,completed
+RX00837,P0476,Orthopedics,D20,3,completed
+RX00838,P0477,Orthopedics,D19,3,active
+RX00839,P0477,Orthopedics,D21,2,active
+RX00840,P0477,Orthopedics,D15,1,active
+RX00841,P0477,Orthopedics,D13,2,active
+RX00842,P0477,Orthopedics,D02,3,active
+RX00843,P0477,Orthopedics,D30,3,active
+RX00844,P0478,Maternity,D08,2,active
+RX00845,P0478,Maternity,D03,2,active
+RX00846,P0478,Maternity,D26,3,active
+RX00847,P0478,Maternity,D20,3,active
+RX00848,P0478,Maternity,D25,1,active
+RX00849,P0479,Maternity,D11,3,active
+RX00850,P0479,Maternity,D23,3,active
+RX00851,P0479,Maternity,D19,2,active
+RX00852,P0479,Maternity,D17,2,active
+RX00853,P0479,Maternity,D18,2,active
+RX00854,P0480,Maternity,D07,1,active
+RX00855,P0480,Maternity,D04,3,active
+RX00856,P0480,Maternity,D20,2,active
+RX00857,P0481,General Medicine,D07,1,completed
+RX00858,P0482,Emergency,D06,2,completed
+RX00859,P0484,Pediatrics,D02,1,active
+RX00860,P0484,Pediatrics,D06,1,active
+RX00861,P0485,General Medicine,D27,1,completed
+RX00862,P0486,General Medicine,D16,3,completed
+RX00863,P0487,Emergency,D10,3,completed
+RX00864,P0488,Emergency,D16,1,completed
+RX00865,P0492,General Medicine,D18,3,completed
+RX00866,P0492,General Medicine,D15,2,completed
+RX00867,P0493,General Medicine,D18,3,active
+RX00868,P0493,General Medicine,D22,3,active
+RX00869,P0493,General Medicine,D25,3,active
+RX00870,P0494,General Medicine,D19,2,active
+RX00871,P0494,General Medicine,D15,1,active
+RX00872,P0494,General Medicine,D30,3,active
+RX00873,P0496,General Medicine,D29,3,completed
+RX00874,P0496,General Medicine,D12,1,completed
+RX00875,P0497,General Medicine,D28,2,completed
+RX00876,P0500,Emergency,D08,2,active
+RX00877,P0500,Emergency,D12,3,active
+RX00878,P0500,Emergency,D11,2,active
+RX00879,P0500,Emergency,D23,1,active
+RX00880,P0501,Cardiology,D09,3,completed
+RX00881,P0501,Cardiology,D19,2,completed
+RX00882,P0502,Emergency,D15,1,completed
+RX00883,P0502,Emergency,D03,2,completed
+RX00884,P0503,General Medicine,D19,3,active
+RX00885,P0503,General Medicine,D23,2,active
+RX00886,P0504,Orthopedics,D07,2,active
+RX00887,P0504,Orthopedics,D02,3,active
+RX00888,P0504,Orthopedics,D23,1,active
+RX00889,P0505,General Medicine,D12,2,active
+RX00890,P0505,General Medicine,D04,2,active
+RX00891,P0506,General Medicine,D14,1,active
+RX00892,P0506,General Medicine,D22,2,active
+RX00893,P0506,General Medicine,D07,2,active
+RX00894,P0506,General Medicine,D10,2,active
+RX00895,P0506,General Medicine,D08,3,active
+RX00896,P0507,Oncology,D30,2,completed
+RX00897,P0508,Oncology,D22,2,completed
+RX00898,P0508,Oncology,D14,2,completed
+RX00899,P0509,Cardiology,D25,2,completed
+RX00900,P0510,Cardiology,D24,2,completed
+RX00901,P0511,Cardiology,D23,2,completed
+RX00902,P0513,Oncology,D20,2,active
+RX00903,P0513,Oncology,D04,2,active
+RX00904,P0513,Oncology,D13,2,active
+RX00905,P0514,General Medicine,D19,3,completed
+RX00906,P0515,General Medicine,D08,2,active
+RX00907,P0515,General Medicine,D19,3,active
+RX00908,P0515,General Medicine,D29,2,active
+RX00909,P0517,General Medicine,D25,2,active
+RX00910,P0517,General Medicine,D22,2,active
+RX00911,P0517,General Medicine,D27,2,active
+RX00912,P0517,General Medicine,D29,1,active
+RX00913,P0517,General Medicine,D23,2,active
+RX00914,P0517,General Medicine,D18,3,active
+RX00915,P0519,Emergency,D24,2,active
+RX00916,P0519,Emergency,D30,1,active
+RX00917,P0519,Emergency,D07,2,active
+RX00918,P0519,Emergency,D19,2,active
+RX00919,P0519,Emergency,D22,1,active
+RX00920,P0521,Oncology,D05,2,completed
+RX00921,P0521,Oncology,D02,1,completed
+RX00922,P0522,General Medicine,D25,2,active
+RX00923,P0522,General Medicine,D02,2,active
+RX00924,P0522,General Medicine,D16,2,active
+RX00925,P0522,General Medicine,D11,3,active
+RX00926,P0522,General Medicine,D10,2,active
+RX00927,P0523,Orthopedics,D16,2,active
+RX00928,P0523,Orthopedics,D26,2,active
+RX00929,P0523,Orthopedics,D19,1,active
+RX00930,P0527,Emergency,D09,2,active
+RX00931,P0527,Emergency,D19,3,active
+RX00932,P0527,Emergency,D14,1,active
+RX00933,P0528,General Medicine,D24,2,active
+RX00934,P0528,General Medicine,D20,1,active
+RX00935,P0531,Oncology,D04,1,active
+RX00936,P0531,Oncology,D05,2,active
+RX00937,P0531,Oncology,D25,3,active
+RX00938,P0532,Pediatrics,D28,3,completed
+RX00939,P0533,Pediatrics,D17,3,completed
+RX00940,P0534,Pediatrics,D11,2,active
+RX00941,P0534,Pediatrics,D19,3,active
+RX00942,P0536,Emergency,D26,2,completed
+RX00943,P0536,Emergency,D03,1,completed
+RX00944,P0537,Orthopedics,D23,2,completed
+RX00945,P0538,Cardiology,D07,2,completed
+RX00946,P0539,General Medicine,D13,3,completed
+RX00947,P0540,Maternity,D03,2,active
+RX00948,P0540,Maternity,D08,1,active
+RX00949,P0541,Oncology,D10,2,active
+RX00950,P0541,Oncology,D29,2,active
+RX00951,P0542,Cardiology,D06,2,completed
+RX00952,P0542,Cardiology,D30,1,completed
+RX00953,P0543,Pediatrics,D07,3,active
+RX00954,P0543,Pediatrics,D10,2,active
+RX00955,P0545,Maternity,D14,2,completed
+RX00956,P0548,Maternity,D08,3,active
+RX00957,P0548,Maternity,D22,3,active
+RX00958,P0548,Maternity,D15,1,active
+RX00959,P0550,Oncology,D23,2,completed
+RX00960,P0551,Maternity,D13,1,completed
+RX00961,P0553,Cardiology,D21,3,active
+RX00962,P0554,Oncology,D29,1,completed
+RX00963,P0554,Oncology,D10,3,completed
+RX00964,P0555,Cardiology,D07,1,completed
+RX00965,P0556,Cardiology,D07,1,active
+RX00966,P0556,Cardiology,D27,2,active
+RX00967,P0556,Cardiology,D11,2,active
+RX00968,P0557,Maternity,D02,2,completed
+RX00969,P0559,Pediatrics,D14,3,completed
+RX00970,P0560,Orthopedics,D06,3,completed
+RX00971,P0561,Orthopedics,D24,2,active
+RX00972,P0561,Orthopedics,D28,2,active
+RX00973,P0561,Orthopedics,D25,2,active
+RX00974,P0562,Pediatrics,D17,2,active
+RX00975,P0562,Pediatrics,D05,1,active
+RX00976,P0565,Cardiology,D11,1,active
+RX00977,P0565,Cardiology,D13,2,active
+RX00978,P0568,Cardiology,D01,2,active
+RX00979,P0568,Cardiology,D08,2,active
+RX00980,P0569,General Medicine,D15,1,completed
+RX00981,P0569,General Medicine,D03,3,completed
+RX00982,P0570,Emergency,D12,1,completed
+RX00983,P0570,Emergency,D30,3,completed
+RX00984,P0571,Maternity,D05,3,completed
+RX00985,P0571,Maternity,D25,2,completed
+RX00986,P0572,Cardiology,D08,1,completed
+RX00987,P0573,Oncology,D09,2,active
+RX00988,P0573,Oncology,D21,2,active
+RX00989,P0575,Cardiology,D29,2,active
+RX00990,P0577,Orthopedics,D25,1,active
+RX00991,P0577,Orthopedics,D09,2,active
+RX00992,P0577,Orthopedics,D27,2,active
+RX00993,P0577,Orthopedics,D16,2,active
+RX00994,P0577,Orthopedics,D06,1,active
+RX00995,P0577,Orthopedics,D08,2,active
+RX00996,P0578,Cardiology,D10,1,active
+RX00997,P0578,Cardiology,D15,1,active
+RX00998,P0578,Cardiology,D03,3,active
+RX00999,P0578,Cardiology,D26,2,active
+RX01000,P0578,Cardiology,D19,2,active
+RX01001,P0578,Cardiology,D24,2,active
+RX01002,P0579,Emergency,D02,1,active
+RX01003,P0579,Emergency,D29,3,active
+RX01004,P0579,Emergency,D12,3,active
+RX01005,P0580,Emergency,D22,3,completed
+RX01006,P0581,Oncology,D27,3,active
+RX01007,P0582,Orthopedics,D11,2,completed
+RX01008,P0582,Orthopedics,D27,3,completed
+RX01009,P0583,Oncology,D20,2,active
+RX01010,P0584,Oncology,D02,3,completed
+RX01011,P0585,Maternity,D21,2,completed
+RX01012,P0586,Pediatrics,D28,2,active
+RX01013,P0586,Pediatrics,D15,2,active
+RX01014,P0586,Pediatrics,D05,1,active
+RX01015,P0586,Pediatrics,D26,2,active
+RX01016,P0586,Pediatrics,D22,2,active
+RX01017,P0586,Pediatrics,D16,2,active
+RX01018,P0588,Cardiology,D13,2,active
+RX01019,P0588,Cardiology,D25,2,active
+RX01020,P0588,Cardiology,D18,2,active
+RX01021,P0589,General Medicine,D16,2,active
+RX01022,P0589,General Medicine,D08,3,active
+RX01023,P0590,Orthopedics,D26,2,active
+RX01024,P0592,Emergency,D03,1,active
+RX01025,P0592,Emergency,D02,3,active
+RX01026,P0593,Cardiology,D02,3,active
+RX01027,P0593,Cardiology,D08,1,active
+RX01028,P0593,Cardiology,D23,1,active
+RX01029,P0593,Cardiology,D12,3,active
+RX01030,P0593,Cardiology,D28,1,active
+RX01031,P0593,Cardiology,D18,3,active
+RX01032,P0594,General Medicine,D23,1,completed
+RX01033,P0595,General Medicine,D20,2,active
+RX01034,P0595,General Medicine,D05,1,active
+RX01035,P0596,Emergency,D23,2,active
+RX01036,P0596,Emergency,D12,1,active
+RX01037,P0596,Emergency,D06,3,active
+RX01038,P0599,Maternity,D05,3,active
+RX01039,P0599,Maternity,D29,3,active
+RX01040,P0600,Maternity,D08,2,active
+RX01041,P0600,Maternity,D18,2,active
+RX01042,P0600,Maternity,D15,1,active
+RX01043,P0601,General Medicine,D28,2,active
+RX01044,P0601,General Medicine,D10,1,active
+RX01045,P0601,General Medicine,D05,3,active
+RX01046,P0602,Oncology,D13,2,active
+RX01047,P0602,Oncology,D22,2,active
+RX01048,P0603,Orthopedics,D28,2,completed
+RX01049,P0603,Orthopedics,D07,1,completed
+RX01050,P0605,Oncology,D10,1,active
+RX01051,P0605,Oncology,D15,2,active
+RX01052,P0606,General Medicine,D27,2,active
+RX01053,P0606,General Medicine,D17,1,active
+RX01054,P0606,General Medicine,D16,2,active
+RX01055,P0606,General Medicine,D29,3,active
+RX01056,P0606,General Medicine,D20,1,active
+RX01057,P0606,General Medicine,D19,2,active
+RX01058,P0608,ICU,D20,3,completed
+RX01059,P0609,Oncology,D22,2,active
+RX01060,P0609,Oncology,D12,3,active
+RX01061,P0609,Oncology,D03,3,active
+RX01062,P0609,Oncology,D20,2,active
+RX01063,P0609,Oncology,D25,2,active
+RX01064,P0609,Oncology,D11,3,active
+RX01065,P0610,Cardiology,D21,2,completed
+RX01066,P0610,Cardiology,D22,2,completed
+RX01067,P0611,Emergency,D14,2,completed
+RX01068,P0612,Maternity,D06,3,active
+RX01069,P0612,Maternity,D15,3,active
+RX01070,P0612,Maternity,D30,2,active
+RX01071,P0615,General Medicine,D19,2,completed
+RX01072,P0617,General Medicine,D03,3,completed
+RX01073,P0617,General Medicine,D29,2,completed
+RX01074,P0618,Maternity,D03,2,active
+RX01075,P0618,Maternity,D05,2,active
+RX01076,P0618,Maternity,D26,2,active
+RX01077,P0618,Maternity,D20,2,active
+RX01078,P0618,Maternity,D29,1,active
+RX01079,P0618,Maternity,D01,1,active
+RX01080,P0619,Cardiology,D30,3,active
+RX01081,P0619,Cardiology,D28,2,active
+RX01082,P0619,Cardiology,D25,1,active
+RX01083,P0621,Maternity,D11,3,completed
+RX01084,P0623,General Medicine,D08,2,active
+RX01085,P0623,General Medicine,D15,3,active
+RX01086,P0623,General Medicine,D22,2,active
+RX01087,P0623,General Medicine,D24,2,active
+RX01088,P0624,Oncology,D02,3,active
+RX01089,P0624,Oncology,D14,1,active
+RX01090,P0625,General Medicine,D22,2,completed
+RX01091,P0626,Emergency,D01,2,active
+RX01092,P0626,Emergency,D21,2,active
+RX01093,P0626,Emergency,D22,1,active
+RX01094,P0626,Emergency,D18,2,active
+RX01095,P0626,Emergency,D11,1,active
+RX01096,P0626,Emergency,D04,1,active
+RX01097,P0627,Pediatrics,D19,2,completed
+RX01098,P0631,Oncology,D28,1,active
+RX01099,P0631,Oncology,D05,2,active
+RX01100,P0633,Maternity,D24,1,active
+RX01101,P0633,Maternity,D10,2,active
+RX01102,P0633,Maternity,D17,2,active
+RX01103,P0634,Emergency,D18,2,active
+RX01104,P0634,Emergency,D14,1,active
+RX01105,P0634,Emergency,D16,1,active
+RX01106,P0634,Emergency,D13,1,active
+RX01107,P0635,Maternity,D09,1,completed
+RX01108,P0636,Cardiology,D10,1,active
+RX01109,P0636,Cardiology,D25,1,active
+RX01110,P0636,Cardiology,D05,3,active
+RX01111,P0636,Cardiology,D27,2,active
+RX01112,P0637,Cardiology,D15,3,completed
+RX01113,P0637,Cardiology,D21,2,completed
+RX01114,P0638,General Medicine,D17,3,active
+RX01115,P0638,General Medicine,D11,3,active
+RX01116,P0638,General Medicine,D25,2,active
+RX01117,P0639,Emergency,D24,1,completed
+RX01118,P0639,Emergency,D10,3,completed
+RX01119,P0640,Cardiology,D07,2,active
+RX01120,P0640,Cardiology,D10,1,active
+RX01121,P0642,General Medicine,D26,2,active
+RX01122,P0642,General Medicine,D05,2,active
+RX01123,P0642,General Medicine,D06,1,active
+RX01124,P0642,General Medicine,D03,2,active
+RX01125,P0643,Orthopedics,D02,2,active
+RX01126,P0644,General Medicine,D20,2,active
+RX01127,P0644,General Medicine,D09,1,active
+RX01128,P0645,Oncology,D24,3,completed
+RX01129,P0646,Pediatrics,D30,1,active
+RX01130,P0646,Pediatrics,D29,3,active
+RX01131,P0646,Pediatrics,D19,3,active
+RX01132,P0646,Pediatrics,D25,2,active
+RX01133,P0646,Pediatrics,D23,3,active
+RX01134,P0646,Pediatrics,D04,2,active
+RX01135,P0647,Emergency,D04,1,active
+RX01136,P0647,Emergency,D21,1,active
+RX01137,P0647,Emergency,D06,1,active
+RX01138,P0647,Emergency,D17,2,active
+RX01139,P0647,Emergency,D23,3,active
+RX01140,P0647,Emergency,D07,3,active
+RX01141,P0648,Orthopedics,D01,1,active
+RX01142,P0648,Orthopedics,D24,1,active
+RX01143,P0648,Orthopedics,D23,1,active
+RX01144,P0648,Orthopedics,D06,2,active
+RX01145,P0651,Cardiology,D11,1,active
+RX01146,P0651,Cardiology,D07,2,active
+RX01147,P0651,Cardiology,D18,1,active
+RX01148,P0651,Cardiology,D13,2,active
+RX01149,P0651,Cardiology,D29,2,active
+RX01150,P0651,Cardiology,D04,2,active
+RX01151,P0652,Orthopedics,D29,2,active
+RX01152,P0652,Orthopedics,D17,1,active
+RX01153,P0653,Oncology,D18,2,completed
+RX01154,P0654,Emergency,D27,2,completed
+RX01155,P0654,Emergency,D26,1,completed
+RX01156,P0656,Cardiology,D13,3,active
+RX01157,P0656,Cardiology,D18,3,active
+RX01158,P0656,Cardiology,D23,2,active
+RX01159,P0656,Cardiology,D14,2,active
+RX01160,P0656,Cardiology,D06,2,active
+RX01161,P0658,Maternity,D22,2,completed
+RX01162,P0658,Maternity,D26,2,completed
+RX01163,P0659,Emergency,D14,2,active
+RX01164,P0659,Emergency,D29,1,active
+RX01165,P0659,Emergency,D24,3,active
+RX01166,P0659,Emergency,D03,2,active
+RX01167,P0659,Emergency,D17,3,active
+RX01168,P0660,Orthopedics,D04,3,completed
+RX01169,P0660,Orthopedics,D08,2,completed
+RX01170,P0661,General Medicine,D01,1,active
+RX01171,P0669,ICU,D28,3,active
+RX01172,P0669,ICU,D17,1,active
+RX01173,P0669,ICU,D24,3,active
+RX01174,P0669,ICU,D08,2,active
+RX01175,P0669,ICU,D12,1,active
+RX01176,P0669,ICU,D06,3,active
+RX01177,P0670,General Medicine,D16,3,active
+RX01178,P0670,General Medicine,D13,2,active
+RX01179,P0670,General Medicine,D04,2,active
+RX01180,P0670,General Medicine,D21,1,active
+RX01181,P0670,General Medicine,D02,1,active
+RX01182,P0671,ICU,D08,2,active
+RX01183,P0671,ICU,D25,3,active
+RX01184,P0671,ICU,D03,3,active
+RX01185,P0672,General Medicine,D04,1,completed
+RX01186,P0672,General Medicine,D15,2,completed
+RX01187,P0673,General Medicine,D19,2,completed
+RX01188,P0673,General Medicine,D28,2,completed
+RX01189,P0674,Emergency,D22,1,active
+RX01190,P0674,Emergency,D16,2,active
+RX01191,P0674,Emergency,D06,3,active
+RX01192,P0675,General Medicine,D12,3,completed
+RX01193,P0675,General Medicine,D23,3,completed
+RX01194,P0677,Maternity,D19,1,completed
+RX01195,P0678,Oncology,D11,2,active
+RX01196,P0678,Oncology,D15,2,active
+RX01197,P0679,Emergency,D19,2,active
+RX01198,P0679,Emergency,D30,3,active
+RX01199,P0679,Emergency,D06,1,active
+RX01200,P0679,Emergency,D11,3,active
+RX01201,P0679,Emergency,D27,2,active
+RX01202,P0679,Emergency,D08,2,active
+RX01203,P0681,Oncology,D09,3,completed
+RX01204,P0681,Oncology,D21,2,completed
+RX01205,P0682,General Medicine,D14,3,active
+RX01206,P0682,General Medicine,D19,3,active
+RX01207,P0682,General Medicine,D10,3,active
+RX01208,P0682,General Medicine,D03,1,active
+RX01209,P0684,Maternity,D10,3,completed
+RX01210,P0684,Maternity,D22,2,completed
+RX01211,P0685,ICU,D12,2,active
+RX01212,P0685,ICU,D22,1,active
+RX01213,P0685,ICU,D20,2,active
+RX01214,P0685,ICU,D19,2,active
+RX01215,P0685,ICU,D10,1,active
+RX01216,P0685,ICU,D13,3,active
+RX01217,P0686,ICU,D08,2,active
+RX01218,P0686,ICU,D10,2,active
+RX01219,P0686,ICU,D27,3,active
+RX01220,P0686,ICU,D15,1,active
+RX01221,P0686,ICU,D17,3,active
+RX01222,P0687,Oncology,D25,1,active
+RX01223,P0687,Oncology,D19,2,active
+RX01224,P0687,Oncology,D18,2,active
+RX01225,P0688,General Medicine,D01,2,completed
+RX01226,P0689,General Medicine,D26,1,active
+RX01227,P0689,General Medicine,D13,2,active
+RX01228,P0689,General Medicine,D01,3,active
+RX01229,P0689,General Medicine,D11,2,active
+RX01230,P0689,General Medicine,D06,3,active
+RX01231,P0689,General Medicine,D04,1,active
+RX01232,P0690,General Medicine,D13,1,completed
+RX01233,P0690,General Medicine,D10,1,completed
+RX01234,P0691,Oncology,D06,1,active
+RX01235,P0691,Oncology,D09,2,active
+RX01236,P0691,Oncology,D18,1,active
+RX01237,P0691,Oncology,D27,2,active
+RX01238,P0691,Oncology,D29,1,active
+RX01239,P0691,Oncology,D12,2,active
+RX01240,P0692,Maternity,D10,3,active
+RX01241,P0692,Maternity,D22,2,active
+RX01242,P0692,Maternity,D27,1,active
+RX01243,P0692,Maternity,D18,2,active
+RX01244,P0692,Maternity,D08,3,active
+RX01245,P0693,ICU,D01,3,active
+RX01246,P0693,ICU,D05,2,active
+RX01247,P0699,General Medicine,D24,3,active
+RX01248,P0699,General Medicine,D13,1,active
+RX01249,P0699,General Medicine,D25,2,active
+RX01250,P0702,Emergency,D13,2,completed
+RX01251,P0703,ICU,D18,2,active
+RX01252,P0704,Cardiology,D27,2,active
+RX01253,P0704,Cardiology,D15,3,active
+RX01254,P0705,Cardiology,D19,3,completed
+RX01255,P0705,Cardiology,D02,1,completed
+RX01256,P0707,General Medicine,D16,1,active
+RX01257,P0707,General Medicine,D06,1,active
+RX01258,P0707,General Medicine,D14,2,active
+RX01259,P0707,General Medicine,D21,3,active
+RX01260,P0707,General Medicine,D26,2,active
+RX01261,P0707,General Medicine,D02,1,active
+RX01262,P0709,Maternity,D09,2,active
+RX01263,P0709,Maternity,D30,2,active
+RX01264,P0710,Maternity,D05,1,completed
+RX01265,P0711,General Medicine,D16,2,completed
+RX01266,P0711,General Medicine,D09,3,completed
+RX01267,P0712,Pediatrics,D27,2,completed
+RX01268,P0712,Pediatrics,D30,2,completed
+RX01269,P0713,Emergency,D02,3,completed
+RX01270,P0714,Maternity,D26,2,active
+RX01271,P0714,Maternity,D25,1,active
+RX01272,P0715,General Medicine,D30,3,active
+RX01273,P0715,General Medicine,D12,3,active
+RX01274,P0715,General Medicine,D20,2,active
+RX01275,P0716,Emergency,D30,3,completed
+RX01276,P0717,ICU,D06,2,active
+RX01277,P0717,ICU,D28,1,active
+RX01278,P0719,ICU,D08,2,active
+RX01279,P0719,ICU,D07,3,active
+RX01280,P0719,ICU,D30,1,active
+RX01281,P0720,ICU,D16,2,completed
+RX01282,P0721,Cardiology,D29,2,active
+RX01283,P0721,Cardiology,D13,2,active
+RX01284,P0721,Cardiology,D10,2,active
+RX01285,P0721,Cardiology,D18,3,active
+RX01286,P0721,Cardiology,D22,2,active
+RX01287,P0723,General Medicine,D28,2,active
+RX01288,P0725,Pediatrics,D01,3,completed
+RX01289,P0727,Orthopedics,D10,2,active
+RX01290,P0727,Orthopedics,D11,2,active
+RX01291,P0728,Cardiology,D06,1,active
+RX01292,P0731,Maternity,D05,2,completed
+RX01293,P0731,Maternity,D22,1,completed
+RX01294,P0733,Orthopedics,D08,2,completed
+RX01295,P0733,Orthopedics,D30,3,completed
+RX01296,P0734,General Medicine,D06,2,active
+RX01297,P0734,General Medicine,D14,2,active
+RX01298,P0734,General Medicine,D25,2,active
+RX01299,P0734,General Medicine,D09,2,active
+RX01300,P0734,General Medicine,D18,2,active
+RX01301,P0735,Maternity,D06,2,active
+RX01302,P0735,Maternity,D19,2,active
+RX01303,P0736,Cardiology,D05,2,active
+RX01304,P0736,Cardiology,D23,1,active
+RX01305,P0736,Cardiology,D28,3,active
+RX01306,P0737,General Medicine,D17,2,active
+RX01307,P0738,Oncology,D12,1,completed
+RX01308,P0738,Oncology,D20,3,completed
+RX01309,P0739,General Medicine,D02,2,active
+RX01310,P0741,Cardiology,D28,1,active
+RX01311,P0741,Cardiology,D21,2,active
+RX01312,P0741,Cardiology,D02,3,active
+RX01313,P0741,Cardiology,D12,3,active
+RX01314,P0741,Cardiology,D10,2,active
+RX01315,P0741,Cardiology,D20,2,active
+RX01316,P0742,Emergency,D08,2,active
+RX01317,P0742,Emergency,D25,2,active
+RX01318,P0742,Emergency,D12,2,active
+RX01319,P0742,Emergency,D21,3,active
+RX01320,P0742,Emergency,D07,2,active
+RX01321,P0744,Cardiology,D04,2,completed
+RX01322,P0744,Cardiology,D12,3,completed
+RX01323,P0745,Cardiology,D09,2,active
+RX01324,P0745,Cardiology,D10,1,active
+RX01325,P0746,Cardiology,D08,3,completed
+RX01326,P0747,Cardiology,D18,2,active
+RX01327,P0747,Cardiology,D01,3,active
+RX01328,P0747,Cardiology,D08,1,active
+RX01329,P0747,Cardiology,D07,1,active
+RX01330,P0747,Cardiology,D04,2,active
+RX01331,P0747,Cardiology,D17,2,active
+RX01332,P0748,General Medicine,D30,3,active
+RX01333,P0748,General Medicine,D20,2,active
+RX01334,P0748,General Medicine,D06,1,active
+RX01335,P0748,General Medicine,D14,2,active
+RX01336,P0748,General Medicine,D02,2,active
+RX01337,P0748,General Medicine,D17,3,active
+RX01338,P0749,General Medicine,D07,2,completed
+RX01339,P0749,General Medicine,D01,3,completed
+RX01340,P0750,Emergency,D11,1,active
+RX01341,P0750,Emergency,D22,2,active
+RX01342,P0752,Cardiology,D15,2,active
+RX01343,P0753,ICU,D11,2,active
+RX01344,P0753,ICU,D27,2,active
+RX01345,P0753,ICU,D22,3,active
+RX01346,P0753,ICU,D07,1,active
+RX01347,P0756,Oncology,D14,2,active
+RX01348,P0756,Oncology,D22,2,active
+RX01349,P0756,Oncology,D16,2,active
+RX01350,P0757,Emergency,D16,3,active
+RX01351,P0757,Emergency,D03,2,active
+RX01352,P0757,Emergency,D24,3,active
+RX01353,P0757,Emergency,D15,1,active
+RX01354,P0758,Oncology,D08,3,active
+RX01355,P0758,Oncology,D07,2,active
+RX01356,P0758,Oncology,D27,2,active
+RX01357,P0759,Cardiology,D21,3,completed
+RX01358,P0759,Cardiology,D26,2,completed
+RX01359,P0760,Maternity,D02,1,active
+RX01360,P0760,Maternity,D20,1,active
+RX01361,P0760,Maternity,D19,1,active
+RX01362,P0762,Emergency,D20,1,active
+RX01363,P0762,Emergency,D18,2,active
+RX01364,P0762,Emergency,D11,2,active
+RX01365,P0762,Emergency,D16,2,active
+RX01366,P0762,Emergency,D08,1,active
+RX01367,P0762,Emergency,D19,1,active
+RX01368,P0763,Emergency,D22,2,completed
+RX01369,P0763,Emergency,D17,2,completed
+RX01370,P0765,Cardiology,D13,2,active
+RX01371,P0765,Cardiology,D09,3,active
+RX01372,P0765,Cardiology,D24,2,active
+RX01373,P0766,Cardiology,D06,2,completed
+RX01374,P0766,Cardiology,D18,3,completed
+RX01375,P0767,Maternity,D21,2,completed
+RX01376,P0768,General Medicine,D05,2,active
+RX01377,P0768,General Medicine,D17,2,active
+RX01378,P0768,General Medicine,D24,1,active
+RX01379,P0768,General Medicine,D04,3,active
+RX01380,P0768,General Medicine,D19,3,active
+RX01381,P0768,General Medicine,D02,1,active
+RX01382,P0769,Maternity,D10,2,active
+RX01383,P0769,Maternity,D17,3,active
+RX01384,P0770,Orthopedics,D15,1,active
+RX01385,P0771,Orthopedics,D25,2,completed
+RX01386,P0772,General Medicine,D30,1,active
+RX01387,P0772,General Medicine,D11,2,active
+RX01388,P0772,General Medicine,D26,2,active
+RX01389,P0773,Cardiology,D16,2,completed
+RX01390,P0773,Cardiology,D25,3,completed
+RX01391,P0779,General Medicine,D17,3,active
+RX01392,P0779,General Medicine,D11,1,active
+RX01393,P0782,Orthopedics,D27,1,completed
+RX01394,P0782,Orthopedics,D18,2,completed
+RX01395,P0783,General Medicine,D19,1,completed
+RX01396,P0785,Oncology,D27,3,active
+RX01397,P0785,Oncology,D04,3,active
+RX01398,P0787,General Medicine,D11,3,active
+RX01399,P0787,General Medicine,D05,3,active
+RX01400,P0787,General Medicine,D18,2,active
+RX01401,P0789,General Medicine,D03,2,active
+RX01402,P0789,General Medicine,D21,1,active
+RX01403,P0789,General Medicine,D27,3,active
+RX01404,P0791,Cardiology,D07,2,completed
+RX01405,P0792,Pediatrics,D01,1,completed
+RX01406,P0792,Pediatrics,D24,1,completed
+RX01407,P0793,Oncology,D26,1,active
+RX01408,P0793,Oncology,D19,1,active
+RX01409,P0794,Orthopedics,D28,2,active
+RX01410,P0794,Orthopedics,D18,3,active
+RX01411,P0795,Cardiology,D05,2,completed
+RX01412,P0796,General Medicine,D04,3,active
+RX01413,P0796,General Medicine,D08,1,active
+RX01414,P0796,General Medicine,D24,1,active
+RX01415,P0797,Orthopedics,D11,1,active
+RX01416,P0797,Orthopedics,D27,1,active
+RX01417,P0797,Orthopedics,D18,2,active
+RX01418,P0797,Orthopedics,D26,2,active
+RX01419,P0797,Orthopedics,D04,1,active
+RX01420,P0797,Orthopedics,D17,2,active
+RX01421,P0798,ICU,D07,3,completed
+RX01422,P0800,Oncology,D03,3,active
+RX01423,P0800,Oncology,D29,2,active
+RX01424,P0800,Oncology,D11,3,active
+RX01425,P0800,Oncology,D30,3,active
+RX01426,P0801,Cardiology,D30,1,active
+RX01427,P0801,Cardiology,D15,2,active
+RX01428,P0802,Orthopedics,D17,3,active
+RX01429,P0802,Orthopedics,D24,2,active
+RX01430,P0802,Orthopedics,D20,2,active
+RX01431,P0803,ICU,D08,1,completed
+RX01432,P0805,General Medicine,D18,3,active
+RX01433,P0805,General Medicine,D11,1,active
+RX01434,P0805,General Medicine,D28,2,active
+RX01435,P0806,General Medicine,D15,2,completed
+RX01436,P0808,Emergency,D28,3,active
+RX01437,P0808,Emergency,D13,2,active
+RX01438,P0808,Emergency,D27,3,active
+RX01439,P0809,Emergency,D12,1,active
+RX01440,P0809,Emergency,D26,1,active
+RX01441,P0810,Orthopedics,D10,1,active
+RX01442,P0810,Orthopedics,D08,2,active
+RX01443,P0810,Orthopedics,D13,2,active
+RX01444,P0810,Orthopedics,D22,3,active
+RX01445,P0811,Oncology,D06,1,completed
+RX01446,P0811,Oncology,D15,2,completed
+RX01447,P0812,Oncology,D20,1,active
+RX01448,P0812,Oncology,D14,2,active
+RX01449,P0812,Oncology,D25,2,active
+RX01450,P0812,Oncology,D21,2,active
+RX01451,P0812,Oncology,D13,2,active
+RX01452,P0812,Oncology,D29,1,active
+RX01453,P0813,General Medicine,D26,3,active
+RX01454,P0813,General Medicine,D09,1,active
+RX01455,P0813,General Medicine,D03,1,active
+RX01456,P0813,General Medicine,D27,1,active
+RX01457,P0814,General Medicine,D11,2,completed
+RX01458,P0814,General Medicine,D21,2,completed
+RX01459,P0815,Maternity,D28,1,active
+RX01460,P0815,Maternity,D27,2,active
+RX01461,P0815,Maternity,D21,1,active
+RX01462,P0815,Maternity,D10,1,active
+RX01463,P0815,Maternity,D14,2,active
+RX01464,P0815,Maternity,D09,1,active
+RX01465,P0817,ICU,D07,2,completed
+RX01466,P0817,ICU,D01,2,completed
+RX01467,P0818,Oncology,D14,3,completed
+RX01468,P0818,Oncology,D07,2,completed
+RX01469,P0819,Emergency,D28,2,active
+RX01470,P0819,Emergency,D04,3,active
+RX01471,P0819,Emergency,D09,1,active
+RX01472,P0819,Emergency,D21,2,active
+RX01473,P0819,Emergency,D30,2,active
+RX01474,P0819,Emergency,D22,2,active
+RX01475,P0821,General Medicine,D19,1,completed
+RX01476,P0821,General Medicine,D26,3,completed
+RX01477,P0822,General Medicine,D13,1,completed
+RX01478,P0822,General Medicine,D09,2,completed
+RX01479,P0823,General Medicine,D17,2,active
+RX01480,P0823,General Medicine,D18,3,active
+RX01481,P0824,Pediatrics,D28,2,active
+RX01482,P0824,Pediatrics,D11,1,active
+RX01483,P0824,Pediatrics,D25,2,active
+RX01484,P0825,ICU,D18,3,completed
+RX01485,P0826,Maternity,D28,1,active
+RX01486,P0826,Maternity,D16,3,active
+RX01487,P0827,Oncology,D29,3,active
+RX01488,P0827,Oncology,D07,1,active
+RX01489,P0827,Oncology,D01,1,active
+RX01490,P0828,Orthopedics,D27,1,active
+RX01491,P0828,Orthopedics,D09,2,active
+RX01492,P0828,Orthopedics,D25,2,active
+RX01493,P0828,Orthopedics,D24,2,active
+RX01494,P0829,Orthopedics,D25,3,active
+RX01495,P0829,Orthopedics,D17,3,active
+RX01496,P0829,Orthopedics,D03,2,active
+RX01497,P0829,Orthopedics,D29,2,active
+RX01498,P0829,Orthopedics,D16,2,active
+RX01499,P0829,Orthopedics,D07,2,active
+RX01500,P0830,General Medicine,D10,1,active
+RX01501,P0830,General Medicine,D25,2,active
+RX01502,P0830,General Medicine,D16,1,active
+RX01503,P0830,General Medicine,D15,2,active
+RX01504,P0833,Oncology,D12,2,active
+RX01505,P0834,General Medicine,D27,2,active
+RX01506,P0834,General Medicine,D21,3,active
+RX01507,P0834,General Medicine,D28,2,active
+RX01508,P0834,General Medicine,D14,2,active
+RX01509,P0834,General Medicine,D01,2,active
+RX01510,P0834,General Medicine,D06,2,active
+RX01511,P0836,Emergency,D03,2,active
+RX01512,P0836,Emergency,D21,2,active
+RX01513,P0836,Emergency,D28,1,active
+RX01514,P0838,General Medicine,D15,3,completed
+RX01515,P0839,ICU,D01,2,active
+RX01516,P0839,ICU,D09,1,active
+RX01517,P0842,Maternity,D23,2,completed
+RX01518,P0842,Maternity,D19,1,completed
+RX01519,P0845,Pediatrics,D12,1,active
+RX01520,P0845,Pediatrics,D25,1,active
+RX01521,P0845,Pediatrics,D08,3,active
+RX01522,P0846,General Medicine,D04,2,active
+RX01523,P0846,General Medicine,D21,2,active
+RX01524,P0846,General Medicine,D30,2,active
+RX01525,P0847,Cardiology,D01,3,completed
+RX01526,P0847,Cardiology,D19,2,completed
+RX01527,P0848,Maternity,D09,3,completed
+RX01528,P0848,Maternity,D28,2,completed
+RX01529,P0849,Emergency,D06,1,active
+RX01530,P0849,Emergency,D12,3,active
+RX01531,P0850,Orthopedics,D26,2,completed
+RX01532,P0851,Maternity,D10,2,active
+RX01533,P0851,Maternity,D01,2,active
+RX01534,P0852,Cardiology,D14,1,active
+RX01535,P0852,Cardiology,D04,1,active
+RX01536,P0855,General Medicine,D13,1,active
+RX01537,P0855,General Medicine,D17,3,active
+RX01538,P0855,General Medicine,D14,2,active
+RX01539,P0857,Emergency,D01,3,completed
+RX01540,P0857,Emergency,D05,3,completed
+RX01541,P0863,Cardiology,D25,3,active
+RX01542,P0863,Cardiology,D26,3,active
+RX01543,P0863,Cardiology,D08,2,active
+RX01544,P0864,Cardiology,D19,2,active
+RX01545,P0866,Emergency,D18,3,active
+RX01546,P0866,Emergency,D19,3,active
+RX01547,P0866,Emergency,D01,2,active
+RX01548,P0866,Emergency,D11,1,active
+RX01549,P0869,Orthopedics,D08,1,active
+RX01550,P0869,Orthopedics,D05,1,active
+RX01551,P0869,Orthopedics,D11,3,active
+RX01552,P0869,Orthopedics,D26,2,active
+RX01553,P0869,Orthopedics,D19,3,active
+RX01554,P0870,Cardiology,D07,1,active
+RX01555,P0871,Maternity,D06,1,completed
+RX01556,P0871,Maternity,D03,2,completed
+RX01557,P0872,Oncology,D27,3,active
+RX01558,P0872,Oncology,D13,1,active
+RX01559,P0872,Oncology,D19,3,active
+RX01560,P0872,Oncology,D02,3,active
+RX01561,P0872,Oncology,D24,2,active
+RX01562,P0872,Oncology,D17,2,active
+RX01563,P0875,General Medicine,D11,2,completed
+RX01564,P0876,General Medicine,D26,3,completed
+RX01565,P0876,General Medicine,D04,1,completed
+RX01566,P0879,ICU,D27,3,completed
+RX01567,P0879,ICU,D01,2,completed
+RX01568,P0880,Emergency,D08,3,completed
+RX01569,P0884,Pediatrics,D10,2,active
+RX01570,P0884,Pediatrics,D28,2,active
+RX01571,P0884,Pediatrics,D26,2,active
+RX01572,P0885,Cardiology,D03,3,active
+RX01573,P0885,Cardiology,D21,1,active
+RX01574,P0886,Oncology,D11,2,active
+RX01575,P0886,Oncology,D06,2,active
+RX01576,P0888,Pediatrics,D24,1,active
+RX01577,P0888,Pediatrics,D30,2,active
+RX01578,P0889,Emergency,D24,3,completed
+RX01579,P0890,Cardiology,D29,2,active
+RX01580,P0890,Cardiology,D06,2,active
+RX01581,P0890,Cardiology,D13,3,active
+RX01582,P0890,Cardiology,D20,2,active
+RX01583,P0890,Cardiology,D01,2,active
+RX01584,P0891,General Medicine,D08,2,active
+RX01585,P0892,Oncology,D14,3,completed
+RX01586,P0892,Oncology,D03,2,completed
+RX01587,P0893,General Medicine,D01,2,active
+RX01588,P0893,General Medicine,D22,2,active
+RX01589,P0893,General Medicine,D05,1,active
+RX01590,P0893,General Medicine,D09,3,active
+RX01591,P0893,General Medicine,D12,1,active
+RX01592,P0893,General Medicine,D23,2,active
+RX01593,P0896,Emergency,D11,1,active
+RX01594,P0898,Maternity,D18,2,active
+RX01595,P0898,Maternity,D29,3,active
+RX01596,P0898,Maternity,D13,2,active
+RX01597,P0898,Maternity,D25,3,active
+RX01598,P0899,Orthopedics,D26,3,completed
+RX01599,P0899,Orthopedics,D29,2,completed
+RX01600,P0901,Emergency,D13,2,active
+RX01601,P0901,Emergency,D02,2,active
+RX01602,P0901,Emergency,D30,3,active
+RX01603,P0901,Emergency,D01,2,active
+RX01604,P0901,Emergency,D17,1,active
+RX01605,P0903,Cardiology,D27,1,completed
+RX01606,P0903,Cardiology,D22,1,completed
+RX01607,P0905,General Medicine,D10,1,active
+RX01608,P0905,General Medicine,D20,3,active
+RX01609,P0905,General Medicine,D28,2,active
+RX01610,P0905,General Medicine,D19,1,active
+RX01611,P0905,General Medicine,D05,1,active
+RX01612,P0906,General Medicine,D19,2,completed
+RX01613,P0906,General Medicine,D24,3,completed
+RX01614,P0907,Cardiology,D27,2,active
+RX01615,P0907,Cardiology,D07,2,active
+RX01616,P0908,General Medicine,D18,3,active
+RX01617,P0908,General Medicine,D09,2,active
+RX01618,P0908,General Medicine,D17,3,active
+RX01619,P0910,Emergency,D06,2,active
+RX01620,P0910,Emergency,D04,2,active
+RX01621,P0910,Emergency,D08,3,active
+RX01622,P0910,Emergency,D19,2,active
+RX01623,P0910,Emergency,D17,2,active
+RX01624,P0910,Emergency,D14,1,active
+RX01625,P0911,General Medicine,D03,2,active
+RX01626,P0911,General Medicine,D06,3,active
+RX01627,P0912,Emergency,D28,2,active
+RX01628,P0912,Emergency,D01,2,active
+RX01629,P0914,General Medicine,D25,1,active
+RX01630,P0914,General Medicine,D07,1,active
+RX01631,P0917,Cardiology,D08,2,completed
+RX01632,P0917,Cardiology,D26,3,completed
+RX01633,P0918,ICU,D08,1,completed
+RX01634,P0918,ICU,D19,1,completed
+RX01635,P0922,Pediatrics,D04,1,active
+RX01636,P0922,Pediatrics,D13,1,active
+RX01637,P0922,Pediatrics,D26,1,active
+RX01638,P0923,Maternity,D19,2,completed
+RX01639,P0923,Maternity,D25,2,completed
+RX01640,P0925,Emergency,D07,3,completed
+RX01641,P0925,Emergency,D30,3,completed
+RX01642,P0927,ICU,D01,2,active
+RX01643,P0927,ICU,D18,2,active
+RX01644,P0927,ICU,D26,1,active
+RX01645,P0927,ICU,D24,3,active
+RX01646,P0928,Oncology,D09,2,active
+RX01647,P0928,Oncology,D13,2,active
+RX01648,P0928,Oncology,D08,2,active
+RX01649,P0928,Oncology,D02,3,active
+RX01650,P0928,Oncology,D01,1,active
+RX01651,P0930,Cardiology,D15,1,active
+RX01652,P0930,Cardiology,D03,1,active
+RX01653,P0931,Pediatrics,D03,2,active
+RX01654,P0931,Pediatrics,D22,2,active
+RX01655,P0931,Pediatrics,D20,2,active
+RX01656,P0932,Cardiology,D05,1,active
+RX01657,P0932,Cardiology,D25,2,active
+RX01658,P0932,Cardiology,D19,2,active
+RX01659,P0932,Cardiology,D26,1,active
+RX01660,P0932,Cardiology,D10,1,active
+RX01661,P0932,Cardiology,D30,2,active
+RX01662,P0934,Oncology,D25,3,active
+RX01663,P0934,Oncology,D08,3,active
+RX01664,P0934,Oncology,D09,1,active
+RX01665,P0935,General Medicine,D11,2,completed
+RX01666,P0935,General Medicine,D13,2,completed
+RX01667,P0936,Orthopedics,D28,3,completed
+RX01668,P0937,ICU,D15,1,active
+RX01669,P0937,ICU,D05,1,active
+RX01670,P0937,ICU,D23,2,active
+RX01671,P0937,ICU,D02,2,active
+RX01672,P0939,Orthopedics,D23,1,active
+RX01673,P0939,Orthopedics,D25,2,active
+RX01674,P0940,Oncology,D21,3,active
+RX01675,P0940,Oncology,D08,2,active
+RX01676,P0942,Pediatrics,D29,2,active
+RX01677,P0942,Pediatrics,D13,1,active
+RX01678,P0943,Emergency,D17,1,completed
+RX01679,P0944,Pediatrics,D09,2,completed
+RX01680,P0944,Pediatrics,D23,2,completed
+RX01681,P0945,Maternity,D08,2,completed
+RX01682,P0945,Maternity,D26,2,completed
+RX01683,P0946,Maternity,D10,2,active
+RX01684,P0946,Maternity,D06,3,active
+RX01685,P0946,Maternity,D30,1,active
+RX01686,P0946,Maternity,D08,1,active
+RX01687,P0947,General Medicine,D03,2,completed
+RX01688,P0949,Cardiology,D05,1,active
+RX01689,P0949,Cardiology,D18,3,active
+RX01690,P0949,Cardiology,D23,1,active
+RX01691,P0949,Cardiology,D11,2,active
+RX01692,P0949,Cardiology,D04,2,active
+RX01693,P0949,Cardiology,D29,2,active
+RX01694,P0951,Orthopedics,D22,3,completed
+RX01695,P0952,Cardiology,D29,1,active
+RX01696,P0954,Cardiology,D20,2,completed
+RX01697,P0954,Cardiology,D06,1,completed
+RX01698,P0955,Oncology,D14,1,active
+RX01699,P0955,Oncology,D01,2,active
+RX01700,P0955,Oncology,D02,2,active
+RX01701,P0957,General Medicine,D03,2,active
+RX01702,P0957,General Medicine,D01,2,active
+RX01703,P0957,General Medicine,D24,2,active
+RX01704,P0957,General Medicine,D29,3,active
+RX01705,P0957,General Medicine,D30,1,active
+RX01706,P0958,Cardiology,D03,2,active
+RX01707,P0958,Cardiology,D05,2,active
+RX01708,P0958,Cardiology,D01,1,active
+RX01709,P0959,General Medicine,D24,2,active
+RX01710,P0959,General Medicine,D14,2,active
+RX01711,P0959,General Medicine,D25,3,active
+RX01712,P0959,General Medicine,D11,1,active
+RX01713,P0959,General Medicine,D08,2,active
+RX01714,P0960,Orthopedics,D29,3,active
+RX01715,P0960,Orthopedics,D05,3,active
+RX01716,P0962,Orthopedics,D13,1,completed
+RX01717,P0964,Orthopedics,D11,2,active
+RX01718,P0966,Oncology,D16,2,active
+RX01719,P0966,Oncology,D24,2,active
+RX01720,P0966,Oncology,D26,3,active
+RX01721,P0968,Orthopedics,D08,3,active
+RX01722,P0968,Orthopedics,D12,1,active
+RX01723,P0968,Orthopedics,D18,3,active
+RX01724,P0969,General Medicine,D18,2,completed
+RX01725,P0969,General Medicine,D06,2,completed
+RX01726,P0970,ICU,D24,2,active
+RX01727,P0971,Cardiology,D22,3,completed
+RX01728,P0971,Cardiology,D06,3,completed
+RX01729,P0973,Pediatrics,D28,3,completed
+RX01730,P0973,Pediatrics,D14,2,completed
+RX01731,P0974,ICU,D05,2,completed
+RX01732,P0974,ICU,D28,2,completed
+RX01733,P0976,General Medicine,D29,3,completed
+RX01734,P0976,General Medicine,D14,2,completed
+RX01735,P0977,General Medicine,D16,1,active
+RX01736,P0977,General Medicine,D15,2,active
+RX01737,P0977,General Medicine,D27,1,active
+RX01738,P0979,Emergency,D01,1,completed
+RX01739,P0980,General Medicine,D30,2,completed
+RX01740,P0980,General Medicine,D04,3,completed
+RX01741,P0981,General Medicine,D05,2,completed
+RX01742,P0983,Emergency,D28,2,active
+RX01743,P0983,Emergency,D09,2,active
+RX01744,P0983,Emergency,D26,1,active
+RX01745,P0984,Cardiology,D24,3,completed
+RX01746,P0985,Oncology,D18,1,completed
+RX01747,P0985,Oncology,D05,2,completed
+RX01748,P0987,Oncology,D26,3,completed
+RX01749,P0988,Emergency,D20,2,completed
+RX01750,P0989,Maternity,D12,2,active
+RX01751,P0989,Maternity,D09,1,active
+RX01752,P0990,Emergency,D22,2,active
+RX01753,P0990,Emergency,D23,1,active
+RX01754,P0990,Emergency,D09,1,active
+RX01755,P0990,Emergency,D26,1,active
+RX01756,P0991,Oncology,D25,2,active
+RX01757,P0991,Oncology,D07,3,active
+RX01758,P0991,Oncology,D18,2,active
+RX01759,P0991,Oncology,D03,1,active
+RX01760,P0991,Oncology,D17,3,active
+RX01761,P0993,Maternity,D08,2,completed
+RX01762,P0994,Emergency,D17,2,completed
+RX01763,P0995,Orthopedics,D17,2,active
+RX01764,P0996,Emergency,D18,3,completed
+RX01765,P0996,Emergency,D01,3,completed
+RX01766,P0997,Emergency,D28,2,active
+RX01767,P0997,Emergency,D25,1,active
+RX01768,P0997,Emergency,D01,1,active
+RX01769,P1000,Orthopedics,D06,2,active
+RX01770,P1001,Cardiology,D07,2,completed
+RX01771,P1002,General Medicine,D26,2,active
+RX01772,P1003,Orthopedics,D28,1,active
+RX01773,P1003,Orthopedics,D01,3,active
+RX01774,P1005,Oncology,D20,3,completed
+RX01775,P1008,General Medicine,D05,3,completed
+RX01776,P1008,General Medicine,D04,1,completed
+RX01777,P1010,Pediatrics,D06,2,active
+RX01778,P1010,Pediatrics,D02,1,active
+RX01779,P1011,Maternity,D18,1,completed
+RX01780,P1011,Maternity,D27,1,completed
+RX01781,P1013,Emergency,D02,2,active
+RX01782,P1013,Emergency,D01,3,active
+RX01783,P1013,Emergency,D07,1,active
+RX01784,P1016,Maternity,D24,3,active
+RX01785,P1016,Maternity,D04,1,active
+RX01786,P1016,Maternity,D19,1,active
+RX01787,P1016,Maternity,D27,3,active
+RX01788,P1016,Maternity,D15,2,active
+RX01789,P1017,Cardiology,D22,1,completed
+RX01790,P1018,General Medicine,D04,2,completed
+RX01791,P1019,Oncology,D27,1,active
+RX01792,P1019,Oncology,D17,1,active
+RX01793,P1019,Oncology,D11,1,active
+RX01794,P1019,Oncology,D28,2,active
+RX01795,P1019,Oncology,D12,3,active
+RX01796,P1020,Emergency,D08,2,active
+RX01797,P1020,Emergency,D11,1,active
+RX01798,P1020,Emergency,D17,1,active
+RX01799,P1021,Maternity,D30,3,completed
+RX01800,P1021,Maternity,D06,1,completed
+RX01801,P1022,Oncology,D05,2,active
+RX01802,P1022,Oncology,D25,3,active
+RX01803,P1022,Oncology,D15,1,active
+RX01804,P1022,Oncology,D20,3,active
+RX01805,P1022,Oncology,D02,1,active
+RX01806,P1023,General Medicine,D01,1,active
+RX01807,P1023,General Medicine,D18,3,active
+RX01808,P1023,General Medicine,D23,2,active
+RX01809,P1023,General Medicine,D17,2,active
+RX01810,P1025,Pediatrics,D09,3,completed
+RX01811,P1025,Pediatrics,D16,1,completed
+RX01812,P1027,Emergency,D11,3,active
+RX01813,P1027,Emergency,D27,1,active
+RX01814,P1027,Emergency,D08,1,active
+RX01815,P1027,Emergency,D02,2,active
+RX01816,P1027,Emergency,D15,2,active
+RX01817,P1028,Orthopedics,D01,2,active
+RX01818,P1028,Orthopedics,D22,3,active
+RX01819,P1028,Orthopedics,D24,1,active
+RX01820,P1028,Orthopedics,D23,1,active
+RX01821,P1028,Orthopedics,D18,2,active
+RX01822,P1028,Orthopedics,D12,2,active
+RX01823,P1029,Emergency,D07,2,completed
+RX01824,P1030,Pediatrics,D29,2,active
+RX01825,P1030,Pediatrics,D13,2,active
+RX01826,P1031,General Medicine,D13,1,active
+RX01827,P1032,General Medicine,D20,2,active
+RX01828,P1032,General Medicine,D22,3,active
+RX01829,P1032,General Medicine,D25,2,active
+RX01830,P1032,General Medicine,D13,3,active
+RX01831,P1033,Emergency,D01,2,active
+RX01832,P1033,Emergency,D13,1,active
+RX01833,P1033,Emergency,D26,3,active
+RX01834,P1033,Emergency,D15,1,active
+RX01835,P1033,Emergency,D22,2,active
+RX01836,P1034,Cardiology,D23,2,completed
+RX01837,P1035,General Medicine,D11,1,active
+RX01838,P1036,General Medicine,D27,3,active
+RX01839,P1037,Cardiology,D27,2,completed
+RX01840,P1038,Cardiology,D03,1,active
+RX01841,P1038,Cardiology,D01,2,active
+RX01842,P1038,Cardiology,D16,2,active
+RX01843,P1038,Cardiology,D30,2,active
+RX01844,P1040,Cardiology,D29,2,completed
+RX01845,P1041,Orthopedics,D28,2,completed
+RX01846,P1043,Cardiology,D28,2,active
+RX01847,P1043,Cardiology,D08,1,active
+RX01848,P1043,Cardiology,D19,2,active
+RX01849,P1043,Cardiology,D05,1,active
+RX01850,P1043,Cardiology,D10,1,active
+RX01851,P1043,Cardiology,D18,2,active
+RX01852,P1044,Maternity,D24,3,active
+RX01853,P1047,General Medicine,D28,2,completed
+RX01854,P1050,Oncology,D12,1,active
+RX01855,P1051,General Medicine,D16,2,completed
+RX01856,P1051,General Medicine,D24,3,completed
+RX01857,P1052,Orthopedics,D13,2,active
+RX01858,P1052,Orthopedics,D23,2,active
+RX01859,P1052,Orthopedics,D26,2,active
+RX01860,P1053,Orthopedics,D10,1,active
+RX01861,P1053,Orthopedics,D18,1,active
+RX01862,P1055,General Medicine,D01,2,active
+RX01863,P1055,General Medicine,D27,3,active
+RX01864,P1055,General Medicine,D04,3,active
+RX01865,P1056,Emergency,D25,2,completed
+RX01866,P1057,General Medicine,D17,3,completed
+RX01867,P1057,General Medicine,D27,1,completed
+RX01868,P1058,Oncology,D16,2,completed
+RX01869,P1059,General Medicine,D11,1,completed
+RX01870,P1061,Emergency,D25,2,active
+RX01871,P1061,Emergency,D03,2,active
+RX01872,P1061,Emergency,D15,2,active
+RX01873,P1061,Emergency,D16,3,active
+RX01874,P1061,Emergency,D11,1,active
+RX01875,P1061,Emergency,D04,2,active
+RX01876,P1062,General Medicine,D09,1,active
+RX01877,P1062,General Medicine,D05,3,active
+RX01878,P1062,General Medicine,D13,2,active
+RX01879,P1063,Emergency,D24,1,active
+RX01880,P1063,Emergency,D13,2,active
+RX01881,P1064,General Medicine,D26,2,completed
+RX01882,P1065,Pediatrics,D25,2,completed
+RX01883,P1065,Pediatrics,D24,2,completed
+RX01884,P1066,General Medicine,D25,3,completed
+RX01885,P1066,General Medicine,D15,2,completed
+RX01886,P1068,ICU,D03,1,active
+RX01887,P1068,ICU,D15,3,active
+RX01888,P1068,ICU,D04,2,active
+RX01889,P1070,ICU,D15,3,active
+RX01890,P1070,ICU,D04,2,active
+RX01891,P1070,ICU,D12,3,active
+RX01892,P1070,ICU,D13,1,active
+RX01893,P1070,ICU,D26,2,active
+RX01894,P1070,ICU,D09,1,active
+RX01895,P1071,Maternity,D11,2,active
+RX01896,P1071,Maternity,D10,3,active
+RX01897,P1071,Maternity,D08,2,active
+RX01898,P1071,Maternity,D17,1,active
+RX01899,P1071,Maternity,D01,2,active
+RX01900,P1072,Orthopedics,D23,3,completed
+RX01901,P1073,General Medicine,D13,2,active
+RX01902,P1073,General Medicine,D02,2,active
+RX01903,P1074,Pediatrics,D09,3,active
+RX01904,P1074,Pediatrics,D25,2,active
+RX01905,P1074,Pediatrics,D13,3,active
+RX01906,P1076,Oncology,D02,3,completed
+RX01907,P1077,Pediatrics,D14,2,completed
+RX01908,P1077,Pediatrics,D09,1,completed
+RX01909,P1078,General Medicine,D21,2,active
+RX01910,P1078,General Medicine,D29,3,active
+RX01911,P1078,General Medicine,D13,1,active
+RX01912,P1078,General Medicine,D22,2,active
+RX01913,P1078,General Medicine,D07,2,active
+RX01914,P1080,General Medicine,D30,2,active
+RX01915,P1080,General Medicine,D13,2,active
+RX01916,P1080,General Medicine,D16,2,active
+RX01917,P1080,General Medicine,D14,3,active
+RX01918,P1080,General Medicine,D23,3,active
+RX01919,P1080,General Medicine,D05,1,active
+RX01920,P1081,General Medicine,D29,2,active
+RX01921,P1081,General Medicine,D22,3,active
+RX01922,P1081,General Medicine,D23,2,active
+RX01923,P1081,General Medicine,D01,2,active
+RX01924,P1083,Orthopedics,D25,2,completed
+RX01925,P1085,Orthopedics,D01,2,completed
+RX01926,P1088,Oncology,D07,3,completed
+RX01927,P1088,Oncology,D19,1,completed
+RX01928,P1089,Cardiology,D20,3,active
+RX01929,P1089,Cardiology,D28,2,active
+RX01930,P1089,Cardiology,D15,1,active
+RX01931,P1090,Orthopedics,D07,2,active
+RX01932,P1090,Orthopedics,D22,3,active
+RX01933,P1090,Orthopedics,D21,3,active
+RX01934,P1092,Pediatrics,D17,2,active
+RX01935,P1092,Pediatrics,D20,2,active
+RX01936,P1092,Pediatrics,D29,2,active
+RX01937,P1092,Pediatrics,D15,2,active
+RX01938,P1092,Pediatrics,D16,3,active
+RX01939,P1095,Pediatrics,D27,2,active
+RX01940,P1095,Pediatrics,D26,2,active
+RX01941,P1096,Emergency,D16,3,active
+RX01942,P1096,Emergency,D07,2,active
+RX01943,P1097,General Medicine,D24,2,completed
+RX01944,P1097,General Medicine,D07,1,completed
+RX01945,P1098,Orthopedics,D06,2,active
+RX01946,P1098,Orthopedics,D21,3,active
+RX01947,P1101,Cardiology,D27,3,active
+RX01948,P1102,General Medicine,D21,3,active
+RX01949,P1102,General Medicine,D29,1,active
+RX01950,P1102,General Medicine,D16,3,active
+RX01951,P1103,Emergency,D14,2,active
+RX01952,P1105,Cardiology,D06,2,active
+RX01953,P1105,Cardiology,D20,1,active
+RX01954,P1105,Cardiology,D29,2,active
+RX01955,P1106,Cardiology,D27,2,active
+RX01956,P1106,Cardiology,D18,1,active
+RX01957,P1106,Cardiology,D13,2,active
+RX01958,P1107,Emergency,D04,3,active
+RX01959,P1107,Emergency,D27,1,active
+RX01960,P1108,Oncology,D19,2,active
+RX01961,P1108,Oncology,D28,2,active
+RX01962,P1110,Orthopedics,D24,1,active
+RX01963,P1110,Orthopedics,D14,1,active
+RX01964,P1111,General Medicine,D06,3,completed
+RX01965,P1112,Pediatrics,D16,1,completed
+RX01966,P1114,ICU,D18,3,active
+RX01967,P1114,ICU,D01,3,active
+RX01968,P1114,ICU,D28,1,active
+RX01969,P1114,ICU,D03,2,active
+RX01970,P1116,General Medicine,D30,3,completed
+RX01971,P1116,General Medicine,D07,1,completed
+RX01972,P1117,Emergency,D22,1,completed
+RX01973,P1119,General Medicine,D19,2,completed
+RX01974,P1120,Oncology,D06,3,active
+RX01975,P1120,Oncology,D14,2,active
+RX01976,P1121,Emergency,D30,2,active
+RX01977,P1121,Emergency,D09,1,active
+RX01978,P1121,Emergency,D13,3,active
+RX01979,P1122,Cardiology,D19,3,active
+RX01980,P1122,Cardiology,D09,3,active
+RX01981,P1127,Emergency,D25,2,completed
+RX01982,P1127,Emergency,D30,2,completed
+RX01983,P1130,General Medicine,D20,2,active
+RX01984,P1130,General Medicine,D24,1,active
+RX01985,P1130,General Medicine,D27,2,active
+RX01986,P1131,Maternity,D05,2,active
+RX01987,P1131,Maternity,D15,3,active
+RX01988,P1132,Emergency,D18,1,active
+RX01989,P1132,Emergency,D28,2,active
+RX01990,P1133,General Medicine,D27,3,active
+RX01991,P1135,General Medicine,D21,3,active
+RX01992,P1135,General Medicine,D02,1,active
+RX01993,P1135,General Medicine,D10,2,active
+RX01994,P1136,Maternity,D23,3,completed
+RX01995,P1136,Maternity,D14,3,completed
+RX01996,P1137,Oncology,D27,2,completed
+RX01997,P1138,Emergency,D28,2,completed
+RX01998,P1138,Emergency,D06,2,completed
+RX01999,P1139,Pediatrics,D19,2,active
+RX02000,P1139,Pediatrics,D16,2,active
+RX02001,P1141,General Medicine,D24,3,completed
+RX02002,P1141,General Medicine,D01,2,completed
+RX02003,P1143,General Medicine,D24,3,active
+RX02004,P1143,General Medicine,D16,1,active
+RX02005,P1143,General Medicine,D12,2,active
+RX02006,P1143,General Medicine,D25,1,active
+RX02007,P1145,Maternity,D19,2,active
+RX02008,P1147,Orthopedics,D06,1,active
+RX02009,P1147,Orthopedics,D25,2,active
+RX02010,P1148,Orthopedics,D29,2,completed
+RX02011,P1150,Orthopedics,D09,1,active
+RX02012,P1150,Orthopedics,D18,2,active
+RX02013,P1150,Orthopedics,D19,2,active
+RX02014,P1151,Emergency,D12,2,active
+RX02015,P1151,Emergency,D07,2,active
+RX02016,P1152,Emergency,D01,2,active
+RX02017,P1152,Emergency,D06,2,active
+RX02018,P1153,Emergency,D02,2,active
+RX02019,P1154,Orthopedics,D29,2,active
+RX02020,P1154,Orthopedics,D21,2,active
+RX02021,P1154,Orthopedics,D26,1,active
+RX02022,P1157,Oncology,D10,2,completed
+RX02023,P1160,General Medicine,D19,2,active
+RX02024,P1160,General Medicine,D17,2,active
+RX02025,P1160,General Medicine,D27,2,active
+RX02026,P1160,General Medicine,D18,2,active
+RX02027,P1162,Emergency,D10,2,active
+RX02028,P1162,Emergency,D28,3,active
+RX02029,P1164,Oncology,D05,1,completed
+RX02030,P1164,Oncology,D01,2,completed
+RX02031,P1165,Cardiology,D21,2,active
+RX02032,P1165,Cardiology,D08,1,active
+RX02033,P1165,Cardiology,D04,2,active
+RX02034,P1165,Cardiology,D05,1,active
+RX02035,P1165,Cardiology,D26,3,active
+RX02036,P1165,Cardiology,D09,2,active
+RX02037,P1166,Emergency,D11,2,completed
+RX02038,P1166,Emergency,D30,1,completed
+RX02039,P1168,Cardiology,D08,3,active
+RX02040,P1168,Cardiology,D16,2,active
+RX02041,P1169,Cardiology,D16,3,active
+RX02042,P1170,Emergency,D19,2,completed
+RX02043,P1171,General Medicine,D06,1,active
+RX02044,P1171,General Medicine,D03,3,active
+RX02045,P1171,General Medicine,D30,2,active
+RX02046,P1172,Cardiology,D21,2,active
+RX02047,P1172,Cardiology,D03,3,active
+RX02048,P1172,Cardiology,D19,2,active
+RX02049,P1173,General Medicine,D19,2,active
+RX02050,P1174,General Medicine,D13,1,active
+RX02051,P1174,General Medicine,D15,2,active
+RX02052,P1176,Cardiology,D12,3,active
+RX02053,P1176,Cardiology,D08,2,active
+RX02054,P1176,Cardiology,D24,3,active
+RX02055,P1176,Cardiology,D13,2,active
+RX02056,P1176,Cardiology,D05,2,active
+RX02057,P1177,General Medicine,D09,1,completed
+RX02058,P1177,General Medicine,D13,2,completed
+RX02059,P1179,General Medicine,D04,2,active
+RX02060,P1179,General Medicine,D15,1,active
+RX02061,P1179,General Medicine,D26,1,active
+RX02062,P1179,General Medicine,D25,2,active
+RX02063,P1180,Maternity,D29,2,active
+RX02064,P1180,Maternity,D09,2,active
+RX02065,P1180,Maternity,D11,1,active
+RX02066,P1180,Maternity,D05,1,active
+RX02067,P1180,Maternity,D30,2,active
+RX02068,P1180,Maternity,D02,2,active
+RX02069,P1181,Oncology,D12,1,completed
+RX02070,P1182,Oncology,D04,2,completed
+RX02071,P1184,General Medicine,D04,1,active
+RX02072,P1184,General Medicine,D19,2,active
+RX02073,P1185,Maternity,D22,1,active
+RX02074,P1185,Maternity,D27,3,active
+RX02075,P1186,Cardiology,D30,2,active
+RX02076,P1186,Cardiology,D19,3,active
+RX02077,P1186,Cardiology,D15,2,active
+RX02078,P1186,Cardiology,D21,2,active
+RX02079,P1186,Cardiology,D05,2,active
+RX02080,P1187,Cardiology,D05,2,active
+RX02081,P1187,Cardiology,D03,2,active
+RX02082,P1188,Emergency,D23,1,active
+RX02083,P1188,Emergency,D30,2,active
+RX02084,P1188,Emergency,D18,1,active
+RX02085,P1189,Orthopedics,D25,3,active
+RX02086,P1189,Orthopedics,D18,1,active
+RX02087,P1189,Orthopedics,D16,3,active
+RX02088,P1190,Pediatrics,D21,2,active
+RX02089,P1190,Pediatrics,D13,2,active
+RX02090,P1190,Pediatrics,D27,2,active
+RX02091,P1190,Pediatrics,D19,3,active
+RX02092,P1190,Pediatrics,D07,2,active
+RX02093,P1192,General Medicine,D28,2,active
+RX02094,P1192,General Medicine,D20,2,active
+RX02095,P1192,General Medicine,D02,3,active
+RX02096,P1193,General Medicine,D14,2,completed
+RX02097,P1195,Maternity,D21,2,completed
+RX02098,P1196,Maternity,D17,2,active
+RX02099,P1196,Maternity,D07,3,active
+RX02100,P1196,Maternity,D27,3,active
+RX02101,P1196,Maternity,D24,2,active
+RX02102,P1196,Maternity,D18,3,active
+RX02103,P1196,Maternity,D06,2,active
+RX02104,P1198,Pediatrics,D13,3,completed
+RX02105,P1199,Emergency,D22,2,active
+RX02106,P1199,Emergency,D19,2,active
+RX02107,P1200,Emergency,D30,2,completed

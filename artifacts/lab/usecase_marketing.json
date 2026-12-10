@@ -1,0 +1,1403 @@
+{
+  "use_case": "marketing",
+  "generated": "2026-12-10T21:07:28+00:00",
+  "seed": 42,
+  "questions": 22,
+  "gates_run": [
+    "jev",
+    "baseline",
+    "laya"
+  ],
+  "jev_model_loaded": true,
+  "laya_importable": true,
+  "reference": "Engine.reference: the intent's compute() on the role scope, with no controller",
+  "router": {
+    "preset_correct": 22,
+    "preset_total": 22,
+    "variant_correct": 29,
+    "variant_total": 29,
+    "variant_accuracy": 1.0,
+    "misses": []
+  },
+  "gates": {
+    "jev": {
+      "summary": {
+        "questions": 22,
+        "errors": 0,
+        "complete": 22,
+        "decisions_match_reference": 22,
+        "needs_branch": 10,
+        "branch_ok_of_needed": 3,
+        "full_match": 15,
+        "full_match_rate": 0.6818,
+        "mean_steps": 3.318,
+        "mean_decision_ms": 1.7928,
+        "mean_unproductive_steps": 0
+      },
+      "questions": [
+        {
+          "id": "cmo-pause",
+          "role": "cmo",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.782,
+          "coverage": 0.9437,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-realloc",
+          "role": "cmo",
+          "intent": "budget_realloc",
+          "routed_intent": "budget_realloc",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "BRANCH",
+            "RETRIEVE",
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.427,
+          "coverage": 0.97,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-scale",
+          "role": "cmo",
+          "intent": "scale_channel",
+          "routed_intent": "scale_channel",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "BRANCH",
+            "RETRIEVE",
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.746,
+          "coverage": 0.9625,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-churn",
+          "role": "cmo",
+          "intent": "churn_retention",
+          "routed_intent": "churn_retention",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 3,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.355,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-abtest",
+          "role": "cmo",
+          "intent": "ab_test",
+          "routed_intent": "ab_test",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 4,
+          "returned_decisions": 4,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.689,
+          "coverage": 0.9357,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-forecast",
+          "role": "cmo",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 3,
+          "steps": [
+            "RETRIEVE",
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.44,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-owner",
+          "role": "cmo",
+          "intent": "owner_performance",
+          "routed_intent": "owner_performance",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.501,
+          "coverage": 0.925,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-brand",
+          "role": "cmo",
+          "intent": "brand_safety",
+          "routed_intent": "brand_safety",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 4,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.55,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-overspend",
+          "role": "cmo",
+          "intent": "overspend_approval",
+          "routed_intent": "overspend_approval",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.37,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-region",
+          "role": "cmo",
+          "intent": "region_mix",
+          "routed_intent": "region_mix",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 4,
+          "returned_decisions": 4,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.712,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-cac",
+          "role": "cmo",
+          "intent": "cac_outliers",
+          "routed_intent": "cac_outliers",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.853,
+          "coverage": 0.95,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-pause",
+          "role": "channel_manager",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.926,
+          "coverage": 0.9357,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-cac",
+          "role": "channel_manager",
+          "intent": "cac_outliers",
+          "routed_intent": "cac_outliers",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.325,
+          "coverage": 0.97,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-forecast",
+          "role": "channel_manager",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.303,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-abtest",
+          "role": "channel_manager",
+          "intent": "ab_test",
+          "routed_intent": "ab_test",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.378,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-realloc",
+          "role": "analyst",
+          "intent": "budget_realloc",
+          "routed_intent": "budget_realloc",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "BRANCH",
+            "RETRIEVE",
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 3.814,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-churn",
+          "role": "analyst",
+          "intent": "churn_retention",
+          "routed_intent": "churn_retention",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 3,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 2.157,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-forecast",
+          "role": "analyst",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 3,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.467,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-region",
+          "role": "analyst",
+          "intent": "region_mix",
+          "routed_intent": "region_mix",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 4,
+          "returned_decisions": 4,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.417,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-pause",
+          "role": "agency",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 2,
+          "returned_decisions": 2,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.262,
+          "coverage": 0.9357,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-brand",
+          "role": "agency",
+          "intent": "brand_safety",
+          "routed_intent": "brand_safety",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.429,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-overspend",
+          "role": "agency",
+          "intent": "overspend_approval",
+          "routed_intent": "overspend_approval",
+          "complete": true,
+          "decisions_match_reference": true,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": true,
+          "reference_decisions": 1,
+          "returned_decisions": 1,
+          "steps": [
+            "RETRIEVE",
+            "COMPUTE",
+            "STOP"
+          ],
+          "decision_ms": 1.539,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        }
+      ]
+    },
+    "baseline": {
+      "summary": {
+        "questions": 22,
+        "errors": 0,
+        "complete": 0,
+        "decisions_match_reference": 0,
+        "needs_branch": 10,
+        "branch_ok_of_needed": 0,
+        "full_match": 0,
+        "full_match_rate": 0.0,
+        "mean_steps": 2,
+        "mean_decision_ms": 0.0,
+        "mean_unproductive_steps": 0
+      },
+      "questions": [
+        {
+          "id": "cmo-pause",
+          "role": "cmo",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9437,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-realloc",
+          "role": "cmo",
+          "intent": "budget_realloc",
+          "routed_intent": "budget_realloc",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.6467,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-scale",
+          "role": "cmo",
+          "intent": "scale_channel",
+          "routed_intent": "scale_channel",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.6417,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-churn",
+          "role": "cmo",
+          "intent": "churn_retention",
+          "routed_intent": "churn_retention",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-abtest",
+          "role": "cmo",
+          "intent": "ab_test",
+          "routed_intent": "ab_test",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9357,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-forecast",
+          "role": "cmo",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.6667,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-owner",
+          "role": "cmo",
+          "intent": "owner_performance",
+          "routed_intent": "owner_performance",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.925,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-brand",
+          "role": "cmo",
+          "intent": "brand_safety",
+          "routed_intent": "brand_safety",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-overspend",
+          "role": "cmo",
+          "intent": "overspend_approval",
+          "routed_intent": "overspend_approval",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-region",
+          "role": "cmo",
+          "intent": "region_mix",
+          "routed_intent": "region_mix",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-cac",
+          "role": "cmo",
+          "intent": "cac_outliers",
+          "routed_intent": "cac_outliers",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.95,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-pause",
+          "role": "channel_manager",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9357,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-cac",
+          "role": "channel_manager",
+          "intent": "cac_outliers",
+          "routed_intent": "cac_outliers",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.97,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-forecast",
+          "role": "channel_manager",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-abtest",
+          "role": "channel_manager",
+          "intent": "ab_test",
+          "routed_intent": "ab_test",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-realloc",
+          "role": "analyst",
+          "intent": "budget_realloc",
+          "routed_intent": "budget_realloc",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.65,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-churn",
+          "role": "analyst",
+          "intent": "churn_retention",
+          "routed_intent": "churn_retention",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-forecast",
+          "role": "analyst",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 1.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-region",
+          "role": "analyst",
+          "intent": "region_mix",
+          "routed_intent": "region_mix",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-pause",
+          "role": "agency",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9357,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-brand",
+          "role": "agency",
+          "intent": "brand_safety",
+          "routed_intent": "brand_safety",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.9571,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-overspend",
+          "role": "agency",
+          "intent": "overspend_approval",
+          "routed_intent": "overspend_approval",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "RETRIEVE",
+            "STOP"
+          ],
+          "decision_ms": 0.0,
+          "coverage": 0.975,
+          "unproductive_steps": 0
+        }
+      ]
+    },
+    "laya": {
+      "summary": {
+        "questions": 22,
+        "errors": 0,
+        "complete": 0,
+        "decisions_match_reference": 0,
+        "needs_branch": 10,
+        "branch_ok_of_needed": 0,
+        "full_match": 0,
+        "full_match_rate": 0.0,
+        "mean_steps": 1,
+        "mean_decision_ms": 1518.7666,
+        "mean_unproductive_steps": 0
+      },
+      "questions": [
+        {
+          "id": "cmo-pause",
+          "role": "cmo",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 12364.395,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-realloc",
+          "role": "cmo",
+          "intent": "budget_realloc",
+          "routed_intent": "budget_realloc",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1195.8,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-scale",
+          "role": "cmo",
+          "intent": "scale_channel",
+          "routed_intent": "scale_channel",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1135.688,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-churn",
+          "role": "cmo",
+          "intent": "churn_retention",
+          "routed_intent": "churn_retention",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1090.983,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-abtest",
+          "role": "cmo",
+          "intent": "ab_test",
+          "routed_intent": "ab_test",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1007.055,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-forecast",
+          "role": "cmo",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 933.934,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-owner",
+          "role": "cmo",
+          "intent": "owner_performance",
+          "routed_intent": "owner_performance",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 946.426,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-brand",
+          "role": "cmo",
+          "intent": "brand_safety",
+          "routed_intent": "brand_safety",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 945.178,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-overspend",
+          "role": "cmo",
+          "intent": "overspend_approval",
+          "routed_intent": "overspend_approval",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1023.08,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-region",
+          "role": "cmo",
+          "intent": "region_mix",
+          "routed_intent": "region_mix",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1138.683,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cmo-cac",
+          "role": "cmo",
+          "intent": "cac_outliers",
+          "routed_intent": "cac_outliers",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1115.708,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-pause",
+          "role": "channel_manager",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 950.074,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-cac",
+          "role": "channel_manager",
+          "intent": "cac_outliers",
+          "routed_intent": "cac_outliers",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 903.069,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-forecast",
+          "role": "channel_manager",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 920.572,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "cm-abtest",
+          "role": "channel_manager",
+          "intent": "ab_test",
+          "routed_intent": "ab_test",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 922.129,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-realloc",
+          "role": "analyst",
+          "intent": "budget_realloc",
+          "routed_intent": "budget_realloc",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 922.316,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-churn",
+          "role": "analyst",
+          "intent": "churn_retention",
+          "routed_intent": "churn_retention",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 914.948,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-forecast",
+          "role": "analyst",
+          "intent": "spend_forecast",
+          "routed_intent": "spend_forecast",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": true,
+          "branch_ok": false,
+          "full_match": false,
+          "reference_decisions": 3,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1034.692,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "an-region",
+          "role": "analyst",
+          "intent": "region_mix",
+          "routed_intent": "region_mix",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 4,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 958.712,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-pause",
+          "role": "agency",
+          "intent": "pause_campaigns",
+          "routed_intent": "pause_campaigns",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 2,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 972.244,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-brand",
+          "role": "agency",
+          "intent": "brand_safety",
+          "routed_intent": "brand_safety",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 939.573,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        },
+        {
+          "id": "ag-overspend",
+          "role": "agency",
+          "intent": "overspend_approval",
+          "routed_intent": "overspend_approval",
+          "complete": false,
+          "decisions_match_reference": false,
+          "needs_branch": false,
+          "branch_ok": true,
+          "full_match": false,
+          "reference_decisions": 1,
+          "returned_decisions": 0,
+          "steps": [
+            "STOP"
+          ],
+          "decision_ms": 1077.606,
+          "coverage": 0.0,
+          "unproductive_steps": 0
+        }
+      ]
+    }
+  },
+  "note": "Decisions are deterministic computations over synthetic data; the gate only decides whether the analysis runs (and whether groups are compared). decisions_match_reference means the gate reached COMPUTE and returned exactly the reference decisions."
+}

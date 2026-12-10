@@ -1,0 +1,4 @@
+# Generated datasets are compared byte for byte against their seeded generators,
+# so they must check out with LF on every platform (core.autocrlf would add CR).
+data/**/*.csv text eol=lf
+data/**/*.txt text eol=lf

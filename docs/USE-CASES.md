@@ -185,3 +185,158 @@ Question routing over 41 phrasings (presets plus paraphrases): keywords **98%**,
 Create `usecases/<name>.py` that builds a `UseCase` (see `usecases/base.py`) and calls `register()`; add the name to the list in
 `usecases/__init__.py`. Return `meta`, `groups`, `sample_users` and `chart` from the overview function and the generic API and UI pick it up.
 Tests live in `tests/usecases/` (data tables in `cases.py`, fixtures in `conftest.py`, one module per concern).
+
+
+---
+
+# Marketing use case
+
+Module `src/jev_cot/lab/usecases/marketing.py` (use case id `marketing`), data in `data/marketing/`, eval in `artifacts/lab/usecase_marketing.json`. All data is synthetic (seed 42, `random.Random(42)`). Money is in synthetic dollars. Active campaigns are those of months 10 to 12.
+
+## M1. Data schema
+
+| Table | Rows | Key columns |
+|---|---|---|
+| `campaigns` | 500 | campaign_id, channel (8), month 1-12, region (4), product_line (4), owner, agency (AG01-AG05 or none), status, budget, spend, impressions, clicks, conversions, revenue, cac, roas, brand_safety |
+| `cohorts` | 72 | cohort_id, segment (6), month, channel, customers, churned_90d, churn_rate, avg_ltv |
+| `ab_tests` | 14 | test_id, name, channel, control_n, control_conv, variant_n, variant_conv |
+| `plan` | 104 | channel, month 1-13 (13 = next month), planned_budget, actual_spend |
+| `owners` | 16 | owner_id, name, channel, skill (hidden driver of owner ROAS) |
+| `agencies` | 5 | agency_id, name |
+| `policies.txt` | 6 documents | budget reallocation, minimum ROAS, brand safety, test-and-learn, approval limits, retention |
+
+## M2. Roles and access matrix
+
+| Role | Scope parameter | Campaigns | Cohorts and segments | A/B tests, budget plan | Owner names and performance |
+|---|---|---|---|---|---|
+| `cmo` | optional channel | all | yes | yes | yes |
+| `channel_manager` | `dept` = channel | own channel only | no | own channel | own channel |
+| `analyst` | optional channel | aggregates only (owner and agency columns removed; no campaign passages) | yes | yes | no |
+| `agency` | `user_id` = AG01..AG05 | only campaigns assigned to the agency | no | no | no |
+
+Access is enforced twice: `scope()` filters the data and `visible()` filters passages before BM25 indexing. Policies are public. Unknown roles see nothing else (default deny).
+
+## M3. Intents
+
+| Intent | Computes | Roles |
+|---|---|---|
+| `pause_campaigns` | Active campaigns with spend of 2,000 or more and ROAS below 1.5 (Critical below 1.0) | cmo, channel_manager, agency |
+| `brand_safety` | Active campaigns with score below 70; escalation when 3 or more in a channel | cmo, channel_manager, agency |
+| `budget_realloc` | Channels below ROAS 1.5 give 15% of monthly budget to channels of ROAS 3.0 or more; approver by size | cmo, analyst |
+| `scale_channel` | Channels with ROAS 3.0 or more, CAC at or below the median, spend within budget: +20% | cmo, analyst |
+| `churn_retention` | Segments with 90-day churn of 25% or more; still-active customers in cohorts above 25% | cmo, analyst |
+| `ab_test` | Pooled two-proportion z-test (SciPy-free): roll out, keep control, extend (under 1,000 per arm) or close | cmo, analyst, channel_manager |
+| `spend_forecast` | Six-month least-squares trend for next month vs plan; flags channels more than 10% over | cmo, analyst, channel_manager |
+| `owner_performance` | Owners below ROAS 1.5 (coach) and at 3.0 or more (share playbook) | cmo |
+| `cac_outliers` | Active campaigns with CAC above twice the channel median | cmo, channel_manager, agency |
+| `overspend_approval` | Active campaigns more than 10% over budget; CMO if overage above 10,000 dollars | cmo, channel_manager, agency |
+| `region_mix` | Region and product-line combinations with blended ROAS below 2.0 | cmo, analyst |
+
+## M4. Preset questions (22)
+
+| Role | Questions |
+|---|---|
+| cmo (11) | pause below minimum ROAS; move budget from underperforming channels; channel to scale; segments churning; A/B significance; spend overrun forecast; owners needing coaching; brand-safety violations; overspend approvals; weakest region and product line; CAC outliers |
+| channel_manager (4) | pause (search); CAC outliers (social); overrun forecast (video); A/B significance (email) |
+| analyst (4) | reallocate budget; churn and retention; overrun forecast; weakest region and product |
+| agency (3) | pause assigned campaigns; brand-safety; overspend approvals |
+
+## M5. Measured results
+
+Source: `scripts/eval_usecases_more.py` (run once; numbers from `artifacts/lab/usecase_marketing.json`). The reference is `Engine.reference`.
+
+| Gate | Questions | Reached COMPUTE | Decisions equal reference | BRANCH done (of 10 needing it) | Full match | Mean steps | Mean decision ms |
+|---|---|---|---|---|---|---|---|
+| JEV | 22 | 22 | 22 | 3 | 15 (68.2%) | 3.32 | 1.79 |
+| Baseline | 22 | 0 | 0 | 0 | 0 | 2.00 | 0.00 |
+| Laya | 22 | 0 | 0 | 0 | 0 | 1.00 | 1518.8 |
+
+Rule router: 22 of 22 preset questions and 29 of 29 paraphrases routed to the reference intent.
+
+## M6. Limitations
+
+| Limit | Detail |
+|---|---|
+| Synthetic | ROAS, churn and tests are generated from simple distributions; results show the mechanism, not market truth |
+| Decisions are rules | Thresholds come from the policy documents; JEV only decides when to run the analysis and when to compare groups |
+| JEV rarely branches | It compared groups in 3 of 10 questions that need it, so those answers are incomplete against the reference |
+| Keyword router | Phrases outside the keyword lists are unroutable (the paraphrases tested are the ones written with the lists) |
+| Roles simulated | The caller picks the role; there is no authentication |
+
+---
+
+# Healthcare use case
+
+Module `src/jev_cot/lab/usecases/healthcare.py` (use case id `healthcare`), data in `data/healthcare/`, eval in `artifacts/lab/usecase_healthcare.json`.
+
+> **Every output of this use case is operational decision support on synthetic data. It is not medical advice, not a diagnosis and not a substitute for clinical judgement.** The note is attached to every decision (`detail`), every headline and every stats block, and is a policy document in the corpus. No real person is described; names are fake ("Sample Patient 0042", "Dr. Sample CL07", "Samplecillin 250mg").
+
+## H1. Data schema
+
+| Table | Rows | Key columns |
+|---|---|---|
+| `patients` | 1,200 | patient_id, age_band, ward (8), diagnosis_group (22), status (inpatient or discharged), length_of_stay, discharge_days_ago, readmitted_30d, risk_score, pending_labs, oldest_pending_lab_hours, insurance, clinician_id, triage_level, wait_minutes, follow_up_call_done, clinical_note |
+| `clinicians` | 40 | clinician_id, dept (ward), weekly_hours, shifts_per_week, patients_assigned |
+| `beds` | 8 | ward, beds (286 in total) |
+| `inventory` | 30 | drug_id, name, drug_class, primary_ward, stock, reorder_level, daily_usage, lead_time_days, unit_cost, expiry_days |
+| `prescriptions` | 2,107 | rx_id, patient_id, ward, drug_id, daily_doses, status |
+| `appointments` | 2,628 | appointment_id, patient_id, clinic, week (13 = upcoming), lead_days, reminder_sent, status |
+| `policies.txt` | 8 documents | triage levels, readmission follow-up, bed occupancy, stock reorder, workload limits, no-show targets, length of stay and labs, use of this output |
+
+## H2. Roles and access matrix
+
+| Role | Scope parameter | Patient records and clinical notes | Clinicians | Appointments | Prescriptions | Pharmacy stock |
+|---|---|---|---|---|---|---|
+| `medical_director` | optional ward | all | all | all | all | all |
+| `ward_nurse` | `dept` = ward | own ward only | own ward | own ward | own ward patients | no |
+| `pharmacist` | none | no (no patients, no notes, no diagnoses) | no | no | all (patient id and drug only) | all |
+| `patient` | `user_id` = P0001..P1200 | own record only | no | own | own | no |
+
+## H3. Intents
+
+| Intent | Computes | Roles |
+|---|---|---|
+| `readmission_followup` | Discharged within 30 days, no call yet: risk 0.6 or more (call in 48 h, visit in 7 d), 0.4 to 0.6 (call in 7 d) | director, nurse |
+| `bed_occupancy` | Wards at 85% (amber), 92% (red), 100% (full capacity) | director, nurse |
+| `drug_reorder` | Stock at or below reorder level; critical if days of cover are under lead time; quantity to lead time plus 14 days | pharmacist, director |
+| `expiry_stock` | Stock with fewer than 30 days to expiry | pharmacist, director |
+| `clinician_overload` | Patients above the ward limit (6 ICU, 7 Oncology, 9 General Medicine, 8 others) or over 52 hours | director, nurse |
+| `noshow_targets` | Clinics above the 12% no-show target, reminders for upcoming visits without one, repeat no-shows | director, nurse |
+| `pending_labs` | Inpatients with labs pending more than 24 hours | director, nurse |
+| `triage_breaches` | Emergency patients who waited beyond the target of their triage level | director, nurse |
+| `los_outliers` | Inpatients beyond 1.5 times the expected stay for the diagnosis group | director, nurse |
+| `insurance_gap` | Uninsured or self-pay patients with risk 0.4 or more | director, nurse |
+| `readmission_rate` | Wards whose 30-day readmission rate exceeds 12% | director, nurse |
+| `polypharmacy` | Patients with 5 or more active prescriptions | pharmacist, director |
+| `my_care` | A patient's own labs, follow-up call, appointments and prescriptions (role default) | patient |
+
+## H4. Preset questions (21)
+
+| Role | Questions |
+|---|---|
+| medical_director (10) | follow-up calls; wards over occupancy; drugs to reorder; clinician overload; no-show targets; readmission rate by ward; triage breaches; long stays; uninsured at risk; overdue labs |
+| ward_nurse (5) | follow-up calls; own ward occupancy; overdue labs; clinician overload; triage breaches (Emergency) |
+| pharmacist (3) | reorder; expiring stock; polypharmacy review |
+| patient (3) | pending labs and appointments; expected follow-up call; appointments and prescriptions |
+
+## H5. Measured results
+
+Source: `scripts/eval_usecases_more.py` (numbers from `artifacts/lab/usecase_healthcare.json`).
+
+| Gate | Questions | Reached COMPUTE | Decisions equal reference | BRANCH done (of 8 needing it) | Full match | Mean steps | Mean decision ms |
+|---|---|---|---|---|---|---|---|
+| JEV | 21 | 21 | 21 | 0 | 13 (61.9%) | 3.10 | 2.62 |
+| Baseline | 21 | 0 | 0 | 0 | 0 | 2.00 | 0.00 |
+| Laya | 21 | 0 | 0 | 0 | 0 | 1.00 | 1166.0 |
+
+Rule router: 21 of 21 preset questions and 26 of 26 paraphrases routed to the reference intent.
+
+## H6. Limitations
+
+| Limit | Detail |
+|---|---|
+| Not medical advice | Operational scheduling, staffing, stock and follow-up support only; no diagnosis or treatment output |
+| Synthetic | Risk scores come from a simple formula with noise; readmission flags are drawn from it, so the numbers are plausible, not clinical |
+| JEV never branched here | 0 of 8 questions that need a ward comparison; those answers lack the comparison table |
+| Pharmacist ward grouping | Drugs are grouped by `primary_ward` for BRANCH, a modelling choice |
+| Roles simulated | The caller picks the role; there is no authentication |
