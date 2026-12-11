@@ -54,8 +54,7 @@ export default function Explain() {
   return (
     <div>
       <PageHeader eyebrow="Glass-box control" title="Every decision JEV makes can be explained.">
-        Gradient-boosted trees admit exact Shapley values (TreeSHAP), so each action can be decomposed into per-feature contributions: no
-        surrogate model, no approximation. That is something an LLM's "I think I should retrieve more" can never offer.
+        Exact Shapley values explain every action. No surrogate model.
       </PageHeader>
 
       <WhatIf />
@@ -96,7 +95,7 @@ function Importance() {
             <XAxis type="number" hide />
             <YAxis type="category" dataKey="f" width={140} tickLine={false} axisLine={false} interval={0} />
             <Tooltip content={<ChartTooltip formatter={(v: number) => v.toFixed(4)} />} />
-            <Bar dataKey="v" name="mean |SHAP|" radius={[0, 6, 6, 0]} barSize={15} fill={cls === 'overall' ? '#34d399' : ACTION_COLORS[cls]} />
+            <Bar dataKey="v" name="mean |SHAP|" radius={[0, 6, 6, 0]} barSize={15} fill={cls === 'overall' ? '#FFFFFF' : ACTION_COLORS[cls]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -282,7 +281,7 @@ function WhatIf() {
                     animate={{ width: `${(Math.abs(e.contribution) / maxAbs) * 50}%` }}
                     className="absolute inset-y-0.5 rounded"
                     style={{
-                      background: e.contribution >= 0 ? '#34d399' : '#fb7185',
+                      background: e.contribution >= 0 ? '#FFFFFF' : '#FF453A',
                       left: e.contribution >= 0 ? '50%' : undefined,
                       right: e.contribution < 0 ? '50%' : undefined,
                     }}

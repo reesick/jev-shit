@@ -1,70 +1,86 @@
 @import 'tailwindcss';
 
+/* Stronger design system: pure black canvas, grouped surfaces #1C1C1E, separators #38383A,
+   white as the only accent. Orange / gold / green / red appear only as semantic state. */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --color-ink-950: #060709;
-  --color-ink-900: #0a0c0f;
-  --color-ink-850: #0e1014;
-  --color-ink-800: #12151a;
-  --color-ink-700: #1a1e25;
-  --color-ink-600: #252a33;
-  --color-jev: #34d399;
-  --color-llm: #f5a524;
-  --color-oracle: #a78bfa;
-  --color-esc: #38bdf8;
+
+  --color-ink-950: #000000;
+  --color-ink-900: #000000;
+  --color-ink-850: #0a0a0b;
+  --color-ink-800: #1c1c1e;
+  --color-ink-700: #2c2c2e;
+  --color-ink-600: #38383a;
+
+  --color-jev: #ffffff;
+  --color-llm: #8e8e93;
+  --color-oracle: #636366;
+  --color-esc: #ff9f0a;
+  --color-gold: #ffd60a;
+
+  /* Legacy hue classes are remapped so every page follows the system:
+     emerald = good (green), rose = bad (red), amber = warning (orange), sky/violet = neutral greys. */
+  --color-emerald-200: #8ee8a6;
+  --color-emerald-300: #30d158;
+  --color-emerald-400: #30d158;
+  --color-rose-200: #ffb3ae;
+  --color-rose-300: #ff6961;
+  --color-rose-400: #ff453a;
+  --color-amber-100: #ffe2b0;
+  --color-amber-200: #ffcf80;
+  --color-amber-300: #ff9f0a;
+  --color-amber-400: #ff9f0a;
+  --color-sky-200: #e5e5ea;
+  --color-sky-300: #d1d1d6;
+  --color-sky-400: #aeaeb2;
+  --color-violet-200: #e5e5ea;
+  --color-violet-300: #c7c7cc;
+  --color-violet-400: #8e8e93;
 }
 
 :root {
   color-scheme: dark;
+  --sep: #38383a;
+  --surface: #1c1c1e;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html,
 body {
-  background: var(--color-ink-950);
-  color: #e6e8eb;
+  background: #000;
+  color: #fff;
+  font-size: 15px;
   font-feature-settings: 'cv11', 'ss01', 'tnum';
   -webkit-font-smoothing: antialiased;
 }
 
-body {
-  background-image:
-    radial-gradient(1200px 600px at 85% -10%, rgba(52, 211, 153, 0.07), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(167, 139, 250, 0.05), transparent 60%);
-  background-attachment: fixed;
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
+@layer components {
+/* Card: grouped surface, no border, 22px radius. Tone borders (warnings, errors) come from utilities. */
 .card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.012));
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 20px 40px -24px rgba(0, 0, 0, 0.6);
+  background: var(--surface);
+  border: 0 solid var(--sep);
+  border-radius: 22px;
+}
+.card[class*='border-'] {
+  border-width: 1px;
 }
 
 .hairline {
-  border-color: rgba(255, 255, 255, 0.07);
+  border-color: var(--sep);
+}
+
+/* Inset grouped list: rows separated by hairlines, no outer borders. */
+.group-list > * + * {
+  border-top: 0.5px solid var(--sep);
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #ecfdf5 0%, #6ee7b7 45%, #34d399 70%, #a7f3d0 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fff;
 }
-
 .glow-jev {
-  box-shadow:
-    0 0 0 1px rgba(52, 211, 153, 0.35),
-    0 0 32px -6px rgba(52, 211, 153, 0.45);
+  box-shadow: 0 0 0 0.5px var(--sep);
+}
 }
 
 ::-webkit-scrollbar {
@@ -72,27 +88,45 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1f242c;
+  background: #2c2c2e;
   border-radius: 8px;
-  border: 2px solid var(--color-ink-950);
+  border: 2px solid #000;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
 input[type='range'] {
-  accent-color: #34d399;
+  accent-color: #fff;
+}
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+select {
+  color-scheme: dark;
 }
 
 .recharts-cartesian-grid line {
-  stroke: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.07);
 }
 .recharts-text {
-  fill: #7d8592;
+  fill: rgba(255, 255, 255, 0.6);
   font-size: 11px;
 }
 .recharts-tooltip-cursor {
-  fill: rgba(255, 255, 255, 0.03);
+  fill: rgba(255, 255, 255, 0.04);
+}
+
+/* Glass control layer: only navigation capsules and the loading chip use blur. */
+.glass {
+  background: rgba(44, 44, 46, 0.55);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.14) inset,
+    0 18px 40px -12px rgba(0, 0, 0, 0.7);
 }
 
 @keyframes pulse-dot {
@@ -116,4 +150,40 @@ input[type='range'] {
 .flow-line {
   stroke-dasharray: 4 8;
   animation: dash 1.2s linear infinite;
+}
+
+/* Top loading bar */
+@keyframes bar-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+.bar-shimmer {
+  animation: bar-shimmer 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot,
+  .flow-line,
+  .bar-shimmer,
+  .animate-spin {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile safety: grid/flex children may shrink, wide tables scroll inside their card. */
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+.card table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }

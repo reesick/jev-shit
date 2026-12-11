@@ -11,7 +11,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 import jev_cot.lab.usecases  # noqa: F401  (registers every use case module)
-from jev_cot.lab import pipeline
+from jev_cot.lab import features, pipeline
 from jev_cot.lab.laya_gate import LayaUnavailable
 from jev_cot.lab.usecases.base import (
     GATES,
@@ -115,9 +115,9 @@ def ask(use_case: str, req: AskRequest) -> dict[str, Any]:
     eng = _engine(use_case)
     kwargs = gate_kwargs(req.gate, req.laya_router)
     if req.gate == "jev" and kwargs.get("jev") is None:
-        raise HTTPException(409, "The JEV model is not trained yet. Run the experiment first.")
+        raise HTTPException(409, features.jev_missing_detail())
     if (req.gate == "laya" or req.laya_router) and kwargs.get("laya") is None:
-        raise HTTPException(503, 'Laya is not installed. Run: uv sync --extra laya  (then restart)')
+        raise HTTPException(503, features.laya_missing_detail())
     t0 = time.perf_counter()
     try:
         out = eng.ask(

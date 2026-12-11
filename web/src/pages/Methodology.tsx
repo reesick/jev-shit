@@ -13,8 +13,7 @@ export default function Methodology() {
   return (
     <div>
       <PageHeader eyebrow="Methodology · reproducibility · limitations" title="How the evidence was produced.">
-        Everything on this dashboard comes from one command and one seed. Here is exactly what was run, what was assumed, and what it does not
-        prove.
+        One command, one seed. What was run, what was assumed, what is not proven.
       </PageHeader>
 
       <div className="grid gap-6 xl:grid-cols-2">

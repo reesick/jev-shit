@@ -27,6 +27,7 @@ Configuration comes from environment variables; see ``jev_cot.lab.ops``.
 from __future__ import annotations
 
 import json
+import math
 import os
 import threading
 import time
@@ -39,9 +40,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
-from jev_cot.lab import llm, pipeline
+from jev_cot.lab import features, llm, pipeline
 from jev_cot.lab.env import FEATURES, Episode
 from jev_cot.lab.jev import LabJEV
 from jev_cot.lab.models import REGISTRY
@@ -85,7 +86,7 @@ def load_artifacts() -> None:
         real = ARTIFACTS / "real_llm.json"
         if real.exists():  # optional: written by `jev-lab-real`
             S.results["real_llm"] = json.loads(real.read_text(encoding="utf-8"))
-    if (ARTIFACTS / "jev_model" / "meta.json").exists():
+    if features.jev_enabled() and (ARTIFACTS / "jev_model" / "meta.json").exists():
         t0 = time.perf_counter()
         S.model = LabJEV.load(ARTIFACTS / "jev_model")
         S.model.decide({f: 0.0 for f in S.model.features})  # warm up: first call is slow
@@ -138,6 +139,7 @@ def health() -> dict[str, Any]:
         "generated_at": S.results["meta"]["generated_at"] if S.results else None,
         "ollama": (oll := ollama_status()),
         "llm": llm.status(oll),
+        "features": features.snapshot(),
         "experiment_running": S.running,
         "version": VERSION,
     }
@@ -184,10 +186,12 @@ def metrics() -> PlainTextResponse:
 
 
 def _need_results() -> dict[str, Any]:
-    if S.results is None or S.model is None:
+    if S.results is None:
         raise HTTPException(
             503, "No experiment results yet. Run: uv run python -m jev_cot.lab.pipeline"
         )
+    if S.model is None:
+        raise HTTPException(503, features.jev_missing_detail())
     return S.results
 
 
@@ -256,8 +260,19 @@ def race(req: RaceRequest) -> dict[str, Any]:
     }
 
 
+MAX_FEATURE_ABS = 1e30  # XGBoost works in float32: larger values become inf and it refuses them
+
+
 class PredictRequest(BaseModel):
     features: dict[str, float]
+
+    @field_validator("features")
+    @classmethod
+    def _finite_and_in_range(cls, v: dict[str, float]) -> dict[str, float]:
+        bad = [k for k, x in v.items() if not math.isfinite(x) or abs(x) > MAX_FEATURE_ABS]
+        if bad:
+            raise ValueError(f"features must be finite numbers within ±{MAX_FEATURE_ABS:g}: {bad}")
+        return v
 
 
 @app.post("/api/predict")
@@ -346,7 +361,7 @@ def ask_endpoint(req: AskRequest) -> dict[str, Any]:
     from jev_cot.lab.ask import ask
 
     if req.gate == "jev" and S.model is None:
-        raise HTTPException(409, "The JEV model is not trained yet. Run the experiment first.")
+        raise HTTPException(409, features.jev_missing_detail())
     METRICS.ask_gate[req.gate] += 1
     try:
         return ask(
@@ -394,6 +409,7 @@ def laya_status() -> dict[str, Any]:
 
     return {
         "installed": importlib.util.find_spec("laya") is not None,
+        "enabled": features.laya_enabled(),
         "model": os.environ.get("JEV_LAYA_MODEL", "english"),
         "jev_ready": S.model is not None,
     }
@@ -412,7 +428,7 @@ def laya_compare(req: LayaCompareRequest) -> dict[str, Any]:
     from jev_cot.lab.laya_gate import LayaUnavailable, default_gate
 
     if S.model is None:
-        raise HTTPException(409, "The JEV model is not trained yet. Run the experiment first.")
+        raise HTTPException(409, features.jev_missing_detail())
     gate = default_gate()
     t0 = time.perf_counter()
     bm_dom, bm_scores = detect_domain(req.question)

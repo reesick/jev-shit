@@ -1,22 +1,29 @@
 import { motion } from 'framer-motion'
 import { Scale, Send } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLab } from '../App'
 import { Badge, Card, CardHeader, Explainer, PageHeader, ProbBar, Spinner } from '../components/ui'
-import { api, fmt } from '../lib/lib'
+import { api, fmt, llmInfo } from '../lib/lib'
 
 const EXAMPLES = [
   "I'm a CS student who loves math. Should I choose data science or product management?",
   'Our team ships weekly and has two backend engineers. Should we use Postgres or MongoDB?',
   'I have savings for one big thing this year. Should I choose a masters degree, a startup, or a sabbatical?',
 ]
-const PALETTE = ['#34d399', '#38bdf8', '#a78bfa', '#f472b6', '#f5a524', '#fb923c', '#94a3b8', '#e879f9']
+const PALETTE = ['#FFFFFF', '#C7C7CC', '#636366', '#48484A', '#8E8E93', '#FF9F0A', '#AEAEB2', '#E5E5EA']
 
 export default function DecisionLab() {
   const { health } = useLab()
-  const models = health?.ollama.models ?? []
-  const preferred = models.find((m) => m.startsWith('llama3.2')) ?? models.find((m) => m.startsWith('qwen')) ?? models[0]
+  const llm = llmInfo(health)
+  // This page scores options with token log-probabilities from a local Ollama model; hosted Groq
+  // models do not return them (the API answers 422), so only offer local models here.
+  const models = llm.models.filter((m: string) => !m.startsWith('groq/') && m !== 'template')
+  const localReady = models.length > 0
+  const preferred = models[0]
   const [model, setModel] = useState<string>(preferred ?? '')
+  useEffect(() => {
+    if (preferred) setModel(preferred)
+  }, [preferred])
   const [q, setQ] = useState(EXAMPLES[0])
   const [res, setRes] = useState<any>(null)
   const [loading, setLoading] = useState(false)
@@ -39,15 +46,15 @@ export default function DecisionLab() {
   return (
     <div>
       <PageHeader eyebrow="Same idea, everyday decisions" title="Decision Lab: probabilities first, prose second.">
-        A zero-token router detects "A or B?" questions. A local open-source model then scores each option from next-token log-probabilities,
-        averaged over option orderings to cancel position bias. Only then does the LLM write an answer, constrained to those numbers.
+        Option probabilities come first. The LLM only writes the answer around them.
       </PageHeader>
 
-      {!health?.ollama.up && (
-        <Card className="mb-5 border-amber-400/25">
-          <div className="text-[13px] text-amber-100/80">
-            Ollama isn't running. Start it (<code className="font-mono">ollama serve</code>) and pull a model (
-            <code className="font-mono">ollama pull llama3.2:3b</code>) to use this tab. Everything else in JEV Lab works offline.
+      {health && !localReady && (
+        <Card className="mb-8 border-[#FF9F0A]/30">
+          <div className="text-[15px] text-[#ffcf80]">
+            This page needs a local model. It reads each option's token probabilities, which hosted models such as Groq do not provide. Install
+            Ollama and run <code className="font-mono">ollama pull llama3.2:3b</code>. Ask JEV and Live Race already use{' '}
+            {llm.up ? 'the hosted model' : 'any available model'}.
           </div>
         </Card>
       )}
@@ -73,18 +80,20 @@ export default function DecisionLab() {
             ))}
           </div>
           <div className="mt-4 flex items-center gap-3">
-            <select
-              value={model}
-              onChange={(e) => setModel(e.target.value)}
-              className="rounded-xl border border-white/10 bg-ink-800 px-3 py-2 text-[13px] text-white/90 outline-none"
-            >
-              {models.map((m) => (
-                <option key={m}>{m}</option>
-              ))}
-            </select>
+            {localReady && (
+              <select
+                value={model}
+                onChange={(e) => setModel(e.target.value)}
+                className="rounded-xl border border-white/10 bg-ink-800 px-3 py-2 text-[13px] text-white/90 outline-none"
+              >
+                {models.map((m: string) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+            )}
             <button
               onClick={go}
-              disabled={loading || !health?.ollama.up}
+              disabled={loading || !localReady}
               className="inline-flex items-center gap-2 rounded-xl bg-jev px-4 py-2 text-[13px] font-semibold text-ink-950 disabled:opacity-50"
             >
               {loading ? <Spinner className="border-ink-950/30 border-t-ink-950" /> : <Send size={14} />} Decide

@@ -55,8 +55,7 @@ export default function PromptLayer() {
   return (
     <div>
       <PageHeader eyebrow="Decision layer for LLMs · same engine as the Chrome extension" title="Prompt Layer. Turn any prompt into decisions.">
-        JEV reads your prompt, splits it into the questions inside it, decides for each one whether to search, calculate, compare or stop, and
-        attaches the supporting context. The extension puts this block under your prompt in ChatGPT. Try it here first.
+        Turn a prompt into decisions and context. Same engine as the Chrome extension.
       </PageHeader>
 
       <Card className="mb-6">
@@ -128,7 +127,7 @@ export default function PromptLayer() {
                       <span className="font-mono text-[11px] text-white/30">{i + 1}</span>
                       <span
                         className="rounded px-1.5 py-0.5 font-mono text-[11px] font-bold"
-                        style={{ background: `${ACTION_COLORS[d.action] ?? '#94a3b8'}22`, color: ACTION_COLORS[d.action] ?? '#94a3b8' }}
+                        style={{ background: `${ACTION_COLORS[d.action] ?? '#AEAEB2'}22`, color: ACTION_COLORS[d.action] ?? '#AEAEB2' }}
                       >
                         {d.action}
                       </span>

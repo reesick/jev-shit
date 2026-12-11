@@ -141,3 +141,13 @@ def test_non_reasoning_model_keeps_plain_request(groq_on: None, monkeypatch: pyt
 )
 def test_gpt_oss_citations_are_normalised(raw: str, clean: str) -> None:
     assert llm._clean(raw) == clean
+
+
+def test_live_mode_never_falls_back_to_templates(groq_on: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    # The user's rule: with a real LLM in use, a failure is an error, never a template answer.
+    monkeypatch.setenv("JEV_LLM_MODE", "live")
+    monkeypatch.setattr(llm.requests, "post", lambda *a, **k: FakeResp(503, {}))
+    assert llm.resolve("auto")[0] == "groq"
+    with pytest.raises(llm.LLMError):
+        llm.generate("Passages:\n[1] x\n\nQuestion: y\nAnswer:", model="auto", host="", max_tokens=50)
+    assert llm.status({"up": False, "models": []})["provider"] == "groq"

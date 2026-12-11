@@ -56,6 +56,11 @@ class LLMError(RuntimeError):
     """The provider answered with an error (HTTP 502)."""
 
 
+def template_mode() -> bool:
+    """``JEV_LLM_MODE=template`` pauses every LLM call: answers come from templates, no network."""
+    return os.environ.get("JEV_LLM_MODE", "live").strip().lower() == "template"
+
+
 def groq_key() -> str | None:
     return os.environ.get("GROQ_API_KEY") or None
 
@@ -67,11 +72,15 @@ def groq_model() -> str:
 
 def default_model() -> str:
     """The model the UI should offer first."""
+    if template_mode():
+        return "template"
     return f"{GROQ_PREFIX}{groq_model()}" if groq_key() else "llama3.2:3b"
 
 
 def resolve(model: str | None) -> tuple[str, str]:
     """Return (provider, model id at that provider)."""
+    if template_mode():  # paused: no call leaves the machine, whatever model was asked for
+        return "template", "template"
     m = (model or "").strip()
     if m in ("", "auto"):
         return ("groq", groq_model()) if groq_key() else ("ollama", "llama3.2:3b")
@@ -100,7 +109,10 @@ def generate(
 ) -> Completion:
     provider, name = resolve(model)
     t0 = time.perf_counter()
-    if provider == "groq":
+    if provider == "template":
+        text = template_reply(prompt)
+        tin, tout = len(prompt) // 4, max(1, len(text) // 4)
+    elif provider == "groq":
         key = groq_key()
         if not key:
             raise LLMUnavailable("Groq is not configured. Set GROQ_API_KEY in .env.")
@@ -156,13 +168,16 @@ def generate(
         text = str(data.get("response", "")).strip()
         tin, tout = int(data.get("prompt_eval_count") or len(prompt) // 4), int(data.get("eval_count") or 0)
     ms = (time.perf_counter() - t0) * 1000
-    models.REGISTRY.record_call(f"llm:{provider}", ms, label=f"{name} ({provider})", kind="llm")
+    label = "Templates (LLM paused)" if provider == "template" else f"{name} ({provider})"
+    models.REGISTRY.record_call(f"llm:{provider}", ms, label=label, kind="llm")
     models.add_timing("llm", ms)
     return Completion(text, ms, tin, tout, provider, name)
 
 
 def status(ollama: dict[str, Any]) -> dict[str, Any]:
     """Provider-neutral LLM status for /api/health. ``ollama`` is the existing Ollama probe."""
+    if template_mode():
+        return {"up": True, "provider": "template", "model": "template", "models": ["template"]}
     models_list: list[str] = []
     if groq_key():
         models_list.append(f"{GROQ_PREFIX}{groq_model()}")
@@ -175,3 +190,65 @@ def status(ollama: dict[str, Any]) -> dict[str, Any]:
         "model": default_model() if models_list else None,
         "models": models_list,
     }
+
+
+# ── template mode ────────────────────────────────────────────────────────────
+# Deterministic stand-ins for each kind of prompt JEV Lab sends, so the whole system can be
+# exercised without spending LLM credits. They are labelled as templates in the answer text.
+TEMPLATE_NOTE = "(Template answer: the LLM is paused.)"
+_ACTIONS = ("RETRIEVE", "COMPUTE", "BRANCH", "CONTINUE", "STOP")
+_CALC_WORDS = re.compile(r"\b(how much|how many|calculate|compute|total|percent|%|rate|bmi|emi|cost)\b", re.I)
+_EXPR = re.compile(r"\d[\d,.]*(?:\s*[-+*/x×]\s*\(?\s*\d[\d,.]*\)?)+")
+
+
+def _num(pattern: str, text: str) -> float | None:
+    m = re.search(pattern, text)
+    return float(m.group(1)) if m else None
+
+
+def _template_gate(p: str) -> str:
+    cov = _num(r'"coverage_signal":\s*([\d.]+)', p)
+    if cov is not None:  # Live Race self-gate: the state is given as JSON
+        numeric = (_num(r'"numeric_question":\s*([\d.]+)', p) or 0) > 0
+        computed = (_num(r'"has_computed":\s*([\d.]+)', p) or 0) > 0
+        if cov < 0.6:
+            return "RETRIEVE"
+        return "COMPUTE" if numeric and not computed else "STOP"
+    question = (re.search(r"Question: (.*)", p) or [None, ""])[1]
+    acts = (re.search(r"Actions taken so far: (.*)", p) or [None, ""])[1]
+    n_acts = 0 if "none" in acts else len([a for a in acts.split(",") if a.strip()])
+    n_ev = len(re.findall(r"^\[\d+\]", p, re.M))
+    numeric = bool(re.search(r"\d", question)) and bool(_CALC_WORDS.search(question))
+    if n_ev == 0 and n_acts < 3:
+        return "RETRIEVE"
+    if numeric and "Calculator:" not in p and "COMPUTE" not in acts:
+        return "COMPUTE"
+    return "STOP" if n_ev >= 2 or n_acts >= 4 else "RETRIEVE"
+
+
+def _first_sentence(text: str) -> str:
+    s = re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0]
+    return s if s.endswith((".", "!", "?")) else s + "."
+
+
+def template_reply(prompt: str) -> str:
+    p = prompt
+    if "Answer with one word" in p:
+        return _template_gate(p)
+    if "Write ONE arithmetic expression" in p:
+        q = p.split("Question:")[-1].split("Expression:")[0]
+        m = _EXPR.search(q.replace("×", "*"))
+        return m.group(0).replace("x", "*") if m else ""
+    if p.startswith("Reword this"):
+        return p.split(chr(10) * 2, 1)[-1].strip()
+    if "Passages:" in p:
+        block = p.split("Passages:", 1)[1].split("Question:")[0]
+        passages = re.findall(r"^\[(\d+)\] (.+)$", block, re.M)
+        calc = re.findall(r"^Calculator: (.+)$", block, re.M)
+        if not passages and not calc:
+            return f"The knowledge base does not cover this. {TEMPLATE_NOTE}"
+        parts = [f"{_first_sentence(t)} [{i}]" for i, t in passages[:2]]
+        if calc:
+            parts.append(f"Calculator: {calc[-1]}.")
+        return " ".join(parts) + f" {TEMPLATE_NOTE}"
+    return f"The LLM is paused. {TEMPLATE_NOTE}"

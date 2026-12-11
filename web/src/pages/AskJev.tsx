@@ -17,7 +17,7 @@ import {
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLab } from '../App'
 import { Badge, Card, CardHeader, Explainer, PageHeader, Spinner } from '../components/ui'
-import { ACTION_COLORS, api, FEATURE_LABEL, fmt } from '../lib/lib'
+import { ACTION_COLORS, api, FEATURE_LABEL, fmt, llmInfo } from '../lib/lib'
 
 type Sample = { q: string; kind: string; reference: string; key_facts: string[] }
 type Domain = { id: string; label: string; icon: string; blurb: string; n_docs: number; n_passages: number; samples: Sample[] }
@@ -31,15 +31,16 @@ const ICONS: Record<string, ReactNode> = {
   leaf: <Leaf size={16} />,
 }
 const GATE = {
-  llm: { label: 'LLM decides every step', short: 'LLM gate', color: '#f5a524', text: 'text-llm' },
-  jev: { label: 'JEV decides every step', short: 'JEV gate', color: '#34d399', text: 'text-jev' },
+  llm: { label: 'LLM decides every step', short: 'LLM gate', color: '#8E8E93', text: 'text-llm' },
+  jev: { label: 'JEV decides every step', short: 'JEV gate', color: '#FFFFFF', text: 'text-jev' },
 } as const
 type GateId = keyof typeof GATE
 
 export default function AskJev() {
   const { health } = useLab()
-  const models = health?.ollama.models ?? []
-  const preferred = models.find((m) => m.startsWith('llama3.2')) ?? models[0] ?? 'llama3.2:3b'
+  const llm = llmInfo(health)
+  const models = llm.models
+  const preferred = models[0] ?? 'llama3.2:3b'
   const [model, setModel] = useState(preferred)
   const [domains, setDomains] = useState<Domain[]>([])
   const [domain, setDomain] = useState('auto')
@@ -76,14 +77,14 @@ export default function AskJev() {
     }
   }
   const busy = phase === 'jev' || phase === 'llm'
-  const ollamaUp = !!health?.ollama.up
-  const canAsk = !busy && ollamaUp && q.trim().length >= 3
+  const llmUp = llm.up
+  const canAsk = !busy && llmUp && q.trim().length >= 3
   const blocked = busy
     ? null
     : !health
       ? 'Cannot reach the JEV Lab server. Start it with uv run jev-lab (or .\\start.ps1).'
-      : !ollamaUp
-        ? 'Ollama is not running. Start Ollama and pull a model (ollama pull llama3.2:3b).'
+      : !llmUp
+        ? 'No language model is available. Set a Groq key or start a local model, then reload.'
         : q.trim().length < 3
           ? 'Type a question (at least 3 characters) or pick one below.'
           : null
@@ -91,16 +92,12 @@ export default function AskJev() {
   return (
     <div>
       <PageHeader eyebrow="Playground · five domains · real LLM" title="Ask JEV anything. Watch who decides better.">
-        Ask a question in education, healthcare, agriculture, finance or climate. The same local LLM answers it twice: once deciding its own every
-        step, once with JEV deciding when to search, calculate or stop. Same tools, same knowledge base, same answer writer.
+        Same question, same LLM, two decision-makers. See who decides better.
       </PageHeader>
 
-      {!health?.ollama.up && (
-        <Card className="mb-5 border-amber-400/25">
-          <div className="text-[13px] text-amber-100/80">
-            Ollama isn't running. Start it (<code className="font-mono">ollama serve</code>) and pull a model (
-            <code className="font-mono">ollama pull llama3.2:3b</code>) to use this page.
-          </div>
+      {health && !llm.up && (
+        <Card className="mb-8 border-[#FF9F0A]/30">
+          <div className="text-[15px] text-[#ffcf80]">No language model is reachable. Set a Groq key or start a local model to use this page.</div>
         </Card>
       )}
 

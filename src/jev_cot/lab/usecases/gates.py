@@ -6,7 +6,7 @@ import importlib.util
 from functools import lru_cache
 from typing import Any
 
-from jev_cot.lab import pipeline
+from jev_cot.lab import features, pipeline
 from jev_cot.lab.jev import LabJEV
 from jev_cot.lab.usecases.base import LayaAdapter
 
@@ -14,6 +14,8 @@ from jev_cot.lab.usecases.base import LayaAdapter
 @lru_cache(maxsize=1)
 def get_jev() -> LabJEV | None:
     """The trained JEV model, or ``None`` when ``artifacts/lab/jev_model`` does not exist."""
+    if not features.jev_enabled():
+        return None
     path = pipeline.ARTIFACTS / "jev_model"
     if not (path / "meta.json").exists():
         return None
@@ -28,7 +30,7 @@ def laya_installed() -> bool:
 
 def get_laya() -> LayaAdapter | None:
     """Laya wrapped for the controller, or ``None`` when the optional package is missing."""
-    if not laya_installed():
+    if not (features.laya_enabled() and laya_installed()):
         return None
     from jev_cot.lab.laya_gate import default_gate
 

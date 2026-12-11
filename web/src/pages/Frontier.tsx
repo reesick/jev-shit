@@ -33,8 +33,7 @@ export default function Frontier() {
   return (
     <div>
       <PageHeader eyebrow="Confidence-aware cascade" title="When should JEV ask the LLM for help?">
-        Sweeping the escalation threshold τ trades cost against quality: when JEV's calibrated confidence falls below τ, that single decision
-        goes to the LLM instead. τ = 0 means JEV alone; τ = 1 means the LLM decides everything.
+        τ = 0 is JEV alone. τ = 1 is the LLM alone. Between them, JEV asks only when unsure.
       </PageHeader>
 
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
@@ -52,7 +51,7 @@ export default function Frontier() {
                   tickLine={false}
                   axisLine={false}
                   domain={[0, 'dataMax']}
-                  label={{ value: 'cost per query →', position: 'insideBottomRight', offset: -4, fill: '#5b6370', fontSize: 11 }}
+                  label={{ value: 'cost per query →', position: 'insideBottomRight', offset: -4, fill: '#636366', fontSize: 11 }}
                 />
                 <YAxis
                   type="number"
@@ -62,7 +61,7 @@ export default function Frontier() {
                   tickLine={false}
                   axisLine={false}
                   width={44}
-                  label={{ value: 'quality ↑', angle: -90, position: 'insideLeft', fill: '#5b6370', fontSize: 11 }}
+                  label={{ value: 'quality ↑', angle: -90, position: 'insideLeft', fill: '#636366', fontSize: 11 }}
                 />
                 <ZAxis range={[60, 60]} />
                 <Tooltip
@@ -79,8 +78,8 @@ export default function Frontier() {
                     ) : null
                   }
                 />
-                <Line data={line} dataKey="quality" stroke="#34d399" strokeWidth={2} dot={false} isAnimationActive={false} type="monotone" />
-                <Scatter data={line} fill="#34d399" />
+                <Line data={line} dataKey="quality" stroke="#FFFFFF" strokeWidth={2} dot={false} isAnimationActive={false} type="monotone" />
+                <Scatter data={line} fill="#FFFFFF" />
                 {refs.map((p) => (
                   <Scatter key={p.c} data={[p]} fill={COND_COLORS[p.c]} shape="diamond" />
                 ))}
@@ -90,7 +89,7 @@ export default function Frontier() {
           </div>
           <Legend
             items={[
-              { label: 'JEV at each τ', color: '#34d399' },
+              { label: 'JEV at each τ', color: '#FFFFFF' },
               { label: 'Vanilla', color: COND_COLORS.vanilla },
               { label: 'LLM Self-Gate', color: COND_COLORS.selfgate },
               { label: 'Oracle', color: COND_COLORS.oracle },
@@ -123,7 +122,7 @@ export default function Frontier() {
                   <XAxis dataKey="tau" tickLine={false} axisLine={false} tickFormatter={(v) => v.toFixed(1)} />
                   <YAxis tickLine={false} axisLine={false} tickFormatter={(v) => `${(v * 100).toFixed(0)}%`} />
                   <Tooltip content={<ChartTooltip formatter={(v: number) => fmt.pct(v)} labelFormatter={(l: number) => `τ = ${l}`} />} />
-                  <Line dataKey="escalation_rate" name="escalated" stroke="#38bdf8" strokeWidth={2} dot={{ r: 2.5 }} />
+                  <Line dataKey="escalation_rate" name="escalated" stroke="#C7C7CC" strokeWidth={2} dot={{ r: 2.5 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

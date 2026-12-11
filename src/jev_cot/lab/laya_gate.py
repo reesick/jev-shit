@@ -23,6 +23,7 @@ import threading
 import time
 from typing import Any
 
+from jev_cot.lab import features
 from jev_cot.lab.domains import DOMAINS
 from jev_cot.lab.models import REGISTRY, add_timing
 
@@ -42,6 +43,8 @@ class LayaUnavailable(RuntimeError):
 
 
 def _load_router() -> Any:
+    if not features.laya_enabled():
+        raise LayaUnavailable(features.LAYA_OFF)
     try:
         from laya import Router  # lazy: optional dependency
     except ImportError as exc:
@@ -51,10 +54,9 @@ def _load_router() -> Any:
     kwargs: dict[str, Any] = {"default": os.environ.get("JEV_LAYA_MODEL", "english")}
     if device := os.environ.get("JEV_LAYA_DEVICE"):
         kwargs["device"] = device
-    t0 = time.perf_counter()
-    router = Router(**kwargs)
-    REGISTRY.record_load("laya", (time.perf_counter() - t0) * 1000, kind="router", label="Laya " + kwargs["default"])
-    return router
+    REGISTRY.declare("laya", "router", "Laya " + kwargs["default"])
+    # Router() is lazy: the checkpoint loads on the first predict, which _timed records as the load.
+    return Router(**kwargs)
 
 
 def _describe(feats: dict[str, float]) -> str:
@@ -94,6 +96,7 @@ class LayaGate:
         self._router = router
         self._lock = threading.Lock()
         self.actions = tuple(actions or ACTION_CRITERIA)
+        self._warm = False
 
     @property
     def router(self) -> Any:
@@ -111,6 +114,20 @@ class LayaGate:
             log.warning("laya predict failed; degrading", exc_info=True)
             return None
 
+    def _timed(self, router: Any, state: Any, questions: dict[str, Any], timing: str) -> tuple[Any, float]:
+        """Predict and record it. The first call loads the checkpoint, so it counts as model load
+        (load + first inference) and stays out of the per-call average."""
+        t0 = time.perf_counter()
+        res = self._predict(router, state, questions)
+        ms = (time.perf_counter() - t0) * 1000.0
+        if not self._warm:
+            self._warm = True
+            REGISTRY.record_load("laya", ms, kind="router")
+        else:
+            REGISTRY.record_call("laya", ms, kind="router")
+            add_timing(timing, ms)
+        return res, ms
+
     def decide(self, feats: dict[str, float]) -> tuple[str, float, dict[str, float], float]:
         """Return (action, confidence, probs, measured_ms) for one state."""
         questions = {
@@ -121,11 +138,7 @@ class LayaGate:
             }
         }
         router = self.router  # LayaUnavailable (not installed) must propagate
-        t0 = time.perf_counter()
-        res = self._predict(router, _describe(feats), questions)
-        ms = (time.perf_counter() - t0) * 1000.0
-        REGISTRY.record_call("laya", ms, kind="router")
-        add_timing("gate", ms)
+        res, ms = self._timed(router, _describe(feats), questions, "gate")
         choice, conf = _answer(res, "action")
         if choice not in self.actions:
             # An unusable answer must not loop the controller: stopping is the safe action.
@@ -144,11 +157,7 @@ class LayaGate:
             }
         }
         router = self.router  # may load the model; that time is recorded as model_load
-        t0 = time.perf_counter()
-        res = self._predict(router, question, questions)
-        ms = (time.perf_counter() - t0) * 1000.0
-        REGISTRY.record_call("laya", ms, kind="router")
-        add_timing("router", ms)
+        res, _ = self._timed(router, question, questions, "router")
         choice, conf = _answer(res, "domain")
         scores = {k: 0.0 for k in DOMAINS}
         if choice not in DOMAINS:

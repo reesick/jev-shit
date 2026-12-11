@@ -40,6 +40,7 @@ with an explanation. The current work adds:
 | Institution use case | ✅ done, **independently verified by main**, pushed | agent A | `usecases/{base,institution,gates,evaluate,api,__init__}.py`, `web/src/pages/UseCases.tsx` (generic over every registered use case), `tests/usecases/` (116 tests), `data/institution/*.csv`, `artifacts/lab/usecase_institution.json`, `docs/USE-CASES.md` |
 | Marketing and healthcare use cases | ✅ done by agent C, **independently verified by main**, pushed (registered by the existing `__init__.py` loop) | agent C (Sonnet) | `src/jev_cot/lab/usecases/{marketing,healthcare}.py`, `tests/usecases_more/` |
 | Static Stronger-style report page | ⚠️ superseded by the real dashboard | main | `artifacts/lab/laya-dashboard/index.html` |
+| Dashboard restyle (Stronger look), top loading bar, timing chip, System page, Research nav group | done, built, screenshot-verified (agent D, web only) | agent D | `web/src/{App.tsx,index.css,lib/lib.ts,components/ui.tsx,components/chrome.tsx,pages/System.tsx}`, all pages recoloured |
 
 ## 3. Repository and remotes
 
@@ -82,6 +83,7 @@ export npm_config_cache=D:/tmp/npm-cache          # for web builds
 | Extension JS tests | `node --test extension/test/*.test.js` (a bare directory fails on Node 24) |
 | Build the web UI | `cd web && npm ci && npm run build` (output in `web/dist`, served by the API) |
 | Whole-system API check | `python scripts/verify_system.py --laya` (exit code = number of failed checks) |
+| Switches | `.env`: `JEV_ENABLE_JEV`, `JEV_ENABLE_LAYA` (yes/no), `JEV_LLM_MODE` (live/template); restart the server after changing |
 | Regression loop (everything, N rounds) | `uv run --extra dev python scripts/regression_loop.py --rounds 3` (server must be running) |
 | Benchmark | `uv run --extra laya python scripts/laya_vs_jev.py` |
 | Install the extension | `chrome://extensions` → Developer mode → Load unpacked → `extension/`; the server must be on port 8000 |
@@ -120,6 +122,20 @@ Newest first. Each entry gives what was decided and why.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-11 | `.env` switches: `JEV_ENABLE_JEV=yes|no`, `JEV_ENABLE_LAYA=yes|no`, `JEV_LLM_MODE=live|template` (read in `lab/features.py`); a disabled part answers "switched off" (409/503), never a crash; the use-case `baseline` gate keeps working with JEV off | User asked for modular on/off control of each part |
+| 2026-12-11 | Template mode answers every LLM prompt locally (gate rules, expression from the question, answer from cited passages + calculator, reword = pass-through); answers carry "(Template answer: the LLM is paused.)" | User asked to pause the LLM to save credits and test only our system |
+| 2026-12-11 | `live` mode never falls back to templates: an LLM failure is a 502/503 error (tested) | User's explicit rule |
+| 2026-12-11 | `/api/predict` rejects non-finite or abs(x) > 1e30 feature values with 422 | Found by the robustness suite: 1e300 overflowed XGBoost's float32 and returned 500 |
+| 2026-12-11 | Laya's first predict is recorded as its load time (load + first inference), kept out of the call average | `Router()` is lazy; the old 0.7 ms load figure hid an ~11 s cold start |
+| 2026-12-11 | UI shows round trip as max(client, server) | Throttled or virtual-time clocks under-report the client side |
+| 2026-12-11 | Decision Lab offers only local (Ollama) models and explains why when none exist | Groq/template models cannot return token log-probabilities; it used to offer a model the API always refused |
+| 2026-12-11 | Dashboard restyled in the user's Stronger style (agent D, Sonnet): black canvas, #1C1C1E cards, white accent, research pages collapsed, glass capsule nav on mobile, global loading bar, timing chip, System page | User request |
+| 2026-12-11 | Restyle is token-driven: `@theme` remaps `jev` to white and the old emerald/rose/amber/sky/violet scales to green/red/orange/greys; page hex colours were mapped to white/greys (orange only for ESCALATE) | Restyled 14 pages without rewriting each one; semantic colours now mean state only. Downside: some chart series are distinguished by grey shade plus labels |
+| 2026-12-11 | Navigation: product pages first, 7 research pages under one collapsible "Research" group, System at the bottom; default page is Use Cases (was Overview); mobile uses a floating glass capsule (4 product tabs + More sheet) with a sliding lens | User request. More sheet keeps every page reachable without a 13-tab bar |
+| 2026-12-11 | `api()` keeps an in-flight store and the last 20 calls (client time + `X-Response-Time-Ms`, `Server-Timing`, received/responded headers); `api(path, body, {quiet:true})` skips tracking | Drives the top bar, the timing chip and the System page. Model-status polling is quiet so it does not flash the bar or fill the call list. Missing headers degrade to "server timing unavailable" |
+| 2026-12-11 | Loading label is shown only after 150 ms; the bar completes to 100% then fades; `prefers-reduced-motion` removes shimmer and width easing (framer `MotionConfig reducedMotion="user"`) | Avoids flicker on fast calls; accessibility |
+| 2026-12-11 | LLM selector order comes from `llmInfo(health)`: Groq 70B, other Groq, local 70B, rest; falls back to `health.ollama`. Race defaults to the first real model, Simulated stays as the last option | Spec item 6. The backend currently offers only `groq/openai/gpt-oss-120b`, so that is what shows (see backend decision above) |
+| 2026-12-11 | Server timestamps without a timezone are interpreted as UTC or local, whichever is closer to the client clock | Chip shows local time; avoids a wrong offset if the backend sends naive times |
 | 2026-12-11 | All LLM calls go through `lab/llm.py`: `auto` = Groq when `GROQ_API_KEY` is set, else Ollama; the key lives only in the git-ignored `.env` | One place to switch providers; Ollama is not installed here. The user pasted the key in chat, so it should be rotated |
 | 2026-12-11 | Default Groq model is `openai/gpt-oss-120b` (`JEV_GROQ_MODEL`), **not Llama 70B** | The user asked for Llama 70B, but Groq's `/openai/v1/models` for this key lists no Llama chat model (only prompt-guard); `llama-3.3-70b-versatile` returned 404. gpt-oss-120b is the largest general model offered |
 | 2026-12-11 | Reasoning models (gpt-oss) get `reasoning_effort: low`, `include_reasoning: false` and +256 tokens | Hidden reasoning counts against `max_tokens`: the 6-token gate call came back empty. With low effort a gate call is about 35 tokens and 0.4 s |
@@ -171,6 +187,15 @@ Newest first. Each entry gives what was decided and why.
 
 | Date | Check | Result |
 |---|---|---|
+| 2026-12-11 | Robustness suite `tests/server/test_api_robustness.py` (hostile text, malformed JSON, bad params, path-like ids, huge numbers, wrong methods on every endpoint; LLM in template mode) | 139 passed after fixing the one real 500 it found (predict overflow) |
+| 2026-12-11 | Full pytest, final | 842 passed, 15 skipped, 0 failed |
+| 2026-12-11 | `regression_loop.py --rounds 2 --quick`, template mode (zero LLM credits) | pytest, node, build, api 22/22, 14 pages with no console errors from our code, LLM path: stable pass every round |
+| 2026-12-11 | Screenshots: Use Cases desktop + 500 px, Decision Lab, System, Ask JEV | Stronger style renders; switches and paused LLM shown; Decision Lab explains the local-model requirement |
+| 2026-12-11 | Agent D: `npm run build` (Vite, no type-check; no tsconfig) | OK, repeated after each change |
+| 2026-12-11 | Agent D: headless Edge over CDP (`D:	mp\shot.mjs`), width 1400 and 430, pages usecases, prompt, ask, laya, decide, race, overview, results, frontier, calibration, explain, ablations, method, system | All render; no console errors from our code (extension errors filtered); no horizontal overflow at 430 after fixes (found and fixed: Overview and Ablations grids, Results Segmented, wide tables now scroll inside their card). 1400 shots reviewed for most pages; calibration, explain, ablations, method were reviewed at 1400 only in the first pass |
+| 2026-12-11 | Agent D: real Ask JEV run (Groq) with a click, screenshots at 0.8 s and 9 s | Top bar animated, chip "GPT-OSS 120B writing 0.5s"; after: "in 03:05:15.290 -> out 03:05:16.752 · 1465 ms (server 1462, LLM 1455)". Headers read correctly from the live backend |
+| 2026-12-11 | Agent D: System page against the live backend | LLM Ready/Groq; JEV, Groq LLM and Laya rows with load, calls, avg, last used; recent calls listed with in/out times. The 404 "unavailable" path was not exercised (endpoint exists) |
+| 2026-12-11 | Agent D: mobile More sheet opened by script | Lists Decision Lab, Live Race, Research pages, System |
 | 2026-12-11 | Live Groq (gpt-oss-120b), Ask JEV on the urea question | JEV gate: RETRIEVE, RETRIEVE, COMPUTE, STOP; 2 LLM calls; deciding 7 ms; total 1.8 s; calculator 120 / 0.46 = 260.87; answer correct, reference score 1.0. LLM gate: 5 LLM calls, deciding 1,402 ms, total 2.7 s |
 | 2026-12-11 | `tests/llm/` (provider routing, Groq request shape, error mapping, key never leaked, reasoning params, citation cleanup, timing headers, models status) | 22 passed (network mocked; no real key used) |
 | 2026-12-11 | Key scan of staged content before commit | Only the fake test key `gsk_test_not_a_real_key`; `.env` is git-ignored |
@@ -228,3 +253,5 @@ Newest first. Each entry gives what was decided and why.
 | 11 | UI is verified with a headless browser for the main flow only; no frontend unit tests exist in the project | open | Student role, Laya radio and phone width were not exercised in a browser |
 | 12 | Evaluation is small (17 questions, one run, no intervals) on synthetic data against our own rule-based reference | open | State this whenever the numbers are quoted |
 | 7 | The claude.ai artifacts (`Kj6co3cTxTo3viugQiUspg` and the empty `6Zn9aEiUYaxH8A6QJMFpgJ`) are superseded | user | Delete only if the user asks |
+| 13 | UI: not verified: reduced-motion behaviour (coded, not toggled in a browser); the 404 path of `/api/models/status`; Race and Decision Lab runs (only their idle state was screenshotted); Decision Lab 422 for Groq models is shown as a raw error; no type-check exists | open | Decision Lab should preferably hide Groq models since the backend refuses them |
+| 14 | `/api/health` took about 4 s on first load (backend, while models load); the UI shows "Checking system" meanwhile | open | Backend owner |

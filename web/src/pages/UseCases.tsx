@@ -14,9 +14,9 @@ const PRIORITY: Record<string, string> = {
   Low: 'bg-white/10 text-white/55',
 }
 const GATES = [
-  { id: 'jev', label: 'JEV', color: '#34d399' },
-  { id: 'laya', label: 'Laya', color: '#38bdf8' },
-  { id: 'baseline', label: 'Retrieve then stop', color: '#94a3b8' },
+  { id: 'jev', label: 'JEV', color: '#FFFFFF' },
+  { id: 'laya', label: 'Laya', color: '#C7C7CC' },
+  { id: 'baseline', label: 'Retrieve then stop', color: '#AEAEB2' },
 ] as const
 
 export default function UseCases() {
@@ -117,8 +117,7 @@ export default function UseCases() {
   return (
     <div>
       <PageHeader eyebrow="Use cases · decision layer for LLMs · no LLM needed" title="Turn questions about your data into decisions.">
-        Pick a use case, pick who is asking, and ask. Records are retrieved with role-based filtering, then JEV (or Laya) decides each step of the
-        analysis: search, calculate, compare, stop. The output is a list of concrete decisions with an owner and evidence.
+        Pick a use case and a role, then ask. JEV decides each step and returns decisions with owners and evidence.
       </PageHeader>
 
       <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Use case">
@@ -180,8 +179,8 @@ export default function UseCases() {
                 <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
                 <XAxis dataKey={gk} tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ background: '#0b0f14', border: '1px solid rgba(255,255,255,.12)', borderRadius: 10, fontSize: 12 }} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
-                <Bar dataKey={metric || series[0]?.key} fill="#34d399" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                <Tooltip contentStyle={{ background: '#000000', border: '1px solid rgba(255,255,255,.12)', borderRadius: 10, fontSize: 12 }} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
+                <Bar dataKey={metric || series[0]?.key} fill="#FFFFFF" radius={[6, 6, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -359,8 +358,8 @@ function Result({ res }: { res: any }) {
                 <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
                 <XAxis dataKey="group" tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ background: '#0b0f14', border: '1px solid rgba(255,255,255,.12)', borderRadius: 10, fontSize: 12 }} />
-                <Bar dataKey="value" fill="#38bdf8" radius={[6, 6, 0, 0]} />
+                <Tooltip contentStyle={{ background: '#000000', border: '1px solid rgba(255,255,255,.12)', borderRadius: 10, fontSize: 12 }} />
+                <Bar dataKey="value" fill="#C7C7CC" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -374,7 +373,7 @@ function Result({ res }: { res: any }) {
             <li key={i} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-2.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-[10.5px] text-white/30">{i + 1}</span>
-                <span className="rounded px-1.5 py-0.5 font-mono text-[11px] font-bold" style={{ background: `${ACTION_COLORS[s.action] ?? '#94a3b8'}22`, color: ACTION_COLORS[s.action] ?? '#94a3b8' }}>{s.action}</span>
+                <span className="rounded px-1.5 py-0.5 font-mono text-[11px] font-bold" style={{ background: `${ACTION_COLORS[s.action] ?? '#AEAEB2'}22`, color: ACTION_COLORS[s.action] ?? '#AEAEB2' }}>{s.action}</span>
                 {s.confidence != null && s.source !== 'guard' && <span className="font-mono text-[10.5px] text-white/50">{fmt.pct(s.confidence, 0)} sure</span>}
                 <span className="ml-auto font-mono text-[10.5px] text-white/40">{fmt.ms(s.decide_ms ?? 0)}</span>
                 {!s.productive && <span className="rounded bg-amber-400/10 px-1.5 py-0.5 text-[10px] text-amber-300">no progress</span>}

@@ -74,7 +74,7 @@ export default function Overview() {
           format={(v) => `${v.toFixed(2)}s`}
           delta={`−${fmt.pct(latCut, 0)}`}
           deltaGood
-          accent="#38bdf8"
+          accent="#C7C7CC"
           sub={<>vs {fmt.ms(B.latency_ms.mean)} · JEV's own time included</>}
         />
         <Kpi
@@ -83,7 +83,7 @@ export default function Overview() {
           format={(v) => `${v.toFixed(1)}`}
           delta={`${qDelta >= 0 ? '+' : ''}${(qDelta * 100).toFixed(1)} pts`}
           deltaGood={qDelta >= -0.01}
-          accent="#a78bfa"
+          accent="#636366"
           sub={<>Oracle ceiling {(S.oracle.quality.mean * 100).toFixed(1)}</>}
         />
         <Kpi
@@ -92,7 +92,7 @@ export default function Overview() {
           format={(v) => v.toFixed(2)}
           delta={`−${fmt.pct(wasteCut, 0)}`}
           deltaGood
-          accent="#f5a524"
+          accent="#8E8E93"
           sub={<>per query, vs {B.unnecessary_ops.mean.toFixed(2)} for the LLM</>}
         />
       </div>
@@ -191,23 +191,23 @@ function HypothesisStat({ h }: { h: any }) {
 }
 
 function Architecture() {
-  const node = 'fill-[#12151a] stroke-white/15'
+  const node = 'fill-[#1C1C1E] stroke-white/15'
   return (
     <div className="relative">
       <svg viewBox="0 0 420 330" className="h-full w-full">
         <defs>
           <linearGradient id="jevg" x1="0" x2="1">
-            <stop offset="0" stopColor="#34d399" stopOpacity="0.25" />
-            <stop offset="1" stopColor="#34d399" stopOpacity="0.05" />
+            <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.25" />
+            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.05" />
           </linearGradient>
         </defs>
         {/* flows */}
         <g fill="none" strokeWidth="1.5">
           <path d="M210 52 V86" stroke="#ffffff30" className="flow-line" />
-          <path d="M210 128 V160" stroke="#34d399" className="flow-line" />
-          <path d="M150 182 H96" stroke="#38bdf8" className="flow-line" />
-          <path d="M270 182 H324" stroke="#f5a52499" className="flow-line" strokeDasharray="3 6" />
-          <path d="M210 204 V236" stroke="#34d399" className="flow-line" />
+          <path d="M210 128 V160" stroke="#FFFFFF" className="flow-line" />
+          <path d="M150 182 H96" stroke="#C7C7CC" className="flow-line" />
+          <path d="M270 182 H324" stroke="#8E8E9399" className="flow-line" strokeDasharray="3 6" />
+          <path d="M210 204 V236" stroke="#FFFFFF" className="flow-line" />
           <path d="M60 204 V258 H150" stroke="#ffffff25" className="flow-line" />
           <path d="M120 258 C 30 258 30 108 150 108" stroke="#ffffff18" className="flow-line" />
           <path d="M210 278 V300" stroke="#ffffff30" className="flow-line" />
@@ -215,31 +215,31 @@ function Architecture() {
         {/* nodes */}
         <g fontFamily="Inter Variable" fontSize="11">
           <rect x="150" y="18" width="120" height="34" rx="9" className={node} />
-          <text x="210" y="39" textAnchor="middle" fill="#e6e8eb">Research question</text>
+          <text x="210" y="39" textAnchor="middle" fill="#FFFFFF">Research question</text>
 
           <rect x="150" y="86" width="120" height="42" rx="9" className={node} />
-          <text x="210" y="104" textAnchor="middle" fill="#e6e8eb">State extractor</text>
-          <text x="210" y="118" textAnchor="middle" fill="#7d8592" fontSize="9.5">15 structured features</text>
+          <text x="210" y="104" textAnchor="middle" fill="#FFFFFF">State extractor</text>
+          <text x="210" y="118" textAnchor="middle" fill="#8E8E93" fontSize="9.5">15 structured features</text>
 
-          <rect x="150" y="160" width="120" height="44" rx="10" fill="url(#jevg)" stroke="#34d399" strokeOpacity="0.6" />
-          <text x="210" y="179" textAnchor="middle" fill="#6ee7b7" fontWeight="600">JEV gate</text>
-          <text x="210" y="194" textAnchor="middle" fill="#7d8592" fontSize="9.5">calibrated · {`<1ms`}</text>
+          <rect x="150" y="160" width="120" height="44" rx="10" fill="url(#jevg)" stroke="#FFFFFF" strokeOpacity="0.6" />
+          <text x="210" y="179" textAnchor="middle" fill="#FFFFFF" fontWeight="600">JEV gate</text>
+          <text x="210" y="194" textAnchor="middle" fill="#8E8E93" fontSize="9.5">calibrated · {`<1ms`}</text>
 
           <rect x="324" y="160" width="84" height="44" rx="10" className={node} strokeDasharray="3 3" />
-          <text x="366" y="179" textAnchor="middle" fill="#f5c46b">LLM</text>
-          <text x="366" y="194" textAnchor="middle" fill="#7d8592" fontSize="9.5">if unsure</text>
-          <text x="297" y="174" textAnchor="middle" fill="#7d8592" fontSize="9">escalate</text>
+          <text x="366" y="179" textAnchor="middle" fill="#FFD60A">LLM</text>
+          <text x="366" y="194" textAnchor="middle" fill="#8E8E93" fontSize="9.5">if unsure</text>
+          <text x="297" y="174" textAnchor="middle" fill="#8E8E93" fontSize="9">escalate</text>
 
           <rect x="12" y="160" width="84" height="44" rx="10" className={node} />
-          <text x="54" y="177" textAnchor="middle" fill="#7dd3fc">Tools</text>
-          <text x="54" y="192" textAnchor="middle" fill="#7d8592" fontSize="9">retrieve · calc · branch</text>
+          <text x="54" y="177" textAnchor="middle" fill="#D1D1D6">Tools</text>
+          <text x="54" y="192" textAnchor="middle" fill="#8E8E93" fontSize="9">retrieve · calc · branch</text>
 
           <rect x="150" y="236" width="120" height="42" rx="9" className={node} />
-          <text x="210" y="254" textAnchor="middle" fill="#e6e8eb">Synthesizer</text>
-          <text x="210" y="268" textAnchor="middle" fill="#7d8592" fontSize="9.5">on STOP</text>
+          <text x="210" y="254" textAnchor="middle" fill="#FFFFFF">Synthesizer</text>
+          <text x="210" y="268" textAnchor="middle" fill="#8E8E93" fontSize="9.5">on STOP</text>
 
-          <text x="210" y="318" textAnchor="middle" fill="#a7f3d0" fontWeight="600">Grounded answer</text>
-          <text x="34" y="128" fill="#7d8592" fontSize="9">loop</text>
+          <text x="210" y="318" textAnchor="middle" fill="#FFFFFF" fontWeight="600">Grounded answer</text>
+          <text x="34" y="128" fill="#8E8E93" fontSize="9">loop</text>
         </g>
       </svg>
     </div>

@@ -4,7 +4,7 @@ import { Check, Cpu, Dices, Flag, Play, RotateCcw, Sparkles, Trophy, TriangleAle
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLab } from '../App'
 import { Badge, Card, CardHeader, Explainer, PageHeader, ProbBar, Segmented, Spinner } from '../components/ui'
-import { ACTION_COLORS, api, FEATURE_LABEL, fmt, QTYPE_LABEL } from '../lib/lib'
+import { ACTION_COLORS, api, FEATURE_LABEL, fmt, llmInfo, modelShort, QTYPE_LABEL } from '../lib/lib'
 
 type Step = {
   index: number
@@ -55,7 +55,14 @@ export default function Race() {
   const [selected, setSelected] = useState<number | null>(null)
   const raf = useRef<number>(0)
 
-  const ollamaModels: string[] = health?.ollama.up ? health.ollama.models : []
+  const llmI = llmInfo(health)
+  const ollamaModels: string[] = llmI.up ? llmI.models : []
+
+  const picked = useRef(false)
+  useEffect(() => {
+    if (!picked.current && ollamaModels[0]) setBackend(ollamaModels[0])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ollamaModels[0]])
 
   const run = async () => {
     setLoading(true)
@@ -115,8 +122,8 @@ export default function Race() {
           </Badge>
         }
       >
-        Both agents answer the same held-out research question in the same environment. Only the component that decides the next step
-        differs. Click any JEV step to see <i>why</i> it chose that action.
+
+        Same question, same tools. Only the component that decides the next step differs. Click a JEV step to see why.
       </PageHeader>
 
       {/* Controls */}
@@ -167,15 +174,18 @@ export default function Race() {
             <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-white/40">LLM gate</label>
             <select
               value={backend}
-              onChange={(e) => setBackend(e.target.value)}
+              onChange={(e) => {
+                picked.current = true
+                setBackend(e.target.value)
+              }}
               className="w-[220px] rounded-xl border border-white/10 bg-ink-800 px-3 py-2 text-[13px] text-white/90 outline-none"
             >
-              <option value="sim">Simulated LLM (instant)</option>
               {ollamaModels.map((m) => (
                 <option key={m} value={m}>
-                  Real · Ollama {m}
+                  Real · {modelShort(m)}{m.startsWith('groq/') ? ' · Groq' : ''}
                 </option>
               ))}
+              <option value="sim">Simulated LLM (instant)</option>
             </select>
           </div>
           <div>
@@ -193,7 +203,7 @@ export default function Race() {
           <button
             onClick={run}
             disabled={loading}
-            className="ml-auto inline-flex h-[40px] items-center gap-2 rounded-xl bg-jev px-6 text-[13.5px] font-semibold text-ink-950 shadow-[0_0_30px_-8px_#34d399] transition hover:brightness-110 disabled:opacity-60"
+            className="ml-auto inline-flex h-[40px] items-center gap-2 rounded-xl bg-jev px-6 text-[13.5px] font-semibold text-ink-950 shadow-[0_0_30px_-8px_#FFFFFF] transition hover:brightness-110 disabled:opacity-60"
           >
             {loading ? <Spinner className="border-ink-950/30 border-t-ink-950" /> : data ? <RotateCcw size={15} /> : <Play size={15} />}
             {loading ? 'Running…' : data ? 'Re-run race' : 'Start race'}
@@ -202,7 +212,7 @@ export default function Race() {
         {task && <TaskStrip task={task} full={data?.task} />}
         {loading && backend !== 'sim' && (
           <div className="mt-3 text-[12px] text-white/50">
-            The real LLM ({backend}) is deciding each step on your machine. This takes a few seconds per step.
+            {modelShort(backend)} is deciding each step. This takes a few seconds per step.
           </div>
         )}
         {err && <div className="mt-3 rounded-lg border border-rose-400/30 bg-rose-400/5 p-3 text-[12.5px] text-rose-200">{err}</div>}
@@ -225,7 +235,7 @@ export default function Race() {
             <Lane
               title="LLM Self-Gate"
               subtitle={data.llm_backend === 'sim' ? 'Frontier LLM decides every step' : `${data.llm_backend} decides every step`}
-              color="#f5a524"
+              color="#8E8E93"
               trace={data.selfgate}
               tl={tl.llm}
               clock={clock}
@@ -233,7 +243,7 @@ export default function Race() {
             <Lane
               title="JEV-Gate"
               subtitle={tau > 0 ? `Calibrated classifier · escalates below ${(tau * 100).toFixed(0)}%` : 'Calibrated classifier decides every step'}
-              color="#34d399"
+              color="#FFFFFF"
               trace={data.jev}
               tl={tl.jev}
               clock={clock}
@@ -296,8 +306,8 @@ function ClockBar({ clock, horizon, llmEnd, jevEnd }: { clock: number; horizon: 
       </div>
       <div className="relative h-2 rounded-full bg-white/[0.05]">
         <div className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-jev/70 to-llm/70" style={{ width: `${pct}%` }} />
-        <Marker at={(jevEnd / horizon) * 100} color="#34d399" label="JEV done" />
-        <Marker at={(llmEnd / horizon) * 100} color="#f5a524" label="LLM done" />
+        <Marker at={(jevEnd / horizon) * 100} color="#FFFFFF" label="JEV done" />
+        <Marker at={(llmEnd / horizon) * 100} color="#8E8E93" label="LLM done" />
       </div>
     </div>
   )
@@ -343,7 +353,7 @@ function Lane({
   const wasted = visible.filter((s) => s.unnecessary).length
 
   return (
-    <Card pad={false} className={clsx('overflow-hidden transition-shadow', finished && color === '#34d399' && 'glow-jev')}>
+    <Card pad={false} className={clsx('overflow-hidden transition-shadow', finished && color === '#FFFFFF' && 'glow-jev')}>
       <div className="border-b hairline p-4" style={{ background: `linear-gradient(90deg, ${color}14, transparent)` }}>
         <div className="flex items-center justify-between">
           <div>
@@ -484,7 +494,7 @@ function Inspector({ step, onClose }: { step: Step; onClose: () => void }) {
                       animate={{ width: `${(Math.abs(e.contribution) / maxAbs) * 50}%` }}
                       className="absolute inset-y-0.5 rounded"
                       style={{
-                        background: e.contribution >= 0 ? '#34d399' : '#fb7185',
+                        background: e.contribution >= 0 ? '#FFFFFF' : '#FF453A',
                         left: e.contribution >= 0 ? '50%' : undefined,
                         right: e.contribution < 0 ? '50%' : undefined,
                       }}

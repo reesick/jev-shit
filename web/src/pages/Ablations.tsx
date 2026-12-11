@@ -25,8 +25,7 @@ export default function Ablations() {
   return (
     <div>
       <PageHeader eyebrow="Ablations & generalization" title="What actually makes JEV work?">
-        Each design choice removed in turn and re-measured on the held-out companies. Results that don't hold up under ablation don't
-        belong on a resume.
+        Each design choice removed in turn, re-measured on held-out companies.
       </PageHeader>
 
       <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
@@ -71,7 +70,7 @@ export default function Ablations() {
                 <XAxis dataKey="round" tickLine={false} axisLine={false} tickFormatter={(v) => `R${v}`} />
                 <YAxis domain={['auto', 1]} tickLine={false} axisLine={false} tickFormatter={(v) => `${(v * 100).toFixed(0)}%`} />
                 <Tooltip content={<ChartTooltip formatter={(v: number) => fmt.pct(v)} labelFormatter={(l: number) => `Round ${l}`} />} />
-                <Line dataKey="onpolicy_val_acc" name="On-policy validation accuracy" stroke="#34d399" strokeWidth={2.2} dot={{ r: 3.5 }} />
+                <Line dataKey="onpolicy_val_acc" name="On-policy validation accuracy" stroke="#FFFFFF" strokeWidth={2.2} dot={{ r: 3.5 }} />
                 <Line dataKey="train_acc" name="Train accuracy" stroke="#ffffff50" strokeWidth={1.5} strokeDasharray="4 4" dot={false} />
               </LineChart>
             </ResponsiveContainer>
@@ -98,7 +97,7 @@ export default function Ablations() {
                 <Tooltip content={<ChartTooltip formatter={(v: number) => v.toFixed(3)} />} />
                 <Bar dataKey="quality" name="Answer quality" radius={[6, 6, 0, 0]} maxBarSize={42}>
                   {A.features.map((f: any, i: number) => (
-                    <Cell key={i} fill={i === 0 ? '#34d399' : f.quality < A.features[0].quality - 0.03 ? '#fb7185' : '#64748b'} />
+                    <Cell key={i} fill={i === 0 ? '#FFFFFF' : f.quality < A.features[0].quality - 0.03 ? '#FF453A' : '#48484A'} />
                   ))}
                 </Bar>
               </BarChart>
@@ -119,8 +118,8 @@ export default function Ablations() {
                 <XAxis dataKey="n_states" scale="log" type="number" domain={['dataMin', 'dataMax']} tickLine={false} axisLine={false} tickFormatter={fmt.big} />
                 <YAxis domain={[0.7, 1]} tickLine={false} axisLine={false} />
                 <Tooltip content={<ChartTooltip formatter={(v: number) => v.toFixed(3)} labelFormatter={(l: number) => `${l.toLocaleString()} states`} />} />
-                <Line dataKey="accuracy" name="Decision accuracy" stroke="#38bdf8" strokeWidth={2} dot={{ r: 3 }} />
-                <Line dataKey="quality" name="Answer quality" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
+                <Line dataKey="accuracy" name="Decision accuracy" stroke="#C7C7CC" strokeWidth={2} dot={{ r: 3 }} />
+                <Line dataKey="quality" name="Answer quality" stroke="#FFFFFF" strokeWidth={2} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -178,7 +177,7 @@ function Metric({ label, value, bar, bad }: { label: string; value: string; bar?
       <div className="text-[10.5px] text-white/40">{label}</div>
       {bar !== undefined && (
         <div className="mt-1 h-1 rounded-full bg-white/[0.06]">
-          <div className="h-1 rounded-full" style={{ width: `${Math.min(bar, 1) * 100}%`, background: bad ? '#f5a524' : '#34d399' }} />
+          <div className="h-1 rounded-full" style={{ width: `${Math.min(bar, 1) * 100}%`, background: bad ? '#8E8E93' : '#FFFFFF' }} />
         </div>
       )}
     </div>

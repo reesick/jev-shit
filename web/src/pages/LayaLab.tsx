@@ -75,8 +75,7 @@ export default function LayaLab() {
   return (
     <div>
       <PageHeader eyebrow="Playground · Laya + JEV · no LLM needed" title="Laya Lab. Same question, two decision-makers.">
-        Type any question. Keyword search and Laya each pick a domain, then JEV and Laya each drive the same search and calculator tools step by
-        step. Nothing here needs Ollama, so every run is live and takes a second or two.
+        Same question, two decision-makers. Every run is live and needs no LLM.
       </PageHeader>
 
       {blocked && (
@@ -215,7 +214,7 @@ function Trace({ name, t, color }: { name: string; t: any; color: string }) {
           >
             <div className="flex items-center gap-2">
               <span className="font-mono text-[10.5px] text-white/30">{i + 1}</span>
-              <span className="rounded px-1.5 py-0.5 font-mono text-[11px] font-bold" style={{ background: `${ACTION_COLORS[s.action] ?? '#94a3b8'}22`, color: ACTION_COLORS[s.action] ?? '#94a3b8' }}>
+              <span className="rounded px-1.5 py-0.5 font-mono text-[11px] font-bold" style={{ background: `${ACTION_COLORS[s.action] ?? '#AEAEB2'}22`, color: ACTION_COLORS[s.action] ?? '#AEAEB2' }}>
                 {s.action}
               </span>
               {s.confidence != null && <span className="font-mono text-[10.5px] text-white/50">{fmt.pct(s.confidence, 0)} sure</span>}
@@ -262,12 +261,12 @@ function Result({ res }: { res: any }) {
         </ul>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
-        <DomainCard title="Keyword search routes" d={res.domain.bm25} color="#94a3b8" />
-        <DomainCard title="Laya routes" d={res.domain.laya} color="#38bdf8" />
+        <DomainCard title="Keyword search routes" d={res.domain.bm25} color="#AEAEB2" />
+        <DomainCard title="Laya routes" d={res.domain.laya} color="#C7C7CC" />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Trace name="JEV" t={res.jev} color="#34d399" />
-        <Trace name="Laya" t={res.laya} color="#38bdf8" />
+        <Trace name="JEV" t={res.jev} color="#FFFFFF" />
+        <Trace name="Laya" t={res.laya} color="#C7C7CC" />
       </div>
       <Explainer title="What this shows">
         Both controllers run the same loop over the same knowledge base. JEV reads 15 numbers about the live run and answers in about a millisecond.

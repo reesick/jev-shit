@@ -319,6 +319,7 @@ def prompt_health() -> dict[str, Any]:
 
 @router.post("/decisions")
 def prompt_decisions(req: DecisionsRequest) -> dict[str, Any]:
+    from jev_cot.lab.features import jev_missing_detail
     from jev_cot.lab.server import S
 
     if not req.prompt.strip():
@@ -328,5 +329,5 @@ def prompt_decisions(req: DecisionsRequest) -> dict[str, Any]:
             413, f"The prompt is too long ({len(req.prompt)} characters, limit {MAX_PROMPT_CHARS})."
         )
     if S.model is None:
-        raise HTTPException(503, "The JEV model is not trained yet. Run the experiment first.")
+        raise HTTPException(503, jev_missing_detail())
     return analyse(req.prompt, S.model, max_decisions=req.max_decisions, use_laya=req.laya)

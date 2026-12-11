@@ -30,15 +30,14 @@ export default function Calibration() {
   return (
     <div>
       <PageHeader eyebrow="Can JEV's confidence be trusted?" title="Calibration: when JEV says 90%, it's right about 90% of the time.">
-        Confidence is what decides escalation, so it has to mean something. Measured on {r.benchmark.test_states.toLocaleString()} decisions JEV made on
-        companies it never saw, against the oracle's optimal action.
+        Confidence decides escalation, so it has to mean something. Measured on {r.benchmark.test_states.toLocaleString()} unseen decisions.
       </PageHeader>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label="Expected calibration error" value={cal.ece} format={(v) => v.toFixed(3)} sub={<>uncalibrated {raw.ece.toFixed(3)} · target ≤ 0.05</>} />
-        <Kpi label="Decision accuracy vs oracle" value={cls.accuracy * 100} format={(v) => `${v.toFixed(1)}%`} accent="#38bdf8" sub={<>macro-F1 {cls.macro_f1.toFixed(3)}</>} />
-        <Kpi label="Brier score" value={cal.brier} format={(v) => v.toFixed(3)} accent="#a78bfa" sub={<>NLL {cal.nll.toFixed(3)}</>} />
-        <Kpi label="Mean confidence" value={cal.mean_confidence * 100} format={(v) => `${v.toFixed(1)}%`} accent="#f5a524" sub={<>accuracy {fmt.pct(cal.accuracy)}</>} />
+        <Kpi label="Decision accuracy vs oracle" value={cls.accuracy * 100} format={(v) => `${v.toFixed(1)}%`} accent="#C7C7CC" sub={<>macro-F1 {cls.macro_f1.toFixed(3)}</>} />
+        <Kpi label="Brier score" value={cal.brier} format={(v) => v.toFixed(3)} accent="#636366" sub={<>NLL {cal.nll.toFixed(3)}</>} />
+        <Kpi label="Mean confidence" value={cal.mean_confidence * 100} format={(v) => `${v.toFixed(1)}%`} accent="#8E8E93" sub={<>accuracy {fmt.pct(cal.accuracy)}</>} />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
@@ -56,15 +55,15 @@ export default function Calibration() {
                   name="Uncalibrated"
                   data={relRaw}
                   dataKey="y"
-                  fill="#f5a524"
-                  line={{ stroke: '#f5a52480', strokeWidth: 1.5 }}
+                  fill="#8E8E93"
+                  line={{ stroke: '#8E8E9380', strokeWidth: 1.5 }}
                 />
                 <Scatter
                   name={`Calibrated (${r.calibration.method})`}
                   data={relCal}
                   dataKey="y"
-                  fill="#34d399"
-                  line={{ stroke: '#34d399', strokeWidth: 2 }}
+                  fill="#FFFFFF"
+                  line={{ stroke: '#FFFFFF', strokeWidth: 2 }}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -72,8 +71,8 @@ export default function Calibration() {
           <Legend
             items={[
               { label: 'Perfect calibration', color: '#ffffff40' },
-              { label: 'Uncalibrated', color: '#f5a524' },
-              { label: `Calibrated (${r.calibration.method} scaling)`, color: '#34d399' },
+              { label: 'Uncalibrated', color: '#8E8E93' },
+              { label: `Calibrated (${r.calibration.method} scaling)`, color: '#FFFFFF' },
             ]}
           />
         </Card>
@@ -87,7 +86,7 @@ export default function Calibration() {
                   <XAxis dataKey="x" tickLine={false} axisLine={false} tickFormatter={(v) => `${(v * 100).toFixed(0)}`} interval={3} />
                   <YAxis tickLine={false} axisLine={false} />
                   <Tooltip content={<ChartTooltip formatter={(v: number) => `${v} decisions`} labelFormatter={(l: number) => `≈ ${(l * 100).toFixed(0)}% confidence`} />} />
-                  <Bar dataKey="n" name="decisions" fill="#34d399" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="n" name="decisions" fill="#FFFFFF" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -104,7 +103,7 @@ export default function Calibration() {
                   <div key={m} className="grid grid-cols-[100px_1fr_60px] items-center gap-3 text-[12px]">
                     <span className={clsx('capitalize', m === sel.chosen ? 'text-white' : 'text-white/50')}>{m}</span>
                     <div className="h-2 rounded-full bg-white/[0.05]">
-                      <div className="h-2 rounded-full" style={{ width: `${(v / max) * 100}%`, background: m === sel.chosen ? '#34d399' : '#ffffff30' }} />
+                      <div className="h-2 rounded-full" style={{ width: `${(v / max) * 100}%`, background: m === sel.chosen ? '#FFFFFF' : '#ffffff30' }} />
                     </div>
                     <span className="text-right font-mono text-white/70">{v.toFixed(4)}</span>
                   </div>

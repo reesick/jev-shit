@@ -1,22 +1,27 @@
 import clsx from 'clsx'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import {
   Activity,
   BookOpen,
   Brain,
+  ChevronDown,
+  Cpu,
   FlaskConical,
   Layers,
-  Gauge,
   LayoutDashboard,
   MessagesSquare,
+  MoreHorizontal,
   Scale,
   SlidersHorizontal,
+  Sparkles,
   Swords,
   Target,
+  type LucideIcon,
 } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { Spinner } from './components/ui'
-import { api, type Results } from './lib/lib'
+import { LoadingBar, TimingChip, useModelStatus, type ModelState } from './components/chrome'
+import { SPRING, Spinner } from './components/ui'
+import { api, llmInfo, type Results } from './lib/lib'
 import Ablations from './pages/Ablations'
 import AskJev from './pages/AskJev'
 import Calibration from './pages/Calibration'
@@ -28,42 +33,56 @@ import Methodology from './pages/Methodology'
 import Overview from './pages/Overview'
 import PromptLayer from './pages/PromptLayer'
 import Race from './pages/Race'
+import System from './pages/System'
 import UseCases from './pages/UseCases'
 import ResultsPage from './pages/Results'
 
-type Health = {
+export type Health = {
   results_ready: boolean
   generated_at: string | null
   ollama: { up: boolean; models: string[]; host: string }
+  llm?: { up: boolean; provider: 'groq' | 'ollama' | null; model: string | null; models: string[] }
   experiment_running: boolean
 }
 
-const Ctx = createContext<{ results: Results; health: Health | null; reload: () => void }>({
+type LabCtx = { results: Results; health: Health | null; reload: () => void; modelState: ModelState & { refresh: () => void } }
+const Ctx = createContext<LabCtx>({
   results: null,
   health: null,
   reload: () => {},
+  modelState: { status: null, unavailable: false, loading: true, refresh: () => {} },
 })
 export const useLab = () => useContext(Ctx)
 
-const NAV = [
-  { id: 'overview', label: 'Overview', icon: LayoutDashboard, group: 'Story' },
-  { id: 'race', label: 'Live Race', icon: Swords, group: 'Story', badge: 'LIVE' },
-  { id: 'results', label: 'Results', icon: Activity, group: 'Evidence' },
-  { id: 'frontier', label: 'Escalation Frontier', icon: SlidersHorizontal, group: 'Evidence' },
-  { id: 'calibration', label: 'Calibration', icon: Target, group: 'Evidence' },
-  { id: 'explain', label: 'Explainability', icon: Brain, group: 'Evidence' },
-  { id: 'ablations', label: 'Ablations', icon: FlaskConical, group: 'Evidence' },
-  { id: 'ask', label: 'Ask JEV', icon: MessagesSquare, group: 'Playground', badge: 'NEW' },
-  { id: 'prompt', label: 'Prompt Layer', icon: MessagesSquare, group: 'Playground', badge: 'NEW' },
-  { id: 'usecases', label: 'Use Cases', icon: Layers, group: 'Playground', badge: 'NEW' },
-  { id: 'laya', label: 'Laya Lab', icon: Brain, group: 'Playground', badge: 'NEW' },
-  { id: 'decide', label: 'Decision Lab', icon: Scale, group: 'Playground' },
-  { id: 'method', label: 'Methodology', icon: BookOpen, group: 'Playground' },
-] as const
-type PageId = (typeof NAV)[number]['id']
+type NavItem = { id: string; label: string; short?: string; icon: LucideIcon }
+// Product pages first; research / evidence pages are collapsed under one group.
+const PRODUCT: NavItem[] = [
+  { id: 'usecases', label: 'Use Cases', short: 'Cases', icon: Layers },
+  { id: 'prompt', label: 'Prompt Layer', short: 'Prompt', icon: Sparkles },
+  { id: 'ask', label: 'Ask JEV', short: 'Ask', icon: MessagesSquare },
+  { id: 'laya', label: 'Laya Lab', short: 'Laya', icon: Brain },
+  { id: 'decide', label: 'Decision Lab', icon: Scale },
+  { id: 'race', label: 'Live Race', icon: Swords },
+]
+const RESEARCH: NavItem[] = [
+  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'results', label: 'Results', icon: Activity },
+  { id: 'frontier', label: 'Escalation Frontier', icon: SlidersHorizontal },
+  { id: 'calibration', label: 'Calibration', icon: Target },
+  { id: 'explain', label: 'Explainability', icon: Brain },
+  { id: 'ablations', label: 'Ablations', icon: FlaskConical },
+  { id: 'method', label: 'Methodology', icon: BookOpen },
+]
+const SYSTEM: NavItem = { id: 'system', label: 'System', icon: Cpu }
+const ALL = [...PRODUCT, ...RESEARCH, SYSTEM]
+const NEEDS_RESULTS = new Set(['race', ...RESEARCH.map((n) => n.id)])
+type PageId = string
 
 function usePage(): [PageId, (p: PageId) => void] {
-  const read = () => (window.location.hash.replace('#/', '') || 'overview') as PageId
+  const read = () => {
+    const id = window.location.hash.replace('#/', '')
+    return ALL.some((n) => n.id === id) ? id : 'usecases'
+  }
   const [page, setPage] = useState<PageId>(read)
   useEffect(() => {
     const f = () => {
@@ -92,6 +111,7 @@ export default function App() {
   const [results, setResults] = useState<Results>(null)
   const [health, setHealth] = useState<Health | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const modelState = useModelStatus()
 
   const reload = useCallback(() => {
     api<Health>('/api/health')
@@ -103,153 +123,253 @@ export default function App() {
   }, [])
   useEffect(reload, [reload])
 
-  const groups = Array.from(new Set(NAV.map((n) => n.group)))
+  const needs = NEEDS_RESULTS.has(page)
+  const body = (() => {
+    if (needs && !results) {
+      return error ? null : (
+        <div className="grid h-[50vh] place-items-center text-white/60">
+          <div className="flex items-center gap-3 text-[15px]">
+            <Spinner /> {health && !health.results_ready ? 'No results yet. Run the experiment in Methodology.' : 'Loading…'}
+          </div>
+        </div>
+      )
+    }
+    return (
+      <>
+        {page === 'overview' && <Overview />}
+        {page === 'race' && <Race />}
+        {page === 'results' && <ResultsPage />}
+        {page === 'frontier' && <Frontier />}
+        {page === 'calibration' && <Calibration />}
+        {page === 'explain' && <Explain />}
+        {page === 'ablations' && <Ablations />}
+        {page === 'ask' && <AskJev />}
+        {page === 'laya' && <LayaLab />}
+        {page === 'usecases' && <UseCases />}
+        {page === 'prompt' && <PromptLayer />}
+        {page === 'decide' && <DecisionLab />}
+        {page === 'method' && <Methodology />}
+        {page === 'system' && <System />}
+      </>
+    )
+  })()
 
   return (
-    <Ctx.Provider value={{ results, health, reload }}>
-      <div className="flex min-h-screen">
-        <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r hairline bg-ink-900/60 backdrop-blur-xl lg:flex">
-          <div className="flex items-center gap-2.5 px-5 pb-6 pt-6">
-            <div className="glow-jev grid h-9 w-9 place-items-center rounded-xl bg-ink-800">
-              <svg viewBox="0 0 32 32" className="h-5 w-5">
-                <path
-                  d="M6 21l6-10 5 6 3.5-5 5.5 9"
-                  fill="none"
-                  stroke="#34d399"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-            <div>
-              <div className="text-[15px] font-semibold tracking-tight text-white">JEV Lab</div>
-              <div className="text-[11px] text-white/40">Calibrated reasoning control</div>
-            </div>
-          </div>
-          <nav className="flex-1 space-y-5 overflow-y-auto px-3">
-            {groups.map((g) => (
-              <div key={g}>
-                <div className="mb-1.5 px-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/30">{g}</div>
-                {NAV.filter((n) => n.group === g).map((n) => {
-                  const Icon = n.icon
-                  const active = page === n.id
-                  return (
-                    <button
-                      key={n.id}
-                      onClick={() => setPage(n.id)}
-                      className={clsx(
-                        'relative mb-0.5 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors',
-                        active ? 'text-white' : 'text-white/55 hover:bg-white/[0.03] hover:text-white/85',
-                      )}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="nav-active"
-                          className="absolute inset-0 rounded-lg border border-white/10 bg-white/[0.06]"
-                          transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                        />
-                      )}
-                      <Icon size={15} className={clsx('relative', active && 'text-jev')} />
-                      <span className="relative">{n.label}</span>
-                      {'badge' in n && (
-                        <span className="relative ml-auto flex items-center gap-1 rounded-full bg-jev/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-jev">
-                          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-jev" />
-                          {n.badge}
-                        </span>
-                      )}
-                    </button>
-                  )
-                })}
+    <MotionConfig reducedMotion="user">
+      <Ctx.Provider value={{ results, health, reload, modelState }}>
+        <LoadingBar />
+        <div className="flex min-h-screen">
+          <Sidebar page={page} setPage={setPage} health={health} />
+          <main className="min-w-0 flex-1">
+            <MobileTop health={health} />
+            <div className="mx-auto max-w-[1200px] px-5 pb-36 pt-6 lg:px-12 lg:pb-16 lg:pt-10">
+              <div className="mb-6 min-h-[18px]">
+                <TimingChip />
               </div>
-            ))}
-          </nav>
-          <div className="space-y-2 border-t hairline p-4 text-[11px]">
-            <StatusRow label="Experiment" ok={!!health?.results_ready} text={health?.results_ready ? 'results loaded' : 'not run'} />
-            <StatusRow
-              label="Ollama"
-              ok={!!health?.ollama.up}
-              text={health?.ollama.up ? `${health.ollama.models.length} models` : 'offline'}
-            />
-            <div className="flex items-center gap-2 pt-1 text-white/30">
-              <Gauge size={12} /> v1.0 · seed 42 · reproducible
-            </div>
-          </div>
-        </aside>
-
-        <main className="min-w-0 flex-1">
-          <MobileNav page={page} setPage={setPage} />
-          <div className="mx-auto max-w-[1320px] px-5 py-8 lg:px-10 lg:py-10">
-            {error && (
-              <div className="card mb-6 border-rose-400/30 p-4 text-[13px] text-rose-200">
-                Cannot reach the JEV Lab API ({error}). Start it with <code className="font-mono">uv run jev-lab</code>.
-              </div>
-            )}
-            {!results && !error ? (
-              <div className="grid h-[60vh] place-items-center text-white/50">
-                <div className="flex items-center gap-3 text-[13px]">
-                  <Spinner /> {health && !health.results_ready ? 'No results yet. Run the experiment (see Methodology).' : 'Loading experiment results…'}
+              {error && (
+                <div className="card mb-8 border-[#FF453A]/30 p-5 text-[15px] text-[#ffb3ae]">
+                  Cannot reach the JEV Lab API ({error}). Start it with <code className="font-mono">uv run jev-lab</code>.
                 </div>
-              </div>
-            ) : results ? (
-              <AnimatePresence mode="wait">
+              )}
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={page}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
+                  exit={{ opacity: 0, filter: 'blur(4px)', transition: { duration: 0.12 } }}
                 >
-                  {page === 'overview' && <Overview />}
-                  {page === 'race' && <Race />}
-                  {page === 'results' && <ResultsPage />}
-                  {page === 'frontier' && <Frontier />}
-                  {page === 'calibration' && <Calibration />}
-                  {page === 'explain' && <Explain />}
-                  {page === 'ablations' && <Ablations />}
-                  {page === 'ask' && <AskJev />}
-                  {page === 'laya' && <LayaLab />}
-                  {page === 'usecases' && <UseCases />}
-                  {page === 'prompt' && <PromptLayer />}
-                  {page === 'decide' && <DecisionLab />}
-                  {page === 'method' && <Methodology />}
+                  {body}
                 </motion.div>
               </AnimatePresence>
-            ) : null}
-          </div>
-        </main>
-      </div>
-    </Ctx.Provider>
+            </div>
+          </main>
+        </div>
+        <CapsuleBar page={page} setPage={setPage} />
+      </Ctx.Provider>
+    </MotionConfig>
   )
 }
 
-function StatusRow({ label, ok, text }: { label: string; ok: boolean; text: string }) {
+function LlmStatus({ health, className }: { health: Health | null; className?: string }) {
+  const l = llmInfo(health)
+  const prov = l.provider === 'groq' ? 'Groq' : l.provider === 'ollama' ? 'Ollama' : ''
+  const paused = l.provider === 'template'
+  const text = !health
+    ? 'connecting'
+    : paused
+      ? 'LLM paused · templates'
+      : l.up
+        ? [l.name.split(' · ')[0], prov, 'ready'].filter(Boolean).join(' · ')
+        : 'LLM offline'
   return (
-    <div className="flex items-center justify-between">
-      <span className="text-white/40">{label}</span>
-      <span className="flex items-center gap-1.5 text-white/65">
-        <span className={clsx('h-1.5 w-1.5 rounded-full', ok ? 'bg-jev' : 'bg-white/25')} />
-        {text}
-      </span>
+    <div className={clsx('flex items-center gap-2 text-[13px] text-white/60', className)}>
+      <span className={clsx('h-2 w-2 shrink-0 rounded-full', paused ? 'bg-[#FF9F0A]' : l.up ? 'bg-[#30D158]' : 'bg-white/30')} />
+      <span className="truncate">{text}</span>
     </div>
   )
 }
 
-function MobileNav({ page, setPage }: { page: PageId; setPage: (p: PageId) => void }) {
+function NavButton({ n, page, setPage }: { n: NavItem; page: PageId; setPage: (p: PageId) => void }) {
+  const Icon = n.icon
+  const active = page === n.id
   return (
-    <div className="sticky top-0 z-20 flex gap-1 overflow-x-auto border-b hairline bg-ink-900/90 px-3 py-2 backdrop-blur lg:hidden">
-      {NAV.map((n) => (
-        <button
-          key={n.id}
-          onClick={() => setPage(n.id)}
-          className={clsx(
-            'shrink-0 rounded-lg px-3 py-1.5 text-[12px]',
-            page === n.id ? 'bg-white/10 text-white' : 'text-white/50',
-          )}
-        >
-          {n.label}
-        </button>
-      ))}
+    <button
+      onClick={() => setPage(n.id)}
+      className={clsx(
+        'relative flex w-full items-center gap-3 rounded-full px-4 py-2.5 text-left text-[15px] transition-colors',
+        active ? 'font-semibold text-white' : 'text-white/60 hover:text-white',
+      )}
+    >
+      {active && <motion.span layoutId="nav-lens" className="absolute inset-0 rounded-full bg-white/[0.12]" transition={SPRING} />}
+      <Icon size={18} className="relative shrink-0" />
+      <span className="relative">{n.label}</span>
+    </button>
+  )
+}
+
+function ResearchGroup({ page, setPage }: { page: PageId; setPage: (p: PageId) => void }) {
+  const inside = RESEARCH.some((n) => n.id === page)
+  const [open, setOpen] = useState(inside)
+  useEffect(() => {
+    if (inside) setOpen(true)
+  }, [inside])
+  return (
+    <div>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-3 rounded-full px-4 py-2.5 text-left text-[15px] text-white/60 transition-colors hover:text-white"
+      >
+        <FlaskConical size={18} />
+        <span>Research</span>
+        <ChevronDown size={16} className={clsx('ml-auto transition-transform duration-300', open && 'rotate-180')} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="ml-3 border-l border-[#38383A] pl-2 pt-1">
+              {RESEARCH.map((n) => (
+                <NavButton key={n.id} n={n} page={page} setPage={setPage} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+function Sidebar({ page, setPage, health }: { page: PageId; setPage: (p: PageId) => void; health: Health | null }) {
+  return (
+    <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 flex-col px-4 pb-6 pt-8 lg:flex">
+      <div className="mb-8 px-4">
+        <div className="text-[22px] font-bold tracking-[-0.03em] text-white">JEV Lab</div>
+        <div className="text-[13px] text-white/50">One decision at a time.</div>
+      </div>
+      <nav className="flex-1 space-y-0.5 overflow-y-auto">
+        {PRODUCT.map((n) => (
+          <NavButton key={n.id} n={n} page={page} setPage={setPage} />
+        ))}
+        <div className="h-4" />
+        <ResearchGroup page={page} setPage={setPage} />
+      </nav>
+      <div className="space-y-1">
+        <NavButton n={SYSTEM} page={page} setPage={setPage} />
+        <LlmStatus health={health} className="px-4 pt-2" />
+      </div>
+    </aside>
+  )
+}
+
+function MobileTop({ health }: { health: Health | null }) {
+  return (
+    <div className="flex items-center justify-between px-5 pt-5 lg:hidden">
+      <div className="text-[20px] font-bold tracking-[-0.03em]">JEV Lab</div>
+      <LlmStatus health={health} />
+    </div>
+  )
+}
+
+function CapsuleTab({ label, icon: Icon, active, onClick }: { label: string; icon: LucideIcon; active: boolean; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      aria-current={active ? 'page' : undefined}
+      className={clsx(
+        'relative flex h-full flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-medium transition-colors',
+        active ? 'text-white' : 'text-white/60',
+      )}
+    >
+      {active && (
+        <motion.span
+          layoutId="capsule-lens"
+          className="absolute inset-0 rounded-full bg-white/[0.16] backdrop-blur-md"
+          style={{ boxShadow: '0 0 0 0.5px rgba(255,255,255,0.25) inset' }}
+          transition={SPRING}
+        />
+      )}
+      <Icon size={20} className="relative" />
+      <span className="relative">{label}</span>
+    </button>
+  )
+}
+
+/** Floating glass capsule: four product tabs + More. A lens pill slides between tabs. */
+function CapsuleBar({ page, setPage }: { page: PageId; setPage: (p: PageId) => void }) {
+  const [more, setMore] = useState(false)
+  const tabs = PRODUCT.slice(0, 4)
+  const inMore = !tabs.some((t) => t.id === page)
+  const go = (id: string) => {
+    setMore(false)
+    setPage(id)
+  }
+  return (
+    <div className="lg:hidden">
+      <AnimatePresence>
+        {more && (
+          <>
+            <motion.div
+              key="scrim"
+              className="fixed inset-0 z-30 bg-black/50"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMore(false)}
+            />
+            <motion.div
+              key="sheet"
+              className="glass fixed inset-x-5 bottom-[100px] z-40 max-h-[65vh] overflow-y-auto rounded-[28px] p-3"
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.97 }}
+              transition={SPRING}
+            >
+              {PRODUCT.slice(4).map((n) => (
+                <NavButton key={n.id} n={n} page={page} setPage={go} />
+              ))}
+              <div className="px-4 pb-1 pt-3 text-[13px] font-medium text-white/50">Research</div>
+              {RESEARCH.map((n) => (
+                <NavButton key={n.id} n={n} page={page} setPage={go} />
+              ))}
+              <div className="my-2 h-px bg-white/10" />
+              <NavButton n={SYSTEM} page={page} setPage={go} />
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+      <nav className="glass fixed inset-x-5 bottom-5 z-50 flex h-16 items-center gap-1 rounded-full p-1.5" aria-label="Primary">
+        {tabs.map((t) => (
+          <CapsuleTab key={t.id} label={t.short ?? t.label} icon={t.icon} active={page === t.id && !more} onClick={() => go(t.id)} />
+        ))}
+        <CapsuleTab label="More" icon={MoreHorizontal} active={inMore || more} onClick={() => setMore((m) => !m)} />
+      </nav>
     </div>
   )
 }

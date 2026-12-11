@@ -36,8 +36,7 @@ export default function ResultsPage() {
   return (
     <div>
       <PageHeader eyebrow="Evidence · held-out companies" title="Five conditions. One variable.">
-        {r.summary.selfgate.n_episodes} episodes per condition ({r.benchmark.split_sizes.test} test tasks × {r.meta.eval_seeds.length} seeds), on companies the gate never
-        saw in training. Error bars are 95% bootstrap confidence intervals over tasks.
+        {r.summary.selfgate.n_episodes} episodes per condition on companies the gate never saw. Bars show 95% bootstrap intervals.
       </PageHeader>
 
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -106,10 +105,10 @@ export default function ResultsPage() {
 
 const REAL_ORDER = ['selfgate_real', 'selfgate_sim', 'jevgate', 'jev_escalate_real']
 const REAL_COLORS: Record<string, string> = {
-  selfgate_real: '#fb923c',
-  selfgate_sim: '#f5a524',
-  jevgate: '#34d399',
-  jev_escalate_real: '#38bdf8',
+  selfgate_real: '#FF9F0A',
+  selfgate_sim: '#8E8E93',
+  jevgate: '#FFFFFF',
+  jev_escalate_real: '#C7C7CC',
 }
 
 function RealLLM() {
