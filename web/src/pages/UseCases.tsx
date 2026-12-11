@@ -127,11 +127,10 @@ export default function UseCases({ id }: { id: string }) {
   return (
     <div>
       <PageHeader eyebrow="Use case" title={uc?.title ?? 'Loading…'}>
-        Pick a role and ask. Roles are simulated and all data is synthetic; decisions are advisory.
+        Simulated roles · synthetic data · advisory decisions
       </PageHeader>
       {!list.length && !err && <Spinner />}
 
-      {uc && <div className="mb-2 text-[13px] text-white/55">{uc.blurb}</div>}
 
       {overview && chartRows.length > 0 && (
         <Card className="mb-6">
@@ -347,7 +346,7 @@ function Result({ res }: { res: any }) {
       )}
 
       <Card>
-        <CardHeader icon={<Brain size={14} />} title="How the controller got there" subtitle={`${G.label} chose each step from 15 live numbers about the run`} />
+        <CardHeader icon={<Brain size={14} />} title="How the controller got there" subtitle={G.label} />
         <ol className="space-y-2">
           {res.steps.map((s: any, i: number) => (
             <li key={i} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-2.5">

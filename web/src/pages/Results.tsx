@@ -35,9 +35,7 @@ export default function ResultsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Evidence · held-out companies" title="Five conditions. One variable.">
-        {r.summary.selfgate.n_episodes} episodes per condition on companies the gate never saw. Bars show 95% bootstrap intervals.
-      </PageHeader>
+      <PageHeader eyebrow="Evidence · held-out companies" title="Results" />
 
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <Legend items={ORDER.map((c) => ({ label: `${r.conditions[c].short} · ${label(c)}`, color: COND_COLORS[c] }))} />
@@ -132,7 +130,7 @@ function RealLLM() {
     <Card>
       <CardHeader
         title={`Real-LLM validation · ${x.meta.model}`}
-        subtitle={`The main comparison re-run with a real local LLM deciding every step, on all ${x.meta.n_tasks} held-out test questions. ${passed} of ${x.hypotheses.length} hypotheses hold.`}
+        subtitle={`${x.meta.n_tasks} held-out questions · ${passed}/${x.hypotheses.length} hypotheses hold`}
         right={<Badge tone={passed === x.hypotheses.length ? 'good' : 'warn'}>{passed}/{x.hypotheses.length} supported</Badge>}
       />
       <Legend items={REAL_ORDER.map((c) => ({ label: `${x.conditions[c].short} · ${x.conditions[c].label}`, color: REAL_COLORS[c] }))} />
@@ -243,7 +241,6 @@ function Distribution() {
     <Card>
       <CardHeader
         title="Per-episode distribution"
-        subtitle="JEV doesn't just shift the mean. It removes the LLM's long tail of slow, expensive runs."
         right={
           <Segmented
             value={metric}
@@ -322,7 +319,7 @@ function ActionMix() {
   })
   return (
     <Card>
-      <CardHeader title="What each gate spends its steps on" subtitle="Share of actions. CONTINUE is 'thinking more' with no new information." />
+      <CardHeader title="What each gate spends its steps on" />
       <div className="h-[230px]">
         <ResponsiveContainer>
           <BarChart data={data} layout="vertical" margin={{ left: 10, right: 10 }}>
@@ -354,7 +351,6 @@ function ByType() {
       <CardHeader
         icon={<BarChart3 size={14} />}
         title="Where the gains come from"
-        subtitle="LLM self-gate vs JEV by question type. Hard multi-document and causal questions are where JEV's discipline matters most."
       />
       <div className="overflow-x-auto">
         <table className="w-full text-[12.5px]">
@@ -413,7 +409,7 @@ function HypothesisTable() {
   const { results: r } = useLab()
   return (
     <Card>
-      <CardHeader title="Statistical detail" subtitle="B = LLM self-gate, C = JEV-gate. Δ = C − B, paired by task." />
+      <CardHeader title="Statistical detail" />
       <div className="overflow-x-auto">
         <table className="w-full text-[12.5px]">
           <thead>

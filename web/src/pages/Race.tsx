@@ -56,13 +56,9 @@ export default function Race() {
   const raf = useRef<number>(0)
 
   const llmI = llmInfo(health)
-  const ollamaModels: string[] = llmI.up ? llmI.models : []
-
+  // The race starts on the simulated gate; the live Groq model is offered only when it is really live.
+  const ollamaModels: string[] = llmI.up && llmI.provider === 'groq' ? llmI.models : []
   const picked = useRef(false)
-  useEffect(() => {
-    if (!picked.current && ollamaModels[0]) setBackend(ollamaModels[0])
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ollamaModels[0]])
 
   const run = async () => {
     setLoading(true)
@@ -121,10 +117,7 @@ export default function Race() {
             {backend === 'sim' ? 'Simulated LLM gate · JEV is real' : `Real LLM: ${backend}`}
           </Badge>
         }
-      >
-
-        Same question, same tools. Only the component that decides the next step differs. Click a JEV step to see why.
-      </PageHeader>
+      />
 
       {/* Controls */}
       <Card className="mb-5">
@@ -461,7 +454,7 @@ function Inspector({ step, onClose }: { step: Step; onClose: () => void }) {
               Why JEV chose <span style={{ color: ACTION_COLORS[step.action] }}>{step.action}</span> at step {step.index + 1}
             </>
           }
-          subtitle={`Decided in ${fmt.ms(step.gate_ms)} from 15 structured features. No raw chain-of-thought is read.`}
+          subtitle={`Decided in ${fmt.ms(step.gate_ms)}`}
           right={
             <button onClick={onClose} className="text-[12px] text-white/40 hover:text-white">
               close
@@ -545,7 +538,6 @@ function Verdict({ data }: { data: RaceResult }) {
         <CardHeader
           icon={<Trophy size={14} />}
           title={`Verdict: JEV wins ${jevWins} of ${rows.length} metrics on this question`}
-          subtitle="The oracle knows the hidden ground truth and shows the best achievable result."
         />
         <div className="overflow-x-auto">
           <table className="w-full text-[12.5px]">

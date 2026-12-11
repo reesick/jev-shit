@@ -12,9 +12,7 @@ export default function Methodology() {
 
   return (
     <div>
-      <PageHeader eyebrow="Methodology · reproducibility · limitations" title="How the evidence was produced.">
-        One command, one seed. What was run, what was assumed, what is not proven.
-      </PageHeader>
+      <PageHeader eyebrow="Methodology · reproducibility · limitations" title="Methodology" />
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Card>
@@ -101,7 +99,7 @@ export default function Methodology() {
         </Card>
 
         <Card>
-          <CardHeader icon={<ShieldAlert size={14} />} title="Assumptions & limitations" subtitle="What a careful reviewer should know." />
+          <CardHeader icon={<ShieldAlert size={14} />} title="Assumptions & limitations" />
           <ul className="space-y-2.5 text-[12.5px] leading-relaxed text-white/60">
             <li>
               <b className="text-white/85">The environment is simulated.</b> Retrieval outcomes and the LLM self-gate's behaviour come from an

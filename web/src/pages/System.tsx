@@ -33,7 +33,6 @@ export default function System() {
           <RefreshCw size={14} /> Refresh
         </button>
       }>
-        What is loaded, what it costs, and how long recent calls took.
       </PageHeader>
 
       <h2 className="mb-3 px-1 text-[13px] font-medium text-white/60">Switches</h2>

@@ -74,9 +74,7 @@ export default function LayaLab() {
 
   return (
     <div>
-      <PageHeader eyebrow="Playground · Laya + JEV · no LLM needed" title="Laya Lab. Same question, two decision-makers.">
-        Same question, two decision-makers. Every run is live and needs no LLM.
-      </PageHeader>
+      <PageHeader eyebrow="Playground · Laya + JEV · no LLM needed" title="Laya Lab" />
 
       {blocked && (
         <Card className="mb-5 border-amber-400/25">
@@ -87,7 +85,7 @@ export default function LayaLab() {
       )}
 
       <Card className="mb-6">
-        <CardHeader icon={<Compass size={14} />} title="Your question" subtitle="Pick a preset or type your own. Ctrl+Enter runs it." />
+        <CardHeader icon={<Compass size={14} />} title="Your question" />
         <textarea
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -143,7 +141,7 @@ export default function LayaLab() {
 
       {history.length > 1 && (
         <Card className="mt-6">
-          <CardHeader title="This session" subtitle="Click one to look at it again." />
+          <CardHeader title="This session" />
           <div className="space-y-1">
             {history.map((h) => (
               <button key={h.q} onClick={() => { setQ(h.q); setRes(h.res) }} className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left text-[12.5px] text-white/65 hover:bg-white/[0.04]">

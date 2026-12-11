@@ -24,15 +24,12 @@ export default function Ablations() {
 
   return (
     <div>
-      <PageHeader eyebrow="Ablations & generalization" title="What actually makes JEV work?">
-        Each design choice removed in turn, re-measured on held-out companies.
-      </PageHeader>
+      <PageHeader eyebrow="Ablations & generalization" title="Ablations" />
 
       <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
         <Card>
           <CardHeader
             title="Training signal: imitation vs hindsight"
-            subtitle="The original design copied the LLM's decisions. Hindsight relabeling learns the optimal decision instead, and DAgger fixes compounding errors."
           />
           <div className="space-y-3">
             {labels.map((l: any, i: number) => (
@@ -62,7 +59,7 @@ export default function Ablations() {
         </Card>
 
         <Card>
-          <CardHeader title="DAgger rounds" subtitle="Each round: JEV acts, its own visited states are relabeled, the model retrains." />
+          <CardHeader title="DAgger rounds" />
           <div className="h-[230px]">
             <ResponsiveContainer>
               <LineChart data={r.training.dagger} margin={{ left: -12, right: 10, top: 6 }}>
@@ -87,7 +84,7 @@ export default function Ablations() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         <Card>
-          <CardHeader title="Feature-group ablation" subtitle="Retrain without one group of state features. A big drop means JEV depends on that signal." />
+          <CardHeader title="Feature-group ablation" />
           <div className="h-[250px]">
             <ResponsiveContainer>
               <BarChart data={A.features} margin={{ left: -10, right: 8 }}>
@@ -110,7 +107,7 @@ export default function Ablations() {
         </Card>
 
         <Card>
-          <CardHeader title="Learning curve" subtitle="How many labeled states does JEV need?" />
+          <CardHeader title="Learning curve" />
           <div className="h-[250px]">
             <ResponsiveContainer>
               <LineChart data={A.learning_curve} margin={{ left: -10, right: 12 }}>
@@ -131,7 +128,7 @@ export default function Ablations() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.3fr_1fr]">
         <Card>
-          <CardHeader title="Model size: S / M / L" subtitle="Bigger isn't better here. M is the sweet spot of accuracy, calibration and latency." />
+          <CardHeader title="Model size: S / M / L" />
           <table className="w-full text-[12.5px]">
             <thead>
               <tr className="text-left text-[11px] uppercase tracking-wider text-white/35">
@@ -162,7 +159,7 @@ export default function Ablations() {
         </Card>
 
         <Card>
-          <CardHeader title="Cross-sector generalization" subtitle="Train on one sector, test on another. Decision accuracy vs the oracle." />
+          <CardHeader title="Cross-sector generalization" />
           <Generalization gen={r.generalization} />
         </Card>
       </div>

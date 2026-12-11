@@ -91,9 +91,7 @@ export default function AskJev() {
 
   return (
     <div>
-      <PageHeader eyebrow="Playground · five domains · real LLM" title="Ask JEV anything. Watch who decides better.">
-        Same question, same LLM, two decision-makers. See who decides better.
-      </PageHeader>
+      <PageHeader eyebrow="Playground · five domains · real LLM" title="Ask JEV" />
 
       {health && !llm.up && (
         <Card className="mb-8 border-[#FF9F0A]/30">
@@ -125,7 +123,7 @@ export default function AskJev() {
       </div>
 
       <Card className="mb-6">
-        <CardHeader icon={<BookOpen size={14} />} title="Your question" subtitle="Pick a reference question (scored against a known answer) or type your own." />
+        <CardHeader icon={<BookOpen size={14} />} title="Your question" />
         <textarea
           value={q}
           onChange={(e) => setQ(e.target.value)}

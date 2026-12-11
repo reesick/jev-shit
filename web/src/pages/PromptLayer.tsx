@@ -54,12 +54,10 @@ export default function PromptLayer() {
 
   return (
     <div>
-      <PageHeader eyebrow="Decision layer for LLMs · same engine as the Chrome extension" title="Prompt Layer. Turn any prompt into decisions.">
-        Turn a prompt into decisions and context. Same engine as the Chrome extension.
-      </PageHeader>
+      <PageHeader eyebrow="Decision layer for LLMs · same engine as the Chrome extension" title="Prompt Layer" />
 
       <Card className="mb-6">
-        <CardHeader icon={<Layers size={14} />} title="Your prompt" subtitle="What you would type into ChatGPT. Ctrl+Enter runs it." />
+        <CardHeader icon={<Layers size={14} />} title="Your prompt" />
         <textarea
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
@@ -163,7 +161,6 @@ export default function PromptLayer() {
             <CardHeader
               icon={<Puzzle size={14} />}
               title="What goes into ChatGPT"
-              subtitle="Your prompt, then the JEV block. This is exactly what the extension inserts."
               right={
                 <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[12px] text-white/70 hover:text-white">
                   {copied ? <Check size={13} className="text-jev" /> : <ClipboardCopy size={13} />} {copied ? 'Copied' : 'Copy'}

@@ -101,7 +101,6 @@ export default function Overview() {
         <Card>
           <CardHeader
             title="Hypothesis scoreboard"
-            subtitle="Pre-registered claims, tested on held-out companies with paired Wilcoxon tests and 4,000-sample bootstrap CIs."
             right={<Badge tone="good">{supported} / 6</Badge>}
           />
           <div className="divide-y divide-white/[0.06]">
@@ -131,7 +130,7 @@ export default function Overview() {
 
         <div className="grid gap-6">
           <Card>
-            <CardHeader title="At a million queries a day" subtitle="Projected from the measured per-query means." icon={<Zap size={14} />} />
+            <CardHeader title="At a million queries a day" icon={<Zap size={14} />} />
             <div className="grid grid-cols-2 gap-4">
               <BigStat label="Saved per day" value={`$${fmt.big(eff.saving_per_million_usd)}`} />
               <BigStat label="Compute-hours saved" value={fmt.big(eff.latency_saved_hours_per_million)} />

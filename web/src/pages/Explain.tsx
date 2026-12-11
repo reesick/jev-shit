@@ -53,9 +53,7 @@ export default function Explain() {
   const ex = r.explainability
   return (
     <div>
-      <PageHeader eyebrow="Glass-box control" title="Every decision JEV makes can be explained.">
-        Exact Shapley values explain every action. No surrogate model.
-      </PageHeader>
+      <PageHeader eyebrow="Glass-box control" title="Explainability" />
 
       <WhatIf />
 
@@ -80,7 +78,6 @@ function Importance() {
     <Card>
       <CardHeader
         title="Global feature importance"
-        subtitle="Mean |SHAP| over every test decision. Which signals does JEV actually use?"
       />
       <div className="mb-3">
         <Segmented
@@ -121,7 +118,6 @@ function PolicyMaps({ maps }: { maps: any[] }) {
     <Card>
       <CardHeader
         title="Learned policy map"
-        subtitle="JEV's chosen action across the state space. Opacity shows confidence. The decision boundaries are learned, not hand-written."
       />
       <div className="mb-4 flex flex-wrap gap-2">
         {maps.map((mm, k) => (
@@ -206,7 +202,6 @@ function WhatIf() {
       <CardHeader
         icon={<Wand2 size={14} />}
         title="What-If playground"
-        subtitle="Drag any state feature and watch the real JEV model re-decide, with its explanation, in under a millisecond."
         right={
           <div className="flex flex-wrap gap-1.5">
             {Object.keys(PRESETS).map((p) => (

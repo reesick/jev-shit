@@ -29,9 +29,7 @@ export default function Calibration() {
 
   return (
     <div>
-      <PageHeader eyebrow="Can JEV's confidence be trusted?" title="Calibration: when JEV says 90%, it's right about 90% of the time.">
-        Confidence decides escalation, so it has to mean something. Measured on {r.benchmark.test_states.toLocaleString()} unseen decisions.
-      </PageHeader>
+      <PageHeader eyebrow="Can JEV's confidence be trusted?" title="Calibration" />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label="Expected calibration error" value={cal.ece} format={(v) => v.toFixed(3)} sub={<>uncalibrated {raw.ece.toFixed(3)} · target ≤ 0.05</>} />
@@ -42,7 +40,7 @@ export default function Calibration() {
 
       <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
         <Card>
-          <CardHeader title="Reliability diagram" subtitle="Each point is a confidence bin (bins with fewer than 5 decisions hidden). On the diagonal = perfectly calibrated. Below = over-confident." />
+          <CardHeader title="Reliability diagram" />
           <div className="h-[340px]">
             <ResponsiveContainer>
               <ComposedChart margin={{ top: 10, right: 16, left: -8, bottom: 4 }}>
@@ -79,7 +77,7 @@ export default function Calibration() {
 
         <div className="space-y-6">
           <Card>
-            <CardHeader title="Confidence histogram" subtitle="JEV is decisive: most decisions are made with high confidence." />
+            <CardHeader title="Confidence histogram" />
             <div className="h-[150px]">
               <ResponsiveContainer>
                 <BarChart data={hist} margin={{ left: -20, right: 4 }}>
@@ -121,7 +119,7 @@ export default function Calibration() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_1fr]">
         <Card>
-          <CardHeader title="Confusion matrix" subtitle="Rows: the oracle's optimal action. Columns: what JEV chose." />
+          <CardHeader title="Confusion matrix" />
           <Confusion cm={cls.confusion} classes={cls.classes} />
         </Card>
         <Card>

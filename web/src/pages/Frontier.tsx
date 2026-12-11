@@ -32,13 +32,11 @@ export default function Frontier() {
 
   return (
     <div>
-      <PageHeader eyebrow="Confidence-aware cascade" title="When should JEV ask the LLM for help?">
-        τ = 0 is JEV alone. τ = 1 is the LLM alone. Between them, JEV asks only when unsure.
-      </PageHeader>
+      <PageHeader eyebrow="Confidence-aware cascade" title="Escalation frontier" />
 
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <Card>
-          <CardHeader title="Cost–quality frontier" subtitle="Each dot on the green curve is one τ. Reference systems are plotted for scale." />
+          <CardHeader title="Cost–quality frontier" />
           <div className="h-[380px]">
             <ResponsiveContainer>
               <ComposedChart margin={{ top: 10, right: 20, left: 0, bottom: 10 }}>
