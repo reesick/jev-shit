@@ -183,6 +183,13 @@ def _clean_answer(q: dict[str, Any], ans: Any) -> dict[str, Any]:
             if isinstance(v, dict):
                 v = {kk: round(float(vv), 4) for kk, vv in v.items()}
             out[k] = v
+    # Laya keys a score's probabilities by level index ("0", "1", ...): show the level names.
+    crit = q.get("criteria")
+    if q["type"] == "score" and isinstance(crit, list) and isinstance(out.get("probabilities"), dict):
+        out["probabilities"] = {
+            (crit[int(k)] if str(k).isdigit() and int(k) < len(crit) else k): v
+            for k, v in out["probabilities"].items()
+        }
     return out
 
 

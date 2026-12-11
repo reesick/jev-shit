@@ -75,7 +75,7 @@ def main() -> int:
         ("predict rejects missing features", "POST", "/api/predict", {"features": {}}, (422,), lambda j: True),
         ("domains", "GET", "/api/domains", None, (200,), lambda j: isinstance(j, list) and len(j) == 5),
         ("ask rejects bad gate", "POST", "/api/ask", {"question": "hello there", "gate": "nope"}, (422,), lambda j: True),
-        ("ask (jev, needs Ollama)", "POST", "/api/ask", {"question": "What are the symptoms of dengue fever?", "gate": "jev"}, (200, *down), lambda j: True),
+        ("ask (jev + LLM)", "POST", "/api/ask", {"question": "What are the symptoms of dengue fever?", "gate": "jev"}, (200, *down), lambda j: True),
         ("experiment status", "GET", "/api/experiment/status", None, (200,), lambda j: isinstance(j, dict)),
         ("dashboard index", "GET", "/", None, (200,), lambda j: isinstance(j, str) and "<div id=\"root\"" in j),
         ("laya status", "GET", "/api/laya/status", None, (200,), has("installed", "jev_ready")),
