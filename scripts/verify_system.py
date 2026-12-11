@@ -63,7 +63,7 @@ def main() -> int:
     down = (503,) if not a.ollama else ()
 
     checks: list[tuple[str, str, str, Any, tuple[int, ...], Callable[[Any], bool]]] = [
-        ("health", "GET", "/api/health", None, (200,), has("results_ready", "ollama")),
+        ("health", "GET", "/api/health", None, (200,), has("results_ready", "llm")),
         ("live", "GET", "/api/health/live", None, (200,), lambda j: True),
         ("ready", "GET", "/api/health/ready", None, (200,), lambda j: True),
         ("version", "GET", "/api/version", None, (200,), lambda j: isinstance(j, dict)),
@@ -76,11 +76,11 @@ def main() -> int:
         ("domains", "GET", "/api/domains", None, (200,), lambda j: isinstance(j, list) and len(j) == 5),
         ("ask rejects bad gate", "POST", "/api/ask", {"question": "hello there", "gate": "nope"}, (422,), lambda j: True),
         ("ask (jev, needs Ollama)", "POST", "/api/ask", {"question": "What are the symptoms of dengue fever?", "gate": "jev"}, (200, *down), lambda j: True),
-        ("decide (needs Ollama)", "POST", "/api/decide", {"question": "Should I buy or rent a house?"}, (200, *down, 502), lambda j: True),
         ("experiment status", "GET", "/api/experiment/status", None, (200,), lambda j: isinstance(j, dict)),
         ("dashboard index", "GET", "/", None, (200,), lambda j: isinstance(j, str) and "<div id=\"root\"" in j),
         ("laya status", "GET", "/api/laya/status", None, (200,), has("installed", "jev_ready")),
         ("use cases list", "GET", "/api/usecases", None, (200,), lambda j: isinstance(j, (list, dict))),
+        ("system paths", "GET", "/api/system/paths", None, (200,), has("database", "models")),
         ("prompt health", "GET", "/api/prompt/health", None, (200,), lambda j: isinstance(j, dict)),
         ("prompt decisions", "POST", "/api/prompt/decisions",
          {"prompt": "What are the symptoms of dengue, and how much is a 5 lakh loan EMI at 9% for 5 years?"},

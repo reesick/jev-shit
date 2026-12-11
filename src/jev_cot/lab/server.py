@@ -6,12 +6,11 @@ FastAPI backend for the JEV Lab dashboard.
     uv run jev-lab            # runs the experiment if needed, serves UI on :8000
 
 Endpoints (all JSON):
-    GET  /api/health              service, artifact and Ollama status
+    GET  /api/health              service, artifact and LLM status
     GET  /api/results             the full experiment results
     GET  /api/tasks               held-out test tasks for the Live Race
     POST /api/race                run Self-Gate vs JEV on one task, step-by-step traces
     POST /api/predict             What-If: JEV's decision + SHAP for an arbitrary state
-    POST /api/decide              Decision Assistant (local Ollama logprob scorer)
     POST /api/experiment/run      re-run the whole experiment in the background
     GET  /api/experiment/status   progress log of that run
     GET  /api/domains             Ask JEV knowledge bases and reference questions
@@ -120,16 +119,6 @@ app.include_router(usecases_api.router)
 app.include_router(prompt_api.router)
 
 
-def ollama_status() -> dict[str, Any]:
-    try:
-        r = requests.get(f"{OLLAMA_HOST}/api/tags", timeout=5)
-        r.raise_for_status()
-        models = [m["name"] for m in r.json().get("models", [])]
-        return {"up": True, "host": OLLAMA_HOST, "models": models}
-    except (requests.RequestException, ValueError, KeyError):
-        return {"up": False, "host": OLLAMA_HOST, "models": []}
-
-
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     return {
@@ -137,8 +126,7 @@ def health() -> dict[str, Any]:
         "results_ready": S.results is not None,
         "model_ready": S.model is not None,
         "generated_at": S.results["meta"]["generated_at"] if S.results else None,
-        "ollama": (oll := ollama_status()),
-        "llm": llm.status(oll),
+        "llm": llm.status(),
         "features": features.snapshot(),
         "experiment_running": S.running,
         "version": VERSION,
@@ -231,9 +219,8 @@ def race(req: RaceRequest) -> dict[str, Any]:
     if req.llm == "sim":
         llm_gate: Any = SelfGateSim()
     else:
-        provider, _ = llm.resolve(req.llm)
-        if provider == "ollama" and not ollama_status()["up"]:
-            raise HTTPException(503, "No LLM is available: start Ollama or set GROQ_API_KEY.")
+        if not (llm.template_mode() or llm.groq_key()):
+            raise HTTPException(503, "No LLM is available: set GROQ_API_KEY in .env.")
         llm_gate = OllamaSelfGate(model=req.llm, host=OLLAMA_HOST)
     t0 = time.perf_counter()
     try:
@@ -296,50 +283,6 @@ def predict(req: PredictRequest) -> dict[str, Any]:
     }
 
 
-class DecideRequest(BaseModel):
-    question: str = Field(..., min_length=3, max_length=1000)
-    model: str = "llama3.2:3b"
-    n_permutations: int = Field(3, ge=1, le=6)
-
-
-@app.post("/api/decide")
-def decide(req: DecideRequest) -> dict[str, Any]:
-    from jev_cot.decision.jev_local import LocalJev
-    from jev_cot.decision.pipeline import answer
-    from jev_cot.errors import JevCotError
-    from jev_cot.models.llm.client import LLMClient
-
-    if llm.resolve(req.model)[0] == "groq":
-        raise HTTPException(
-            422,
-            "The Decision Lab scores answer options with token log-probabilities from a local "
-            "Ollama model, which Groq does not provide. Pick an Ollama model here.",
-        )
-    t0 = time.perf_counter()
-    try:
-        jev = LocalJev(model=req.model, host=OLLAMA_HOST, n_permutations=req.n_permutations)
-        res = answer(req.question, LLMClient(f"ollama/{req.model}", max_tokens=400), jev)
-    except JevCotError as exc:
-        raise HTTPException(502, str(exc)) from exc
-    d = res.decision
-    return {
-        "routed_to_jev": res.routed_to_jev,
-        "answer": res.answer,
-        "decision": None
-        if d is None
-        else {
-            "options": list(d.options),
-            "probabilities": d.probabilities,
-            "choice": d.choice,
-            "confidence": d.confidence,
-            "model": d.model,
-            "latency_ms": d.latency_ms,
-            "n_samples": d.n_samples,
-        },
-        "wall_ms": (time.perf_counter() - t0) * 1000,
-    }
-
-
 @app.get("/api/domains")
 def domains() -> list[dict[str, Any]]:
     from jev_cot.lab.domains import public_domains
@@ -351,7 +294,7 @@ class AskRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=500)
     domain: str = "auto"
     gate: str = Field("jev", pattern="^(jev|llm|laya)$")
-    model: str = "auto"  # "auto" = Groq 70B when GROQ_API_KEY is set, else Ollama
+    model: str = "auto"  # Groq (JEV_GROQ_MODEL); "template" mode answers offline
     tau: float = Field(0.0, ge=0.0, le=1.0)
 
 
@@ -380,7 +323,7 @@ def ask_endpoint(req: AskRequest) -> dict[str, Any]:
     except llm.LLMError as exc:
         raise HTTPException(502, str(exc)) from exc
     except requests.ConnectionError as exc:
-        raise HTTPException(503, "No LLM is available: start Ollama or set GROQ_API_KEY.") from exc
+        raise HTTPException(503, "No LLM is available: set GROQ_API_KEY in .env.") from exc
     except requests.RequestException as exc:
         raise HTTPException(502, f"LLM call failed: {exc}") from exc
 
@@ -396,10 +339,53 @@ def models_status() -> dict[str, Any]:
     return {
         "models": REGISTRY.snapshot(),
         "llm": {
-            "provider": provider if (provider == "groq" or ollama_status()["up"]) else None,
+            "provider": provider if (llm.template_mode() or llm.groq_key()) else None,
             "model": name,
-            "configured": bool(llm.groq_key()) or ollama_status()["up"],
+            "configured": bool(llm.groq_key()),
         },
+    }
+
+
+def _dir_mb(p: Any) -> float | None:
+    from pathlib import Path
+
+    p = Path(p)
+    if not p.exists():
+        return None
+    files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file() and not f.is_symlink()]
+    return round(sum(f.stat().st_size for f in files) / 1e6, 1)
+
+
+@app.get("/api/system/paths")
+def system_paths() -> dict[str, Any]:
+    """Where every model and dataset the server uses lives on disk."""
+    from pathlib import Path
+
+    from jev_cot.lab import store
+
+    hub = Path(
+        os.environ.get("HF_HUB_CACHE")
+        or Path(os.environ.get("HF_HOME") or Path.home() / ".cache" / "huggingface") / "hub"
+    )
+    laya_dir = hub / "models--convaiinnovations--laya"
+    jev_dir = ARTIFACTS / "jev_model"
+    db = store.summary()
+    return {
+        "database": db,
+        "models": [
+            {"name": "JEV gate (XGBoost)", "path": str(jev_dir / "booster.json"),
+             "size_mb": _dir_mb(jev_dir), "enabled": features.jev_enabled()},
+            {"name": f"Laya ({os.environ.get('JEV_LAYA_MODEL', 'english')})", "path": str(laya_dir),
+             "size_mb": _dir_mb(laya_dir), "enabled": features.laya_enabled()},
+            {"name": f"Groq {llm.groq_model()}", "path": llm.GROQ_URL, "size_mb": None,
+             "enabled": bool(llm.groq_key()) and not llm.template_mode()},
+        ],
+        "rag": {
+            "knowledge_base": f"{db['path']} :: kb_passages",
+            "use_cases": f"{db['path']} :: <use_case>__<table>",
+            "index": "BM25, built in memory from the database when the server starts",
+        },
+        "results": str(ARTIFACTS),
     }
 
 

@@ -45,7 +45,6 @@ ENDPOINTS: list[tuple[str, str]] = [
     ("/api/usecases/institution/ask", "question"),
     ("/api/usecases/marketing/ask", "question"),
     ("/api/usecases/healthcare/ask", "question"),
-    ("/api/decide", "question"),
 ]
 
 

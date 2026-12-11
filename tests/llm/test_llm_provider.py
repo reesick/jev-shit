@@ -36,16 +36,16 @@ def groq_off(monkeypatch: pytest.MonkeyPatch) -> None:
         ("auto", ("groq", "llama-3.3-70b-versatile")),
         ("", ("groq", "llama-3.3-70b-versatile")),
         ("groq/llama-3.1-8b-instant", ("groq", "llama-3.1-8b-instant")),
-        ("llama3.2:3b", ("ollama", "llama3.2:3b")),
+        ("llama3.2:3b", ("groq", "llama-3.3-70b-versatile")),  # Groq is the only live provider
     ],
 )
 def test_resolve_with_groq(groq_on: None, model: str, expected: tuple[str, str]) -> None:
     assert llm.resolve(model) == expected
 
 
-def test_auto_falls_back_to_ollama_without_key(groq_off: None) -> None:
-    assert llm.resolve("auto")[0] == "ollama"
-    assert llm.default_model() == "llama3.2:3b"
+def test_no_key_still_resolves_to_groq_and_reports_down(groq_off: None) -> None:
+    assert llm.resolve("auto")[0] == "groq"
+    assert llm.status()["up"] is False
 
 
 def test_groq_request_shape_and_result(groq_on: None, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -94,13 +94,13 @@ def test_no_provider_at_all_is_unavailable(groq_off: None, monkeypatch: pytest.M
 
 
 def test_status_lists_groq_first(groq_on: None) -> None:
-    st = llm.status({"up": True, "models": ["llama3.2:3b"]})
+    st = llm.status()
     assert st["up"] and st["provider"] == "groq"
-    assert st["models"] == ["groq/llama-3.3-70b-versatile", "llama3.2:3b"]
+    assert st["models"] == ["groq/llama-3.3-70b-versatile"]
 
 
 def test_status_down_without_any_provider(groq_off: None) -> None:
-    assert llm.status({"up": False, "models": []}) == {"up": False, "provider": None, "model": None, "models": []}
+    assert llm.status() == {"up": False, "provider": None, "model": None, "models": []}
 
 
 def test_reasoning_model_gets_low_effort_and_room_to_answer(
@@ -150,4 +150,4 @@ def test_live_mode_never_falls_back_to_templates(groq_on: None, monkeypatch: pyt
     assert llm.resolve("auto")[0] == "groq"
     with pytest.raises(llm.LLMError):
         llm.generate("Passages:\n[1] x\n\nQuestion: y\nAnswer:", model="auto", host="", max_tokens=50)
-    assert llm.status({"up": False, "models": []})["provider"] == "groq"
+    assert llm.status()["provider"] == "groq"

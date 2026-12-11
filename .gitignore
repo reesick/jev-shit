@@ -71,3 +71,4 @@ web/dist/
 
 # Regression loop output (regenerated every run)
 artifacts/regression/
+data/jev.db

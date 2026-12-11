@@ -65,7 +65,7 @@ def test_reword_passes_text_through() -> None:
 
 
 def test_status_reports_template() -> None:
-    assert llm.status({"up": False, "models": []}) == {
+    assert llm.status() == {
         "up": True,
         "provider": "template",
         "model": "template",

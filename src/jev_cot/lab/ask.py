@@ -129,12 +129,11 @@ class BM25:
 
 
 def _build() -> BM25:
-    ps = []
-    for dom, d in DOMAINS.items():
-        for di, (doc, texts) in enumerate(d["docs"].items()):
-            for j, t in enumerate(texts):
-                ps.append(Passage(f"{dom}-{di}-{j}", dom, doc, t, toks(f"{doc} {t}")))
-    return BM25(ps)
+    """BM25 over the knowledge base stored in data/jev.db (table kb_passages)."""
+    from jev_cot.lab import store
+
+    rows = store.load_kb()
+    return BM25([Passage(r["id"], r["domain"], r["doc"], r["text"], toks(f"{r['doc']} {r['text']}")) for r in rows])
 
 
 INDEX = _build()

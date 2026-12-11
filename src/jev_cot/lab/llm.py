@@ -4,9 +4,9 @@ jev_cot.lab.llm
 One place for every LLM call JEV Lab makes (Ask JEV answers, the LLM self-gate, the Live Race
 with a real model, use-case phrasing).
 
-* Model names starting with ``groq/`` go to Groq's OpenAI-compatible API (hosted Llama 3.3 70B by
-  default). ``"auto"`` or an empty name means Groq when ``GROQ_API_KEY`` is set, else Ollama.
-* Anything else is an Ollama model name served by the local Ollama host.
+* Groq is the only live provider (OpenAI-compatible API, ``JEV_GROQ_MODEL``, default gpt-oss-120b).
+  Any model name resolves to it; ``groq/<id>`` picks a specific Groq model.
+* ``JEV_LLM_MODE=template`` pauses every call and answers from templates, with no network.
 
 The API key is read from the environment (``.env`` is loaded once) and is never logged, echoed or
 returned. Each call is timed and counted in ``models.REGISTRY`` so the dashboard can show it.
@@ -72,9 +72,7 @@ def groq_model() -> str:
 
 def default_model() -> str:
     """The model the UI should offer first."""
-    if template_mode():
-        return "template"
-    return f"{GROQ_PREFIX}{groq_model()}" if groq_key() else "llama3.2:3b"
+    return "template" if template_mode() else f"{GROQ_PREFIX}{groq_model()}"
 
 
 def resolve(model: str | None) -> tuple[str, str]:
@@ -82,11 +80,9 @@ def resolve(model: str | None) -> tuple[str, str]:
     if template_mode():  # paused: no call leaves the machine, whatever model was asked for
         return "template", "template"
     m = (model or "").strip()
-    if m in ("", "auto"):
-        return ("groq", groq_model()) if groq_key() else ("ollama", "llama3.2:3b")
     if m.startswith(GROQ_PREFIX):
         return "groq", m[len(GROQ_PREFIX) :] or groq_model()
-    return "ollama", m
+    return "groq", groq_model()
 
 
 @dataclass
@@ -146,27 +142,6 @@ def generate(
         text = _clean(str(data["choices"][0]["message"]["content"] or "").strip())
         usage = data.get("usage") or {}
         tin, tout = int(usage.get("prompt_tokens") or len(prompt) // 4), int(usage.get("completion_tokens") or 0)
-    else:
-        try:
-            r = requests.post(
-                f"{host}/api/generate",
-                json={
-                    "model": name,
-                    "prompt": prompt,
-                    "stream": False,
-                    "options": {"temperature": temperature, "num_predict": max_tokens},
-                },
-                timeout=180,
-            )
-        except requests.ConnectionError as exc:
-            raise LLMUnavailable(
-                "No LLM is available: Ollama is not running and GROQ_API_KEY is not set."
-            ) from exc
-        if not r.ok:
-            raise LLMError(f"Ollama returned HTTP {r.status_code} for model {name}.")
-        data = r.json()
-        text = str(data.get("response", "")).strip()
-        tin, tout = int(data.get("prompt_eval_count") or len(prompt) // 4), int(data.get("eval_count") or 0)
     ms = (time.perf_counter() - t0) * 1000
     label = "Templates (LLM paused)" if provider == "template" else f"{name} ({provider})"
     models.REGISTRY.record_call(f"llm:{provider}", ms, label=label, kind="llm")
@@ -174,22 +149,13 @@ def generate(
     return Completion(text, ms, tin, tout, provider, name)
 
 
-def status(ollama: dict[str, Any]) -> dict[str, Any]:
-    """Provider-neutral LLM status for /api/health. ``ollama`` is the existing Ollama probe."""
+def status() -> dict[str, Any]:
+    """LLM status for /api/health."""
     if template_mode():
         return {"up": True, "provider": "template", "model": "template", "models": ["template"]}
-    models_list: list[str] = []
-    if groq_key():
-        models_list.append(f"{GROQ_PREFIX}{groq_model()}")
-    if ollama.get("up"):
-        models_list += list(ollama.get("models") or [])
-    provider = "groq" if groq_key() else ("ollama" if ollama.get("up") else None)
-    return {
-        "up": bool(models_list),
-        "provider": provider,
-        "model": default_model() if models_list else None,
-        "models": models_list,
-    }
+    up = bool(groq_key())
+    return {"up": up, "provider": "groq" if up else None, "model": default_model() if up else None,
+            "models": [default_model()] if up else []}
 
 
 # ── template mode ────────────────────────────────────────────────────────────

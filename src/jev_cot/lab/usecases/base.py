@@ -346,7 +346,9 @@ class _Run:
 class Engine:
     def __init__(self, uc: UseCase) -> None:
         self.uc = uc
-        self.data = uc.build_data(uc.seed)
+        from jev_cot.lab import store
+
+        self.data = store.load_use_case(uc)  # data/jev.db, built from build_data on first use
         self.corpus = Corpus(uc, self.data)
         self._questions = uc.questions(self.data)
 
