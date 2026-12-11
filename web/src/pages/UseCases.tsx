@@ -19,9 +19,10 @@ const GATES = [
   { id: 'baseline', label: 'Retrieve then stop', color: '#AEAEB2' },
 ] as const
 
-export default function UseCases() {
+export default function UseCases({ id }: { id: string }) {
   const [list, setList] = useState<any[]>([])
-  const [ucId, setUcId] = useState<string>('')
+  const [ucId, setUcId] = useState<string>(id)
+  useEffect(() => setUcId(id), [id])
   const [overview, setOverview] = useState<any>(null)
   const [qs, setQs] = useState<any>(null)
   const [evalData, setEvalData] = useState<any>(null)
@@ -40,7 +41,6 @@ export default function UseCases() {
     api<any[]>('/api/usecases')
       .then((l) => {
         setList(l)
-        if (l.length) setUcId((cur) => cur || l[0].id)
       })
       .catch((e) => setErr(String(e.message ?? e)))
   }, [])
@@ -68,6 +68,16 @@ export default function UseCases() {
       setUser(first.sample_users?.[0]?.user_id ?? '')
     }
   }, [ucId]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The use case list arrives after the first render: make sure the role belongs to this use case.
+  useEffect(() => {
+    const u = list.find((x) => x.id === ucId)
+    if (u && !u.roles.includes(role)) {
+      setRole(u.roles[0])
+      setDept('')
+      setUser(u.sample_users?.[0]?.user_id ?? '')
+    }
+  }, [list, ucId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (overview?.chart?.series?.length && !metric) setMetric(overview.chart.series[0].key)
@@ -116,40 +126,10 @@ export default function UseCases() {
 
   return (
     <div>
-      <PageHeader eyebrow="Use cases · decision layer for LLMs · no LLM needed" title="Turn questions about your data into decisions.">
-        Pick a use case and a role, then ask. JEV decides each step and returns decisions with owners and evidence.
+      <PageHeader eyebrow="Use case" title={uc?.title ?? 'Loading…'}>
+        Pick a role and ask. Roles are simulated and all data is synthetic; decisions are advisory.
       </PageHeader>
-
-      <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Use case">
-        {list.map((u) => (
-          <button
-            key={u.id}
-            role="tab"
-            aria-selected={u.id === ucId}
-            onClick={() => setUcId(u.id)}
-            className={clsx(
-              'rounded-xl border px-4 py-2 text-left text-[13px] transition-colors',
-              u.id === ucId ? 'border-jev/50 bg-jev/[0.07] text-white' : 'border-white/10 bg-white/[0.03] text-white/60 hover:text-white',
-            )}
-          >
-            <div className="font-semibold">{u.title}</div>
-            <div className="font-mono text-[10px] text-white/35">{u.n_questions} presets · {u.roles.length} roles</div>
-          </button>
-        ))}
-        {!list.length && !err && <Spinner />}
-      </div>
-
-      {uc && (
-        <Card className="mb-5 border-amber-400/20">
-          <div className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-amber-100/80">
-            <ShieldAlert size={15} className="mt-0.5 shrink-0" />
-            <div>
-              <b>Roles are simulated.</b> You choose the role yourself, there is no login or authentication. This demo shows data filtering by role, not
-              security. All data is synthetic. <b>Decisions are advisory:</b> a person must review before acting.
-            </div>
-          </div>
-        </Card>
-      )}
+      {!list.length && !err && <Spinner />}
 
       {uc && <div className="mb-2 text-[13px] text-white/55">{uc.blurb}</div>}
 
@@ -201,7 +181,7 @@ export default function UseCases() {
                 }}
                 className={clsx('rounded-lg border px-3 py-1.5 text-[12.5px] capitalize', role === r ? 'border-jev/40 bg-jev/10 text-white' : 'border-white/10 bg-white/[0.03] text-white/55 hover:text-white')}
               >
-                {meta.roles?.[r]?.label ?? r}
+                {meta.roles?.[r]?.label ?? (r.length <= 3 ? r.toUpperCase() : r.replace(/_/g, ' '))}
               </button>
             ))}
             {groups.length > 0 && (
@@ -403,18 +383,23 @@ function Result({ res }: { res: any }) {
   )
 }
 
+// Two result formats exist: institution (per-gate rates) and marketing/healthcare (jev.summary).
+function evalRows(ev: any) {
+  return Object.entries(ev.gates ?? {}).map(([g, s]: [string, any]) => {
+    const m = s.summary
+    return m
+      ? { g, correct: m.decisions_match_reference / Math.max(1, m.questions), path: m.full_match_rate, steps: m.mean_steps, ms: m.mean_decision_ms, conf: null, n: m.questions }
+      : { g, correct: s.perfect_rate, path: s.exact_path_rate, steps: s.mean_steps, ms: s.median_decision_ms, conf: s.mean_min_confidence, n: s.n }
+  })
+}
+
 function Evaluation({ ev }: { ev: any }) {
-  const rows = Object.entries(ev.gates ?? {}) as [string, any][]
-  const weak = Object.entries(ev.by_intent ?? {})
-    .filter(([, v]: any) => (v.jev?.perfect ?? 1) < 1)
-    .map(([k]) => k.replace(/_/g, ' '))
+  const rows = evalRows(ev)
+  const n = ev.meta?.n_questions ?? rows[0]?.n ?? 0
+  const when = String(ev.meta?.generated_at ?? ev.generated ?? '').slice(0, 10)
   return (
     <Card>
-      <CardHeader
-        icon={<Gauge size={14} />}
-        title="Measured on this use case"
-        subtitle={`${ev.meta.n_questions} preset questions against a rule-based reference · ${String(ev.meta.generated_at).slice(0, 10)}`}
-      />
+      <CardHeader icon={<Gauge size={14} />} title="Measured on this use case" subtitle={`${n} preset questions against a rule-based reference · ${when}`} />
       <div className="overflow-x-auto">
         <table className="w-full text-left text-[12.5px]">
           <thead>
@@ -423,31 +408,30 @@ function Evaluation({ ev }: { ev: any }) {
               <th className="py-2 pr-3 text-right font-medium">Correct decisions</th>
               <th className="py-2 pr-3 text-right font-medium">Expected path</th>
               <th className="py-2 pr-3 text-right font-medium">Steps</th>
-              <th className="py-2 pr-3 text-right font-medium">Median deciding</th>
+              <th className="py-2 pr-3 text-right font-medium">Deciding</th>
               <th className="py-2 pr-3 text-right font-medium">Confidence</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map(([g, s]) => (
-              <tr key={g} className="border-t border-white/[0.06] text-white/80">
-                <td className="py-2 pr-3 font-medium">{GATES.find((x) => x.id === g)?.label ?? g}</td>
-                <td className="py-2 pr-3 text-right font-mono">{fmt.pct(s.perfect_rate, 0)}</td>
-                <td className="py-2 pr-3 text-right font-mono">{fmt.pct(s.exact_path_rate, 0)}</td>
-                <td className="py-2 pr-3 text-right font-mono">{s.mean_steps}</td>
-                <td className="py-2 pr-3 text-right font-mono">{fmt.ms(s.median_decision_ms)}</td>
-                <td className="py-2 pr-3 text-right font-mono">{s.mean_min_confidence == null ? '–' : fmt.pct(s.mean_min_confidence, 0)}</td>
+            {rows.map((r) => (
+              <tr key={r.g} className="border-t border-white/[0.06] text-white/80">
+                <td className="py-2 pr-3 font-medium">{GATES.find((x) => x.id === r.g)?.label ?? r.g}</td>
+                <td className="py-2 pr-3 text-right font-mono">{fmt.pct(r.correct, 0)}</td>
+                <td className="py-2 pr-3 text-right font-mono">{fmt.pct(r.path, 0)}</td>
+                <td className="py-2 pr-3 text-right font-mono">{r.steps}</td>
+                <td className="py-2 pr-3 text-right font-mono">{fmt.ms(r.ms)}</td>
+                <td className="py-2 pr-3 text-right font-mono">{r.conf == null ? '–' : fmt.pct(r.conf, 0)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <Explainer title="Read this honestly">
-        JEV was trained on {ev.meta.jev_trained_on}. Here it transfers well but not perfectly
-        {weak.length ? `: it missed the comparison step on ${weak.join(' and ')}` : ''}. Laya, used zero-shot as the step controller, tends to stop at once, so it
-        computes nothing; its strength is routing the question ({ev.router.laya ? fmt.pct(ev.router.laya.accuracy, 0) : 'n/a'} vs {fmt.pct(ev.router.rules.accuracy, 0)} for plain
-        keywords on {ev.router.n} phrasings). "Retrieve then stop" is what a plain RAG pipeline does: it finds records but never runs the analysis. These
-        are results on synthetic data with a rule-based reference, not a claim about real institutions.
-      </Explainer>
+      <div className="mt-3">
+        <Explainer title="Read this honestly">
+          JEV was not retrained for this use case. Synthetic data, rule-based reference: these numbers show transfer, not a claim about real
+          organisations. "Retrieve then stop" is what plain RAG does: it finds records but never runs the analysis.
+        </Explainer>
+      </div>
     </Card>
   )
 }

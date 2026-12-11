@@ -50,7 +50,6 @@ export function friendlyLabel(path: string, body?: unknown): string {
   if (p === '/api/predict') return 'JEV deciding'
   if (p === '/api/race') return b.llm && b.llm !== 'sim' ? `${modelShort(String(b.llm))} racing` : 'Racing the gates'
   if (p === '/api/ask') return b.gate === 'jev' ? 'JEV deciding' : `${modelShort(String(b.model ?? 'LLM'))} writing`
-  if (p === '/api/decide') return `${modelShort(String(b.model ?? 'LLM'))} scoring options`
   if (p.startsWith('/api/usecases/')) return p.endsWith('/ask') ? 'JEV deciding' : 'Loading use case'
   if (p.startsWith('/api/experiment')) return 'Running experiment'
   if (p === '/api/domains') return 'Loading domains'
@@ -143,30 +142,20 @@ export async function api<T = any>(path: string, body?: unknown, opts?: { quiet?
   }
 }
 
-/* ---------- LLM provider info (health.llm, falling back to health.ollama) ---------- */
+/* ---------- LLM provider info (health.llm: Groq, or templates when paused) ---------- */
 
 export type LlmInfo = { up: boolean; provider: string | null; model: string | null; models: string[]; name: string }
 export function llmInfo(health: any): LlmInfo {
   const l = health?.llm
-  const src = l ?? health?.ollama
-  const models: string[] = [...(src?.models ?? [])]
-  // Groq 70B first, then other Groq models, then local.
-  const rank = (m: string) => (/^groq\/.*70b/i.test(m) ? 0 : /^groq\//.test(m) ? 1 : /70b/i.test(m) ? 2 : 3)
-  models.sort((a, b) => rank(a) - rank(b))
-  const provider: string | null = l ? (l.provider ?? null) : src?.up ? 'ollama' : null
+  const models: string[] = [...(l?.models ?? [])]
+  const provider: string | null = l?.provider ?? null
   const model: string | null = models[0] ?? l?.model ?? null
-  const prov = provider === 'groq' ? 'Groq' : provider === 'ollama' ? 'Ollama' : null
   return {
-    up: !!src?.up,
+    up: !!l?.up,
     provider,
     model,
     models,
-    name:
-      provider === 'template'
-        ? 'LLM paused · templates'
-        : src?.up && model
-          ? `${modelShort(model)}${prov ? ` · ${prov}` : ''}`
-          : 'No LLM',
+    name: provider === 'template' ? 'LLM paused · templates' : l?.up && model ? `${modelShort(model)} · Groq` : 'No LLM',
   }
 }
 

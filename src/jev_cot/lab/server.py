@@ -352,7 +352,8 @@ def _dir_mb(p: Any) -> float | None:
     p = Path(p)
     if not p.exists():
         return None
-    files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file() and not f.is_symlink()]
+    # The Hugging Face cache links snapshot files to shared blobs: follow each link once.
+    files = {f.resolve() for f in ([p] if p.is_file() else p.rglob("*")) if f.resolve().is_file()}
     return round(sum(f.stat().st_size for f in files) / 1e6, 1)
 
 
@@ -368,6 +369,8 @@ def system_paths() -> dict[str, Any]:
         or Path(os.environ.get("HF_HOME") or Path.home() / ".cache" / "huggingface") / "hub"
     )
     laya_dir = hub / "models--convaiinnovations--laya"
+    snaps = sorted((laya_dir / "snapshots").glob("*/model.safetensors"))
+    laya_weights = snaps[0].resolve() if snaps else laya_dir
     jev_dir = ARTIFACTS / "jev_model"
     db = store.summary()
     return {
@@ -375,7 +378,10 @@ def system_paths() -> dict[str, Any]:
         "models": [
             {"name": "JEV gate (XGBoost)", "path": str(jev_dir / "booster.json"),
              "size_mb": _dir_mb(jev_dir), "enabled": features.jev_enabled()},
-            {"name": f"Laya ({os.environ.get('JEV_LAYA_MODEL', 'english')})", "path": str(laya_dir),
+            {"name": f"Laya ({os.environ.get('JEV_LAYA_MODEL', 'english')} weights)",
+             "path": str(laya_weights), "size_mb": _dir_mb(laya_weights),
+             "enabled": features.laya_enabled()},
+            {"name": "Laya cache folder (config, tokenizer, links)", "path": str(laya_dir),
              "size_mb": _dir_mb(laya_dir), "enabled": features.laya_enabled()},
             {"name": f"Groq {llm.groq_model()}", "path": llm.GROQ_URL, "size_mb": None,
              "enabled": bool(llm.groq_key()) and not llm.template_mode()},

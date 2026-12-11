@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { RefreshCw } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useLab } from '../App'
 import { useActivity } from '../components/chrome'
 import { Card, GroupList, PageHeader } from '../components/ui'
-import { clock, llmInfo, modelShort, parseServerTime } from '../lib/lib'
+import { api, clock, llmInfo, modelShort, parseServerTime } from '../lib/lib'
 
 function ago(iso: string | null) {
   if (!iso) return 'never'
@@ -19,6 +21,10 @@ export default function System() {
   const llm = llmInfo(health)
   const features: { jev?: boolean; laya?: boolean; llm_mode?: string } | undefined = health?.features
   const { status, unavailable, loading } = modelState
+  const [paths, setPaths] = useState<any>(null)
+  useEffect(() => {
+    api('/api/system/paths').then(setPaths).catch(() => setPaths(null))
+  }, [])
 
   return (
     <div>
@@ -42,10 +48,32 @@ export default function System() {
         then restart the server.
       </p>
 
+      <h2 className="mb-3 px-1 text-[13px] font-medium text-white/60">Where everything lives</h2>
+      {paths ? (
+        <GroupList className="mb-8">
+          <PathRow k="Database (SQLite)" path={paths.database.path} meta={`${paths.database.size_mb} MB`} />
+          {Object.entries(paths.database.tables as Record<string, Record<string, number>>).map(([g, t]) => (
+            <div key={g} className="px-5 py-3 text-[13px]">
+              <div className="text-white/80">{g === 'knowledge_base' ? 'RAG knowledge base' : g}</div>
+              <div className="mt-0.5 font-mono text-[12px] text-white/45">
+                {Object.entries(t).map(([n, c]) => `${g === 'knowledge_base' ? n : `${g}__${n}`} (${c.toLocaleString()})`).join(' · ')}
+              </div>
+            </div>
+          ))}
+          {paths.models.map((m: any) => (
+            <PathRow key={m.name} k={m.name} path={m.path} meta={[m.size_mb !== null ? `${m.size_mb} MB` : null, m.enabled ? 'on' : 'off'].filter(Boolean).join(' · ')} />
+          ))}
+          <PathRow k="RAG index" path={paths.rag.index} />
+          <PathRow k="Experiment results" path={paths.results} />
+        </GroupList>
+      ) : (
+        <Card className="mb-8 text-[15px] text-white/60">Loading paths…</Card>
+      )}
+
       <h2 className="mb-3 px-1 text-[13px] font-medium text-white/60">Language model</h2>
       <GroupList className="mb-8">
         <Row k="Status" v={<Dot ok={llm.up && llm.provider !== 'template'} text={llm.provider === 'template' ? 'Paused' : llm.up ? 'Ready' : 'Offline'} />} />
-        <Row k="Provider" v={llm.provider ? (llm.provider === 'groq' ? 'Groq' : llm.provider === 'ollama' ? 'Ollama (local)' : llm.provider === 'template' ? 'Templates (no LLM calls)' : llm.provider) : '–'} />
+        <Row k="Provider" v={llm.provider ? (llm.provider === 'groq' ? 'Groq' : llm.provider === 'template' ? 'Templates (no LLM calls)' : llm.provider) : '–'} />
         <Row k="Model" v={llm.provider === 'template' ? '–' : llm.model ? `${modelShort(llm.model)} · ${llm.model}` : '–'} />
         <Row k="Available" v={llm.models.length ? String(llm.models.length) : '0'} />
       </GroupList>
@@ -109,6 +137,17 @@ export default function System() {
   )
 }
 
+function PathRow({ k, path, meta }: { k: string; path: string; meta?: string }) {
+  return (
+    <div className="px-5 py-3">
+      <div className="flex items-baseline justify-between gap-4 text-[15px]">
+        <span className="text-white">{k}</span>
+        {meta && <span className="shrink-0 text-[13px] text-white/50">{meta}</span>}
+      </div>
+      <div className="mt-0.5 select-all break-all font-mono text-[12px] text-white/45">{path}</div>
+    </div>
+  )
+}
 function Row({ k, v }: { k: string; v: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4 px-5 py-3.5 text-[15px]">

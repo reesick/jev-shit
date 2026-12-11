@@ -106,7 +106,7 @@ export default function Methodology() {
             <li>
               <b className="text-white/85">The environment is simulated.</b> Retrieval outcomes and the LLM self-gate's behaviour come from an
               explicit, seeded model (deliberation habit, noisy self-assessment, over-retrieval, occasional missed calculations). JEV itself is a
-              real trained model. The Live Race can swap the simulated gate for a <i>real</i> local LLM via Ollama.
+              real trained model. The Live Race can swap the simulated gate for a <i>real</i> LLM (Groq).
             </li>
             <li>
               <b className="text-white/85">The corpus is synthetic.</b> Passages are generated and labelled as such. Pointing the same

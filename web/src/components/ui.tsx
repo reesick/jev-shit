@@ -57,11 +57,10 @@ export function PageHeader({
   right?: ReactNode
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4" data-eyebrow={eyebrow}>
       <div className="max-w-3xl">
-        <div className="mb-2 text-[13px] font-medium text-white/60">{eyebrow.split(' · ')[0]}</div>
-        <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-white">{title}</h1>
-        {children && <p className="mt-3 line-clamp-3 text-[15px] leading-snug text-white/60">{children}</p>}
+        <h1 className="text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-white">{title}</h1>
+        {children && <p className="mt-1.5 line-clamp-2 text-[14px] leading-snug text-white/55">{children}</p>}
       </div>
       {right}
     </div>
@@ -187,15 +186,16 @@ export function Segmented<T extends string>({
   )
 }
 
+/** Help text stays out of the way: a one-line toggle, opened on demand. */
 export function Explainer({ title = 'How to read this', children }: { title?: string; children: ReactNode }) {
   return (
-    <div className="flex gap-3 rounded-2xl bg-white/[0.05] p-4 text-[13px] leading-snug text-white/60">
-      <Info size={16} className="mt-0.5 shrink-0 text-white/50" />
-      <div>
-        <span className="font-semibold text-white/85">{title}. </span>
-        {children}
-      </div>
-    </div>
+    <details className="group text-[13px] leading-snug text-white/55">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-white/45 transition-colors hover:text-white/80">
+        <Info size={14} className="shrink-0" />
+        {title}
+      </summary>
+      <div className="mt-2 rounded-2xl bg-white/[0.05] p-4">{children}</div>
+    </details>
   )
 }
 

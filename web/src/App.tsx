@@ -7,11 +7,12 @@ import {
   ChevronDown,
   Cpu,
   FlaskConical,
-  Layers,
+  GraduationCap,
+  HeartPulse,
   LayoutDashboard,
+  Megaphone,
   MessagesSquare,
   MoreHorizontal,
-  Scale,
   SlidersHorizontal,
   Sparkles,
   Swords,
@@ -25,7 +26,6 @@ import { api, llmInfo, type Results } from './lib/lib'
 import Ablations from './pages/Ablations'
 import AskJev from './pages/AskJev'
 import Calibration from './pages/Calibration'
-import DecisionLab from './pages/DecisionLab'
 import Explain from './pages/Explain'
 import Frontier from './pages/Frontier'
 import LayaLab from './pages/LayaLab'
@@ -40,8 +40,7 @@ import ResultsPage from './pages/Results'
 export type Health = {
   results_ready: boolean
   generated_at: string | null
-  ollama: { up: boolean; models: string[]; host: string }
-  llm?: { up: boolean; provider: 'groq' | 'ollama' | null; model: string | null; models: string[] }
+  llm?: { up: boolean; provider: 'groq' | 'template' | null; model: string | null; models: string[] }
   experiment_running: boolean
 }
 
@@ -57,15 +56,17 @@ export const useLab = () => useContext(Ctx)
 type NavItem = { id: string; label: string; short?: string; icon: LucideIcon }
 // Product pages first; research / evidence pages are collapsed under one group.
 const PRODUCT: NavItem[] = [
-  { id: 'usecases', label: 'Use Cases', short: 'Cases', icon: Layers },
+  { id: 'institution', label: 'College', short: 'College', icon: GraduationCap },
+  { id: 'marketing', label: 'Marketing', short: 'Market', icon: Megaphone },
+  { id: 'healthcare', label: 'Hospital', short: 'Hospital', icon: HeartPulse },
   { id: 'prompt', label: 'Prompt Layer', short: 'Prompt', icon: Sparkles },
   { id: 'ask', label: 'Ask JEV', short: 'Ask', icon: MessagesSquare },
   { id: 'laya', label: 'Laya Lab', short: 'Laya', icon: Brain },
-  { id: 'decide', label: 'Decision Lab', icon: Scale },
-  { id: 'race', label: 'Live Race', icon: Swords },
 ]
+const USE_CASES = new Set(['institution', 'marketing', 'healthcare'])
 const RESEARCH: NavItem[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'race', label: 'Live Race', icon: Swords },
   { id: 'results', label: 'Results', icon: Activity },
   { id: 'frontier', label: 'Escalation Frontier', icon: SlidersHorizontal },
   { id: 'calibration', label: 'Calibration', icon: Target },
@@ -81,7 +82,7 @@ type PageId = string
 function usePage(): [PageId, (p: PageId) => void] {
   const read = () => {
     const id = window.location.hash.replace('#/', '')
-    return ALL.some((n) => n.id === id) ? id : 'usecases'
+    return ALL.some((n) => n.id === id) ? id : 'institution'
   }
   const [page, setPage] = useState<PageId>(read)
   useEffect(() => {
@@ -145,9 +146,8 @@ export default function App() {
         {page === 'ablations' && <Ablations />}
         {page === 'ask' && <AskJev />}
         {page === 'laya' && <LayaLab />}
-        {page === 'usecases' && <UseCases />}
+        {USE_CASES.has(page) && <UseCases id={page} />}
         {page === 'prompt' && <PromptLayer />}
-        {page === 'decide' && <DecisionLab />}
         {page === 'method' && <Methodology />}
         {page === 'system' && <System />}
       </>
@@ -192,7 +192,7 @@ export default function App() {
 
 function LlmStatus({ health, className }: { health: Health | null; className?: string }) {
   const l = llmInfo(health)
-  const prov = l.provider === 'groq' ? 'Groq' : l.provider === 'ollama' ? 'Ollama' : ''
+  const prov = l.provider === 'groq' ? 'Groq' : ''
   const paused = l.provider === 'template'
   const text = !health
     ? 'connecting'
