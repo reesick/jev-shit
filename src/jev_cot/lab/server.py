@@ -346,6 +346,47 @@ def models_status() -> dict[str, Any]:
     }
 
 
+class System1Request(BaseModel):
+    example_id: str | None = None
+    text: str | None = Field(None, min_length=2, max_length=2000)
+    llm: bool = True  # also run System 2 (the LLM) on the same input
+
+
+@app.get("/api/system1/examples")
+def system1_examples() -> list[dict[str, Any]]:
+    from jev_cot.lab import system1
+
+    return system1.public_examples()
+
+
+@app.post("/api/system1/run")
+def system1_run(req: System1Request) -> dict[str, Any]:
+    """The same input through System 1 (Laya, typed JSON decisions) and System 2 (the LLM)."""
+    from jev_cot.lab import system1
+    from jev_cot.lab.laya_gate import LayaUnavailable
+
+    ex = system1.example(req.example_id) if req.example_id else None
+    if req.example_id and ex is None:
+        raise HTTPException(404, f"unknown example {req.example_id}")
+    if ex is None and not req.text:
+        raise HTTPException(422, "give example_id or text")
+    text = req.text or ex["text"]  # type: ignore[index]
+    questions = (ex or system1.EXAMPLES[0])["questions"]
+    out: dict[str, Any] = {"text": text}
+    try:
+        out["system1"] = system1.run_system1(text, questions)
+    except LayaUnavailable as exc:
+        out["system1"] = {"error": str(exc)}
+    if req.llm:
+        try:
+            out["system2"] = system1.run_system2(text, questions)
+        except llm.LLMUnavailable as exc:
+            out["system2"] = {"error": str(exc)}
+        except llm.LLMError as exc:
+            out["system2"] = {"error": f"LLM call failed: {exc}"}
+    return out
+
+
 def _dir_mb(p: Any) -> float | None:
     from pathlib import Path
 

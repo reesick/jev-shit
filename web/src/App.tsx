@@ -17,6 +17,7 @@ import {
   Sparkles,
   Swords,
   Target,
+  Zap,
   type LucideIcon,
 } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
@@ -34,6 +35,7 @@ import Overview from './pages/Overview'
 import PromptLayer from './pages/PromptLayer'
 import Race from './pages/Race'
 import System from './pages/System'
+import System1 from './pages/System1'
 import UseCases from './pages/UseCases'
 import ResultsPage from './pages/Results'
 
@@ -56,6 +58,7 @@ export const useLab = () => useContext(Ctx)
 type NavItem = { id: string; label: string; short?: string; icon: LucideIcon }
 // Product pages first; research / evidence pages are collapsed under one group.
 const PRODUCT: NavItem[] = [
+  { id: 'system1', label: 'System 1', short: 'Sys 1', icon: Zap },
   { id: 'institution', label: 'College', short: 'College', icon: GraduationCap },
   { id: 'marketing', label: 'Marketing', short: 'Market', icon: Megaphone },
   { id: 'healthcare', label: 'Hospital', short: 'Hospital', icon: HeartPulse },
@@ -150,6 +153,7 @@ export default function App() {
         {page === 'prompt' && <PromptLayer />}
         {page === 'method' && <Methodology />}
         {page === 'system' && <System />}
+        {page === 'system1' && <System1 />}
       </>
     )
   })()
