@@ -28,8 +28,9 @@ EXAMPLES: list[dict[str, Any]] = [
         "text": "Congratulations! You have won a free iPhone 16. Click this link within 24 hours to claim your prize.",
         "questions": {
             "spam": {"type": "noul", "instructions": "Is this message spam?"},
-            "action": {"type": "choice", "instructions": "What should I do with it?",
-                       "criteria": {"delete": "throw it away", "reply": "answer it", "click": "open the link"}},
+            "action": {"type": "choice", "instructions": "How should a careful person handle this message?",
+                       "criteria": {"ignore_and_delete": "fake prizes, urgent deadlines and unknown links are scams",
+                                    "respond": "a normal message that needs an answer"}},
         },
     },
     {
@@ -40,7 +41,7 @@ EXAMPLES: list[dict[str, Any]] = [
         "questions": {
             "sentiment": {"type": "choice", "instructions": "How does the customer feel?",
                           "criteria": {"positive": "happy", "neutral": "mixed or flat", "negative": "unhappy"}},
-            "will_return": {"type": "noul", "instructions": "Will this customer come back?"},
+            "enjoyed_visit": {"type": "noul", "instructions": "Did the customer enjoy the visit?"},
         },
     },
     {
@@ -49,7 +50,9 @@ EXAMPLES: list[dict[str, Any]] = [
         "use_case": "Gut decision",
         "text": "Dark clouds outside, 80% chance of rain this afternoon, and I am walking 2 km to college.",
         "questions": {
-            "take_umbrella": {"type": "noul", "instructions": "Should I take an umbrella?"},
+            "rain_likely": {"type": "noul", "instructions": "Is it likely to rain on the person while they walk?"},
+            "carry": {"type": "choice", "instructions": "What should the person carry?",
+                      "criteria": {"umbrella": "rain is likely", "sunglasses": "sunny and dry", "nothing": "weather is fine"}},
         },
     },
     {
@@ -58,7 +61,7 @@ EXAMPLES: list[dict[str, Any]] = [
         "use_case": "Gut decision",
         "text": "Message from my manager at 11 pm: the payment server is down, are you available right now?",
         "questions": {
-            "reply_now": {"type": "noul", "instructions": "Should I reply immediately?"},
+            "reply_now": {"type": "noul", "instructions": "Is this an urgent request that needs an answer now?"},
             "urgency": {"type": "score", "instructions": "How urgent is it?",
                         "criteria": ["can wait", "soon", "right now"]},
         },
@@ -90,16 +93,12 @@ EXAMPLES: list[dict[str, Any]] = [
                 "fee overdue by 45 days, no counselling sessions so far.",
         "questions": {
             "risk_level": {"type": "choice", "instructions": "How likely is this student to drop out?",
-                           "criteria": {"low": "on track", "medium": "some warning signs",
-                                        "high": "several serious warning signs"}},
-            "intervention": {"type": "choice", "instructions": "What should the college do first?",
-                             "criteria": {"mentor_call": "a mentor calls the student this week",
-                                          "remedial_classes": "enrol in remedial classes",
-                                          "fee_support": "offer a fee plan or scholarship",
-                                          "no_action": "nothing needed"}},
-            "needs_counselling": {"type": "noul", "instructions": "Should the student be referred to counselling?"},
+                           "criteria": {"low": "good attendance, no backlogs, stable grades",
+                                        "medium": "one warning sign",
+                                        "high": "low attendance, backlogs, falling grades and unpaid fees"}},
+            "struggling": {"type": "noul", "instructions": "Is this student struggling?"},
             "urgency": {"type": "score", "instructions": "How soon should someone act?",
-                        "criteria": ["this month", "this week", "today"]},
+                        "criteria": ["no rush", "this month", "this week"]},
         },
     },
     {
@@ -110,9 +109,10 @@ EXAMPLES: list[dict[str, Any]] = [
                 "Click-through rate has fallen three weeks in a row. Two brand-safety flags last week.",
         "questions": {
             "action": {"type": "choice", "instructions": "What should the marketing team do with this campaign?",
-                       "criteria": {"pause": "stop spending now", "reallocate": "move budget to better channels",
-                                    "scale": "increase the budget", "keep": "leave it as it is"}},
-            "brand_risk": {"type": "noul", "instructions": "Is there a brand-safety risk?"},
+                       "criteria": {"pause": "return on ad spend is far below the floor and performance keeps falling",
+                                    "reallocate": "slightly below target, other channels do better",
+                                    "scale": "return is well above target", "keep": "on target"}},
+            "brand_risk": {"type": "noul", "instructions": "Has the campaign been flagged for brand safety?"},
             "urgency": {"type": "score", "instructions": "How urgent is the decision?",
                         "criteria": ["can wait", "this week", "today"]},
         },
@@ -124,12 +124,11 @@ EXAMPLES: list[dict[str, Any]] = [
         "text": "Ward 3 is at 96% bed occupancy with 4 admissions waiting in the emergency department "
                 "and only 2 discharges expected tonight. Two nurses are on leave.",
         "questions": {
-            "surge_plan": {"type": "noul", "instructions": "Should the surge plan be activated?"},
+            "over_capacity": {"type": "noul", "instructions": "Is the ward over capacity, with more patients waiting than beds freeing up?"},
             "first_step": {"type": "choice", "instructions": "What should the ward manager do first?",
-                           "criteria": {"expedite_discharges": "speed up safe discharges",
-                                        "transfer_patients": "move patients to another ward",
-                                        "call_staff": "call in extra nurses",
-                                        "wait": "no action needed yet"}},
+                           "criteria": {"call_staff": "ward is nearly full, patients are waiting and nurses are short",
+                                        "expedite_discharges": "beds are needed and some patients are ready to go home",
+                                        "wait": "there are plenty of free beds and enough staff"}},
             "severity": {"type": "score", "instructions": "How severe is the capacity problem?",
                          "criteria": ["low", "moderate", "critical"]},
         },
