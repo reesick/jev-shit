@@ -234,7 +234,7 @@ export default function UseCases({ id }: { id: string }) {
           />
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <div className="flex gap-1 rounded-xl border border-white/10 p-0.5" role="radiogroup" aria-label="Who decides each step">
-              {GATES.map((g) => {
+              {GATES.filter((g) => g.id !== 'laya').map((g) => {
                 const off = g.id === 'laya' && !layaOk
                 return (
                   <button key={g.id} role="radio" aria-checked={gate === g.id} disabled={off} title={off ? 'Laya is not installed (uv sync --extra laya)' : undefined} onClick={() => setGate(g.id)} className={clsx('rounded-lg px-3 py-1 text-[12px] disabled:opacity-40', gate === g.id ? 'bg-white/10 text-white' : 'text-white/50 hover:text-white')}>
